@@ -1,10 +1,10 @@
----
+<!---
 name: Run Generated Tests
 route: /docs/cpp/usage/run-generated-tests
 parent: Documentation
 menu: Usage
 description: UnitTestBot provides an opportunity to run generated tests right from Visual Studio Code. The tests can be run either one-by-one or all together.
----
+--->
 
 import RunTestGif from '/resources/gifs/runtest.gif';
 import RunTestsGif from '/resources/gifs/runtests.gif';

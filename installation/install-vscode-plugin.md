@@ -1,10 +1,10 @@
----
+<!---
 name: Installing the VS Code Plugin
 route: /docs/cpp/installation/installing-the-vs-code-plugin
 parent: Documentation
 menu: Installation
 description: A step-by-step instruction to install UnitTestBot extension for Visual Studio Code. 
----
+--->
 
 import ClientInstallGif from '/resources/gifs/clientInstall.gif';
 

@@ -1,10 +1,10 @@
----
+<!---
 name: UTBot Use Cases
 route: /docs/cpp/installation/use-cases
 parent: Documentation
 menu: Installation
 description: UnitTestBot supports a usage scenarios that assumes working with source code by **SSH** on a remote machine and a scenario with SFTP (or any other equivalent), that transfers files from a remote machine to local. 
----
+--->
 
 import WizardGif from '/resources/gifs/wizardInstall.gif';
 

@@ -1,10 +1,10 @@
----
+<!---
 name: Configuring Project
 route: /docs/cpp/usage/configuring
 parent: Documentation
 menu: Usage
 description: When you initialize your C project with UTBot Wizard extension will suggest you to configure project. Also, you may configure project afterwards using command 'UTBot Configure project' in pallet.
----
+--->
 
 import configureCheckBuildFolder from '/resources/images/configureCheckBuildFolder.png';
 import configureExportProjectModel from '/resources/images/configureExportProjectModel.png';

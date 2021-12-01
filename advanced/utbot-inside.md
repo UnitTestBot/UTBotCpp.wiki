@@ -1,10 +1,10 @@
----
+<!---
 name: How UTBot Works
 route: /docs/cpp/advanced/utbot-inside
 parent: Documentation
 menu: Advanced
 description: UnitTestBot C pipeline is described in this section. It gives a basic overview of the product inside that might be useful for the ones who would like to contribute to UnitTestBot.
----
+--->
 
 # How UTBot Works
 

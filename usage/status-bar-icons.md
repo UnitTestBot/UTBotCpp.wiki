@@ -1,10 +1,10 @@
----
+<!---
 name: Statusbar Icons
 route: /docs/cpp/usage/statusbar-icons
 parent: Documentation
 menu: Usage
 description: Before you start working with UnitTestBot, it's worth to pay attention on the IDE's status bar and UTBot-specific controls.
----
+--->
 
 import StatusbarImg from '/resources/images/statusbar.png';
 import ConnectionOkImg from '/resources/images/connectionOK.png';

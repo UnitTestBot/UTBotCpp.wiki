@@ -1,10 +1,10 @@
----
+<!---
 name: Installing and Setting Up the UTBot Server
 route: /docs/cpp/installation/installing-the-utbot-server
 parent: Documentation
 menu: Installation
 description: A step-by-step instruction to install and run the UTBot Server on a Linux host. 
----
+--->
 
 import ServerInstallGif from '/resources/gifs/serverInstall.gif';
 

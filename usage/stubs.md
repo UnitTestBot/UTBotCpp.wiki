@@ -1,10 +1,10 @@
----
+<!---
 name: Stubs
 route: /docs/cpp/usage/stubs
 parent: Documentation
 menu: Usage
 description: Stubs are an important aspect of UnitTestBot that allows to replace calls to some functions.
----
+--->
 
 # Stubs
 

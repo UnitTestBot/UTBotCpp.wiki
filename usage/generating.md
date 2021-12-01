@@ -1,10 +1,10 @@
----
+<!---
 name: Generating Tests
 route: /docs/cpp/usage/generating
 parent: Documentation
 menu: Usage
 description: This page describes various tests generation scenarios that UTBot supports (project, folder, file, function, line).
----
+--->
 
 import ProjectGif from '/resources/gifs/project.gif'
 

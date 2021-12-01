@@ -1,10 +1,10 @@
----
+<!---
 name: Targets
 route: /docs/cpp/advanced/targets
 parent: Documentation
 menu: Advanced
 description: In some cases the behaviour of method depends on target which it is related to. 
----
+--->
 
 import TargetsExplorerView from '/resources/images/targetsExplorerView.png';
 import TargetsFileNotPresentedInArtifact from '/resources/images/targetsFileNotPresentedInArtifact.png';

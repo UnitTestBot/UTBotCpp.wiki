@@ -1,10 +1,10 @@
----
+<!---
 name: UTBot Logging Principles
 route: /docs/cpp/advanced/utbot-logging
 parent: Documentation
 menu: Advanced
 description: UTBot writes logs for most of the operations it executes. The server generates logs and temporary files while tests generation. Client logs monitor requests sent to server and received responses.
----
+--->
 
 import UTBotServerLog from '/resources/images/utbotServerLog.png';
 import UTBotClientLog from '/resources/images/utbotServerLog.png';

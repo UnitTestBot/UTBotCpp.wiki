@@ -1,10 +1,10 @@
----
+<!---
 name: VS Code Extension Settings
 route: /docs/cpp/usage/vscode-extension-settings
 parent: Documentation
 menu: Usage
 description: UnitTestBot extension for VSCode provides flexibility in its configuration via settings. The extension can be adjust as you please and this page gives a detailed description of all available settings. 
----
+--->
 
 import SettingsOpenImg from '/resources/gifs/settings.gif'
 

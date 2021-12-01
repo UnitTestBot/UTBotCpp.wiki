@@ -1,10 +1,10 @@
----
+<!---
 name: Quickstart with UTBot Wizard
 route: /docs/cpp/usage/wizard
 parent: Documentation
 menu: Usage
 description: When you first time open your C project in Visual Studio Code with UnitTestBot extension installed UTBot Wizard will be opened. UTbot Quickstart Wizard will help you to initialize the extension settings specifically for current project.
----
+--->
 
 import wizardInstallationImg from '/resources/images/wizardInstallation.png';
 import wizardConnectionImg from '/resources/images/wizardConnection.png';
