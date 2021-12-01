@@ -36,7 +36,7 @@ All code snippets below were taken from [this directory](https://github.com/Unit
 ## Integral types
 > `short, unsigned short, int, unsigned int, long, unsigned long, long long, unsigned long long, unsigned char`
 
-###### [Source code example](https://github.com/UnitTestBot/UTBotCpp/tree/main/integration-tests/c-example/lib/types/types.c#L23)
+[Source code example](https://github.com/UnitTestBot/UTBotCpp/tree/main/integration-tests/c-example/lib/types/types.c#L23)
 ```cpp
 signed long long int max_long(long long a, signed long long b) {
     if (a > b) {
@@ -87,7 +87,7 @@ TEST(regression, max_long_test_2)
 ## Character types
 > `char, signed char`
 
-###### [Source code example](https://github.com/UnitTestBot/UTBotCpp/tree/main/integration-tests/c-example/lib/types/types.c#L42)
+[Source code example](https://github.com/UnitTestBot/UTBotCpp/tree/main/integration-tests/c-example/lib/types/types.c#L42)
 ```cpp
 signed char some_func(char a, unsigned char b) {
     if (b == 'z' && a > b) return a;
@@ -165,7 +165,7 @@ TEST(error, some_func_test_4)
 ## Floating-point types
 > `double, float, long double`
 
-###### [Source code example](https://github.com/UnitTestBot/UTBotCpp/tree/main/integration-tests/c-example/lib/floats/floating_point.c#L30)
+[Source code example](https://github.com/UnitTestBot/UTBotCpp/tree/main/integration-tests/c-example/lib/floats/floating_point.c#L30)
 ```cpp
 float long_double_arith(long double x) {
     x *= 2;
@@ -219,7 +219,7 @@ TEST(regression, long_double_arith_test_2)
 ## _Bool type
 > There is also a type alias bool for _Bool, defined in `<stdbool.h>`.
 
-###### [Source code example](https://github.com/UnitTestBot/UTBotCpp/tree/main/integration-tests/c-example/lib/types/types.c#L48)
+[Source code example](https://github.com/UnitTestBot/UTBotCpp/tree/main/integration-tests/c-example/lib/types/types.c#L48)
 ```cpp
 int fun_that_accept_bools(_Bool a, bool b) {
     if (a && b) return 1;
@@ -303,7 +303,7 @@ TEST(regression, fun_that_accept_bools_test_4)
 
 ## Structs as parameters
 
-###### [Source code example](https://github.com/UnitTestBot/UTBotCpp/tree/main/integration-tests/c-example/lib/types/types.c#L122)
+[Source code example](https://github.com/UnitTestBot/UTBotCpp/tree/main/integration-tests/c-example/lib/types/types.c#L122)
 ```cpp
 struct SupportedStruct5 {
     short b;
@@ -357,7 +357,7 @@ TEST(regression, structWithConstFields_test_2)
 
 ## Structs as return values
 
-###### [Source code example](https://github.com/UnitTestBot/UTBotCpp/tree/main/integration-tests/c-example/lib/types/types.c#L84)
+[Source code example](https://github.com/UnitTestBot/UTBotCpp/tree/main/integration-tests/c-example/lib/types/types.c#L84)
 ```cpp
 struct SupportedStruct4 {
     char* c;
@@ -409,7 +409,7 @@ TEST(regression, structWithConstPointerReturn_test_2)
 
 ## Unions
 
-###### [Source code example](https://github.com/UnitTestBot/UTBotCpp/tree/main/integration-tests/c-example/lib/structures/simple_unions.c#L56)
+[Source code example](https://github.com/UnitTestBot/UTBotCpp/tree/main/integration-tests/c-example/lib/structures/simple_unions.c#L56)
 ```cpp
 union MainUnion {
     union InnerUnion {
@@ -586,7 +586,7 @@ TEST(regression, operate_with_inner_unions_test_8)
 ## Pointers as parameters and return types
 > If a pointer is used as a return value, UTBot is not yet capable of determining if it is used as an array, so only value under the pointer itself will be checked in generated tests.
 
-###### [Source code example](https://github.com/UnitTestBot/UTBotCpp/tree/main/integration-tests/c-example/lib//pointers/pointer_parameters.c#L7)
+[Source code example](https://github.com/UnitTestBot/UTBotCpp/tree/main/integration-tests/c-example/lib//pointers/pointer_parameters.c#L7)
 ```cpp
 int c_strcmp(const char* a, const char *b) {
     for (int i = 0; ; i++) {
@@ -722,7 +722,7 @@ TEST(regression, five_square_numbers_test_1)
 
 ## Pointers as struct fields members
 
-###### [Source code example](https://github.com/UnitTestBot/UTBotCpp/tree/main/integration-tests/c-example/lib//structures/structs/structs_with_pointers.c#L28)
+[Source code example](https://github.com/UnitTestBot/UTBotCpp/tree/main/integration-tests/c-example/lib//structures/structs/structs_with_pointers.c#L28)
 ```cpp
 struct List {
     struct List * next;
@@ -797,7 +797,7 @@ TEST(regression, list_sum_sign_test_3)
 > * We support arrays of pointers to functions also, but 1-dimensional only.
 > * If a function takes pointer to another function as parameter, UTBot generates stub for this parameter.
 
-###### [Source code example](https://github.com/UnitTestBot/UTBotCpp/tree/main/integration-tests/c-example/lib/pointers/function_pointers.c#L66)
+[Source code example](https://github.com/UnitTestBot/UTBotCpp/tree/main/integration-tests/c-example/lib/pointers/function_pointers.c#L66)
 ```cpp
 typedef int (*op_func)(int, int);
 
@@ -937,7 +937,7 @@ TEST(regression, pointerParam_test_2)
 
 ## Arrays
 
-###### [Source code example](https://github.com/UnitTestBot/UTBotCpp/tree/main/integration-tests/c-example/lib/structures/struct_arrays.c#L18)
+[Source code example](https://github.com/UnitTestBot/UTBotCpp/tree/main/integration-tests/c-example/lib/structures/struct_arrays.c#L18)
 ```cpp
 struct Trio {
     int a;
@@ -1057,7 +1057,7 @@ TEST(regression, index_of_struct_with_equal_fields_test_6)
 ## Multidimensional arrays and pointers
 > Arrays of any dimensions are supported, but as for pointers, only 1-d and 2-d are supported.
 
-###### [Source code example](https://github.com/UnitTestBot/UTBotCpp/tree/main/integration-tests/c-example/lib/multi_arrays.c#L67)
+[Source code example](https://github.com/UnitTestBot/UTBotCpp/tree/main/integration-tests/c-example/lib/multi_arrays.c#L67)
 ```cpp
 int some_method(int ** pointer2d) {
     int x = 2;
@@ -1160,7 +1160,7 @@ TEST(regression, some_method_test_4)
 
 ## Enums
 
-###### [Source code example](https://github.com/UnitTestBot/UTBotCpp/tree/main/integration-tests/c-example/lib/structures/enums.c#L9)
+[Source code example](https://github.com/UnitTestBot/UTBotCpp/tree/main/integration-tests/c-example/lib/structures/enums.c#L9)
 ```cpp
 enum Sign {
     NEGATIVE,
@@ -1284,7 +1284,7 @@ TEST(regression, enumSignPointerToInt_test_3)
 
 ## Typedef
 
-###### [Source code example](https://github.com/UnitTestBot/UTBotCpp/tree/main/integration-tests/c-example/lib/types/typedefs_1.c#L20)
+[Source code example](https://github.com/UnitTestBot/UTBotCpp/tree/main/integration-tests/c-example/lib/types/typedefs_1.c#L20)
 ```cpp
 typedef struct __typeDefStruct {
     int a;
@@ -1356,7 +1356,7 @@ TEST(regression, sign_of_typedef_struct2_test_3)
 
 ## Static functions
 
-###### [Source code example](https://github.com/UnitTestBot/UTBotCpp/tree/main/integration-tests/c-example/lib/static.c#L8)
+[Source code example](https://github.com/UnitTestBot/UTBotCpp/tree/main/integration-tests/c-example/lib/static.c#L8)
 ```cpp
 static int static_simple(int dx)
 {
@@ -1443,7 +1443,7 @@ TEST(regression, static_simple_test_3)
 
 ## Qualifiers: const, volatile, restrict etc.
 
-###### [Source code example](https://github.com/UnitTestBot/UTBotCpp/tree/main/integration-tests/c-example/lib/keywords/qualifiers.c#L49)
+[Source code example](https://github.com/UnitTestBot/UTBotCpp/tree/main/integration-tests/c-example/lib/keywords/qualifiers.c#L49)
 ```cpp
 const char * const foo_bar(volatile int a) {
     if (a < 0) {
@@ -1509,7 +1509,7 @@ TEST(regression, foo_bar_test_3)
 
 ## Global variables
 
-###### [Source code example](https://github.com/UnitTestBot/UTBotCpp/tree/main/integration-tests/c-example/lib/globals.c#L64)
+[Source code example](https://github.com/UnitTestBot/UTBotCpp/tree/main/integration-tests/c-example/lib/globals.c#L64)
 ```cpp
 static char* global_mutable_string;
 static const char* global_const_string;

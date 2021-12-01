@@ -10,7 +10,7 @@ UTBot is able to generate tests for C code that reads values from **stdin**, **f
 
 Here is an example of a function that reads values from stdin:
 
-######[Source code example](https://github.com/UnitTestBot/UTBotCpp/blob/main/integration-tests/c-example/lib/symbolic_stdin.c)
+###### [Source code example](https://github.com/UnitTestBot/UTBotCpp/blob/main/integration-tests/c-example/lib/symbolic_stdin.c)
 ```cpp
 int check_password(int fd) {
   char buf[5];
