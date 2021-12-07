@@ -1,6 +1,6 @@
 <!---
 name: Supported C Syntax
-route: /docs/cpp/advanced/syntax
+route: /docs/cpp/advanced/c-syntax
 parent: Documentation
 menu: Advanced
 description: There are numerous constructions in C language that should be in various ways. Here we introduce all C syntax that current version of UTBot supports with some examples.   
