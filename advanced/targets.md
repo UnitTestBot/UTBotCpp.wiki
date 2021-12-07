@@ -12,7 +12,7 @@ import TargetsFileNotPresentedInCommands from '/resources/images/targetsFileNotP
 
 The **target** is either an executable or root library, which is not *related* to any executable. Depending on the
 structure of the project, the same file may be related to different targets and be linked with different function
-implementations. For instance, stubs may or may not be used to link with tests (see [stubs](/docs/cpp/usage/stubs)). For
+implementations. For instance, stubs may or may not be used to link with tests (see [stubs](stubs)). For
 ease of understanding, UnitTestBot chooses target with stubs in one case and without them in another one, while the
 code of tests remains the same.
 

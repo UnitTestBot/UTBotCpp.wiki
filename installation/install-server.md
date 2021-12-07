@@ -8,7 +8,7 @@ description: A step-by-step instruction to install and run the UTBot Server on a
 
 # Installing and Setting Up the UTBot Server
 
-This page provides a step-by-step instruction to install and run the **UTBot Server** on a Linux host. For list of supported platforms, see [system requirements](sys-requirements).
+This page provides a step-by-step instruction to install and run the **UTBot Server** on a Linux host. For list of supported platforms, see [system requirements](system-requirements).
 
 You probably would want to install [UTBot VS Code Plugin](install-vscode-plugin) after you finish server instalation.
 
