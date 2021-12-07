@@ -31,7 +31,7 @@ executable
 |     |---- C.c
 ```
 
-If we run test generation for `C.c`, all functions from `lib1.a` will be replaced with their stubs on build step. So, if the function `foo` from `C.c` calls the function `bar` from `A.c`, then stub for the function `bar` will be invoked instead. Note that you can still generate tests using the exact definition of `bar`; for that, you will need to unmark `Use Stubs` checkbox in [settings](/docs/cpp/usage/vscode-extension-settings#use-stubs).
+If we run test generation for `C.c`, all functions from `lib1.a` will be replaced with their stubs on build step. So, if the function `foo` from `C.c` calls the function `bar` from `A.c`, then stub for the function `bar` will be invoked instead. Note that you can still generate tests using the exact definition of `bar`; for that, you will need to unmark `Use Stubs` checkbox in [settings](vscode-extension-settings#use-stubs).
 
 ### Stub file example
 Stub files can be found in `tests/stubs` folder. 
@@ -156,6 +156,7 @@ Here `pointerToPointer_symbolic` stores return value for `pointerToPointer` stub
 As it was noted, it is easy to rewrite UTBot stubs into anything you want them to be.
 You should modify only function bodies and not touch header include, or `KLEE_MODE` ifdefs.
 Consider the simplest example:
+
 ```cpp
 // 1624618650000000000
 // Please, do not change the line above

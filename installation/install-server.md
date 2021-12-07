@@ -6,13 +6,11 @@ menu: Installation
 description: A step-by-step instruction to install and run the UTBot Server on a Linux host. 
 --->
 
-import ServerInstallGif from '/resources/gifs/serverInstall.gif';
-
 # Installing and Setting Up the UTBot Server
 
-This page provides a step-by-step instruction to install and run the **UTBot Server** on a Linux host. For list of supported platforms, see [system requirements](/docs/cpp/sys-requirements).
+This page provides a step-by-step instruction to install and run the **UTBot Server** on a Linux host. For list of supported platforms, see [system requirements](sys-requirements).
 
-You probably would want to install [UTBot VS Code Plugin](/docs/cpp/installation/installing-the-vs-code-plugin) after you finish server instalation.
+You probably would want to install [UTBot VS Code Plugin](install-vscode-plugin) after you finish server instalation.
 
 ## Steps to Install
 
@@ -30,9 +28,8 @@ $ chmod +x unpack_and_run_utbot.sh && ./unpack_and_run_utbot.sh
 ```sh
 $ ./utbot_server_restart.sh $PORT
 ````
-, specifying the needed port.
    
 ## Installation Demo
 The animation below demonstrates the deploying process for the UTBot Server and mounting a simple C project inside it.
 
-<img src={ServerInstallGif} className="demoGif"/>
+![serverInstallGif](https://github.com/UnitTestBot/unittestbot.github.io/raw/main/resources/gifs/serverInstall.gif)

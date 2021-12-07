@@ -1,11 +1,11 @@
 <!---
-name: Supported Syntax
+name: Supported C Syntax
 route: /docs/cpp/advanced/syntax
 parent: Documentation
 menu: Advanced
 description: There are numerous constructions in C language that should be in various ways. Here we introduce all C syntax that current version of UTBot supports with some examples.   
 --->
-# Supported Syntax
+# Supported C Syntax
 
 UnitTestBot supports the majority of C language features. Here you can find test cases examples on main syntax constructions.
 All code snippets below were taken from [this directory](https://github.com/UnitTestBot/UTBotCpp/tree/main/integration-tests/c-example/).

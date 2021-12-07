@@ -6,8 +6,6 @@ menu: Installation
 description: A step-by-step instruction to install UnitTestBot extension for Visual Studio Code. 
 --->
 
-import ClientInstallGif from '/resources/gifs/clientInstall.gif';
-
 #  Installing the VS Code Plugin
 
 ## Steps to Install
@@ -20,4 +18,4 @@ import ClientInstallGif from '/resources/gifs/clientInstall.gif';
 
 ## Installation Demo
 
-<img src={ClientInstallGif} className="demoGif"/>
+![clientInstallGif](https://github.com/UnitTestBot/unittestbot.github.io/raw/main/resources/gifs/clientInstall.gif)

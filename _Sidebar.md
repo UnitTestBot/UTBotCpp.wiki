@@ -1,0 +1,25 @@
+* General
+  * [Home](Home)
+  * [System Requirements](system-requirements)
+* Installation
+  * [UTBot Server](install-server)
+  * [VS Code Plugin](install-vscode-plugin)
+  * [Use Cases](use-cases)
+* Usage
+  * [Quickstart with UTBot Wizard](wizard.md)
+  * [Statusbar Icons](status-bar-icons.md)
+  * [VS Code Extension Settings](vscode-extension-settings.md)
+  * [Configuring Project](configuring.md)
+  * [Generating Tests](generating-tests.md)
+  * [Formatting Tests](format-tests.md)
+  * [Run Generated Tests](run-generated-tests.md)
+  * [Stubs](stubs.md)
+  * [Command Line Interface](command-line-interface.md)
+* Advanced
+  * [How UTBot Works](utbot-inside.md)
+  * [Supported C Syntax](c-syntax.md)
+  * [Makefiles](makefiles.md)
+  * [Symbolic Stdin](symbolic-stdin.md)
+  * [UTBot Logging Principles](utbot-logging.md)
+  * [Targets](targets.md)
+* [FAQ](faq)
