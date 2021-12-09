@@ -6,6 +6,7 @@
   * [VS Code Plugin](install-vscode-plugin)
   * [Use Cases](use-cases)
 ### Usage
+  * [Step by step](step-by-step)
   * [Quickstart with UTBot Wizard](wizard)
   * [Statusbar Icons](status-bar-icons)
   * [VS Code Extension Settings](vscode-extension-settings)
