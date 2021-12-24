@@ -17,6 +17,9 @@ description: In case you've faced some issues, we may have already detected them
   * In `UTBOT FOLDERS` mark source as UTBot Source Folder
     `src`, `lib`, `build\src`, `build\lib`
 
+### File not found in compilation_commands.json
+  * Delete build directory from your project path
+
 ### UNAVAILABLE: No connection established in vscode
   * Check if utbot server is up
   * in VSCode inovke `Developer: Reload Window` command from the Command pallette `Shift + Ctrl + P` or `F1`
