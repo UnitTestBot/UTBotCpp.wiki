@@ -24,7 +24,7 @@ UnitTestBot supports two formatting styles for generated tests:
 Below we attach the screenshots that show how the same tests look when they are generated with (and without) verbose mode.
 
 * **Verbose**
-    ![verboseImg](https://github.com/UnitTestBot/unittestbot.github.io/raw/main/resources/images/verbose.png)
+    ![verboseImg](https://github.com/UnitTestBot/unittestbot.github.io/raw/source/resources/images/verbose.png)
 
 * **Short**
-    ![shortImg](https://github.com/UnitTestBot/unittestbot.github.io/raw/main/resources/images/short.png)
+    ![shortImg](https://github.com/UnitTestBot/unittestbot.github.io/raw/source/resources/images/short.png)

@@ -32,4 +32,4 @@ $ ./utbot_server_restart.sh $PORT
 ## Installation Demo
 The animation below demonstrates the deploying process for the UTBot Server and mounting a simple C project inside it.
 
-![serverInstallGif](https://github.com/UnitTestBot/unittestbot.github.io/raw/main/resources/gifs/serverInstall.gif)
+![serverInstallGif](https://github.com/UnitTestBot/unittestbot.github.io/raw/source/resources/gifs/serverInstall.gif)

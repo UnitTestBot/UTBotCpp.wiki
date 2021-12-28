@@ -29,9 +29,9 @@ Besides, UTBot can display results on the VS Code gutter near the test headers.
 
 Below we provide examples of how you can run single test or the whole test file.
 
-![runtestGif](https://github.com/UnitTestBot/unittestbot.github.io/raw/main/resources/gifs/runtest.gif)
+![runtestGif](https://github.com/UnitTestBot/unittestbot.github.io/raw/source/resources/gifs/runtest.gif)
 
-![runtestsGif](https://github.com/UnitTestBot/unittestbot.github.io/raw/main/resources/gifs/runtests.gif)
+![runtestsGif](https://github.com/UnitTestBot/unittestbot.github.io/raw/source/resources/gifs/runtests.gif)
 
 <!-- ## Test Console 
 

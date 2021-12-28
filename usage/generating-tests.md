@@ -17,7 +17,7 @@ You can generate tests for the entire project.
 1. Right mouse click on VS Code Explorer;
 2. Select `UTBot: Generate Tests for Project`.
 
-![projectGif](https://github.com/UnitTestBot/unittestbot.github.io/raw/main/resources/gifs/project.gif)
+![projectGif](https://github.com/UnitTestBot/unittestbot.github.io/raw/source/resources/gifs/project.gif)
 
 >📝**Note**
 >
@@ -33,7 +33,7 @@ You can generate tests for the folder.
 2. Select `UTBot: Generate Tests for Folder`;
 3. Specify the path to the folder you want to generate tests for.
 
-![folderGif](https://github.com/UnitTestBot/unittestbot.github.io/raw/main/resources/gifs/folder.gif)
+![folderGif](https://github.com/UnitTestBot/unittestbot.github.io/raw/source/resources/gifs/folder.gif)
 
 ## Generating Tests for File
 
@@ -47,7 +47,7 @@ You can generate tests for a `'*.c'` file.
 1. Right mouse click to a target source file;
 2. Select `UTBot: Generate Tests... for Current File`.
 
-![file.Gif](https://github.com/UnitTestBot/unittestbot.github.io/raw/main/resources/gifs/file.gif)
+![file.Gif](https://github.com/UnitTestBot/unittestbot.github.io/raw/source/resources/gifs/file.gif)
 
 Once code analysis is completed, a test folder with test named according convention `test_%filename%.cpp` will be created.
 Now you can sync local and remote environments, recompile the project and run tests.
@@ -61,7 +61,7 @@ Generate tests for a particular function is also possible.
 2. Right mouse click to a text editor;
 3. Select `UTBot: Generate Tests... > for Current Function`.
 
-![functionGif](https://github.com/UnitTestBot/unittestbot.github.io/raw/main/resources/gifs/function.gif)
+![functionGif](https://github.com/UnitTestBot/unittestbot.github.io/raw/source/resources/gifs/function.gif)
 
 Once code analysis is completed, a test folder with test named according convention `test_%filename%.cpp` will be created.
 Now you can sync local and remote environments, recompile the project and run tests.
@@ -75,7 +75,7 @@ It's even possible to cover a particular branch instead of entire function.
 2. Right mouse click to a text editor;
 3. Select `UTBot: Generate Tests... > for Current Line`.
 
-![lineGif](https://github.com/UnitTestBot/unittestbot.github.io/raw/main/resources/gifs/line.gif)
+![lineGif](https://github.com/UnitTestBot/unittestbot.github.io/raw/source/resources/gifs/line.gif)
 
 Once code analysis is completed, a test folder with a test file named according convention `test_%filename%.cpp` will be created.
 Now you can sync local and remote environments, recompile the project and the run test.
@@ -93,7 +93,7 @@ If you need to find parameters for which a function returns a specific output, y
 2. Right mouse click to a text editor;
 3. Select `UTBot: Generate Tests... > with a Prompted Result`.
 
-![resultGif](https://github.com/UnitTestBot/unittestbot.github.io/raw/main/resources/gifs/result.gif)
+![resultGif](https://github.com/UnitTestBot/unittestbot.github.io/raw/source/resources/gifs/result.gif)
 
 Set up a condition (as an inequation or as an equation) the target output satisfies:
 an operator (in C syntax),
@@ -107,7 +107,7 @@ If some code blocks in your project are guarded by asserts (means, classic C-lan
 2. Right mouse click to a text editor;
 3. Select `UTBot: Generate Tests... > that Fail an Assertion`.
 
-![assertGif](https://github.com/UnitTestBot/unittestbot.github.io/raw/main/resources/gifs/assert.gif)
+![assertGif](https://github.com/UnitTestBot/unittestbot.github.io/raw/source/resources/gifs/assert.gif)
 
 Once code analysis is completed, a test folder with a test file named according convention `test_%filename%.cpp` will be created.
 

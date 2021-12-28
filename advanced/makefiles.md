@@ -18,4 +18,4 @@ Please note: makefiles and tests are generated at the same time.
 3. Run `make -s -f calc.mk run`, for example.
 4. Congratulations! Your tests are run and status is shown in the command line.
 
-![makefileRunImg](https://github.com/UnitTestBot/unittestbot.github.io/raw/main/resources/images/makefileRun.png)
+![makefileRunImg](https://github.com/UnitTestBot/unittestbot.github.io/raw/source/resources/images/makefileRun.png)

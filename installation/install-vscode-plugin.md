@@ -18,4 +18,4 @@ description: A step-by-step instruction to install UnitTestBot extension for Vis
 
 ## Installation Demo
 
-![clientInstallGif](https://github.com/UnitTestBot/unittestbot.github.io/raw/main/resources/gifs/clientInstall.gif)
+![clientInstallGif](https://github.com/UnitTestBot/unittestbot.github.io/raw/source/resources/gifs/clientInstall.gif)

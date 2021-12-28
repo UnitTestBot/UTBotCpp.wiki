@@ -13,7 +13,7 @@ Extension settings might be accessed as follows: `File > Preferences > Settings 
 
 In case you are looking for some specific setting(s), search bar might be used.
 
-![settingsGif](https://github.com/UnitTestBot/unittestbot.github.io/raw/main/resources/gifs/settings.gif)
+![settingsGif](https://github.com/UnitTestBot/unittestbot.github.io/raw/source/resources/gifs/settings.gif)
 
 For convenience, all the settings are divided into the following groups: 
 * Deployment

@@ -22,7 +22,7 @@ Let us consider `coreutils` project. When you open the project and go to UTBot E
 the top. By default, the target with the largest number of files within is chosen. It is `bench-sha224` in that case.
 You may change that to your preferred target. For example, pick `cat` if you primarily develop `cat` tool.
 
-![targetsExplorerViewImg](https://github.com/UnitTestBot/unittestbot.github.io/raw/main/resources/images/targetsExplorerView.png)
+![targetsExplorerViewImg](https://github.com/UnitTestBot/unittestbot.github.io/raw/source/resources/images/targetsExplorerView.png)
 
 It is all right to have many targets in project. However, the default choice may not fit you. Anyway, you may always
 just run test generation and rely on UnitTestBot's hints.
@@ -32,7 +32,7 @@ just run test generation and rely on UnitTestBot's hints.
 Let's see what happens when you run test generation for function `parse_datetime` in `lib\parse-datetime.c` file with
 default target.
 
-![targetsFileNotPresentedInArtifactImg](https://github.com/UnitTestBot/unittestbot.github.io/raw/main/resources/images/targetsFileNotPresentedInArtifact.png)
+![targetsFileNotPresentedInArtifactImg](https://github.com/UnitTestBot/unittestbot.github.io/raw/source/resources/images/targetsFileNotPresentedInArtifact.png)
 
 It happens very rarely, but it does happen for a reason. Even though current file is presented in compile/link commands
 for chosen target, it is not included in target's artifact. More specifically, the library `libcoreutils.a` with
@@ -42,13 +42,13 @@ target `bench-sha224`.
 Let us see what happens next if you click `Choose target` and choose `date` target instead. Great! Tests were generated
 successfully.
 
-![targetsTestsForDateGeneratedImg](https://github.com/UnitTestBot/unittestbot.github.io/raw/main/resources/images/targetsTestsForDateGenerated.png)
+![targetsTestsForDateGeneratedImg](https://github.com/UnitTestBot/unittestbot.github.io/raw/source/resources/images/targetsTestsForDateGenerated.png)
 
 ## File is not presented in compile/link commands for chosen target...
 
 Let's see what happens when you run test generation for function `usage` in `src\cat.c` file with default target.
 
-![targetsFileNotPresentedInCommandsImg](https://github.com/UnitTestBot/unittestbot.github.io/raw/main/resources/images/targetsFileNotPresentedInCommands.png)
+![targetsFileNotPresentedInCommandsImg](https://github.com/UnitTestBot/unittestbot.github.io/raw/source/resources/images/targetsFileNotPresentedInCommands.png)
 
 It happens more often, but it also does happen for a reason. Function could not be a part of target `bench-sha224` in any
 case, because it is not used by compile and link commands for chosen target.
@@ -56,4 +56,4 @@ case, because it is not used by compile and link commands for chosen target.
 Let us see what happens next if you click `Choose target` and choose `cat` target instead. Great! Tests were generated
 successfully.
 
-![targetsTestsForCatGeneratedImg](https://github.com/UnitTestBot/unittestbot.github.io/raw/main/resources/images/targetsTestsForCatGenerated.png)
+![targetsTestsForCatGeneratedImg](https://github.com/UnitTestBot/unittestbot.github.io/raw/source/resources/images/targetsTestsForCatGenerated.png)

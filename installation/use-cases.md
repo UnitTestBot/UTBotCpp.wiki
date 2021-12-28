@@ -26,7 +26,7 @@ After that, you should specify build folder of your project which contains build
 
 After you complete the UTBot Wizard, you should be ready to experience UTBot capabilities!
 
-![wizardInstallGif](https://github.com/UnitTestBot/unittestbot.github.io/raw/main/resources/gifs/wizardInstall.gif)
+![wizardInstallGif](https://github.com/UnitTestBot/unittestbot.github.io/raw/source/resources/gifs/wizardInstall.gif)
 
 ## Using Command Line Interface
 This case is much simpler: you can stop the UTBot Server and invoke it as specified in in [CLI overview](command-line-interface). You do need to install VS Code extension, as all the work happens in command line.

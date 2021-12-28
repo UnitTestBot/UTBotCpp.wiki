@@ -33,14 +33,14 @@ As you can see, the server creates a subdirectory for each client. There are two
 
 Besides writing server log to files, UTBot sends the same logs to clients so they can be viewed in VS Code directly. You can find them in a tab called **UTBot: Server Log**.
 
-![utbotServerLogImg](https://github.com/UnitTestBot/unittestbot.github.io/raw/main/resources/images/utbotServerLog.png)
+![utbotServerLogImg](https://github.com/UnitTestBot/unittestbot.github.io/raw/source/resources/images/utbotServerLog.png)
 
 Logging level can be changed using the **UTBot: Log Settings** menu item.
 
-![logLevelGif](https://github.com/UnitTestBot/unittestbot.github.io/raw/main/resources/gifs/logLevel.gif)
+![logLevelGif](https://github.com/UnitTestBot/unittestbot.github.io/raw/source/resources/gifs/logLevel.gif)
 
 ## Client logs
 
 Client logs monitors sent requests and received responses. They can be viewed in **UTBot: Client Log** tab.
 
-![utbotClientLogImg](https://github.com/UnitTestBot/unittestbot.github.io/raw/main/resources/images/utbotClientLog.png)
+![utbotClientLogImg](https://github.com/UnitTestBot/unittestbot.github.io/raw/source/resources/images/utbotClientLog.png)
