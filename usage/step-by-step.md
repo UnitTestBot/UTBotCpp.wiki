@@ -26,17 +26,34 @@ description: step by step guide how generate tests with UTBotCpp
 
     for restart UTBotCpp run `./utbot_server_restart.sh $PORT` from utbot_distr
 
+    ![serverinstallGif](https://github.com/UnitTestBot/unittestbot.github.io/raw/source/resources/gifs/serverInstall.gif)
+
 2) #### `(remote only)` Install VSCode SFTP plugin (skip if you alredy have installed SFTP plugin)
     * [link](https://marketplace.visualstudio.com/items?itemName=Natizyskunk.sftp)
     * in VSCode invoke `Developer: Reload Window`command from the Command pallette `Shift + Ctrl + P` or `F1`
- 
-3) #### Open project
+
+    ![sftpinstallGif](https://github.com/UnitTestBot/unittestbot.github.io/raw/source/resources/gifs/sftpinstall.gif)
+
+3) #### Install VSCode plugin
+    [More about VSCode plugin install](install-vscode-plugin)
+    * `(remote only)` download archive from [github releases page](https://github.com/UnitTestBot/UTBotCpp/releases)
+    * `(remote only)` unarchive zip
+    * in VSCode inovke `Extensions: Install from VSIX` command from the Command pallette `Shift + Ctrl + P` or `F1`
+    * choose the `utbot_plugin.vsix` file, that contains in release zip archive.
+
+    ![clientinstallGif](https://github.com/UnitTestBot/unittestbot.github.io/raw/source/resources/gifs/clientInstall.gif)
+
+4) #### Open project
     For test project, we recommend use [c-example](https://github.com/UnitTestBot/UTBotCpp/tree/main/integration-tests/c-example)
     * `File` -> `Open Folder`
 
-4) #### `(remote only)` Add SFTP config
+5) #### `(remote only)` Add SFTP config
     * in VSCode invoke `SFTP: config` command from the Command pallette `Shift + Ctrl + P` or `F1`
     * fill with your data
+    * in VSCode inovke `SFTP: Sync Local -> Remote` command from the Command pallette `Shift + Ctrl + P` or `F1`
+    * check files on server
+
+    ![sftpconfigGif](https://github.com/UnitTestBot/unittestbot.github.io/raw/source/resources/gifs/sftpconfig.gif)
 
 ```json 
 {
@@ -51,18 +68,7 @@ description: step by step guide how generate tests with UTBotCpp
 }
 ``` 
 
-5) #### `(remote only)` Send local files to server
-    * in VSCode inovke `SFTP: Sync Local -> Remote` command from the Command pallette `Shift + Ctrl + P` or `F1`
-    * check files on server
-
-6) #### Install VSCode plugin
-    [More about VSCode plugin install](install-vscode-plugin)
-    * `(remote only)` download archive from [github releases page](https://github.com/UnitTestBot/UTBotCpp/releases)
-    * `(remote only)` unarchive zip
-    * in VSCode inovke `Extensions: Install from VSIX` command from the Command pallette `Shift + Ctrl + P` or `F1`
-    * choose the `utbot_plugin.vsix` file, that contains in release zip archive.
-
-7) #### Configure VSCode plugin
+6) #### Configure VSCode plugin
     [More about UTBot wizard](wizard)
     * in VSCode inovke `Run UTBot: Quickstart Wizard` command from the Command pallette `Shift + Ctrl + P` or `F1`
     * `Host` on `Connection` page
@@ -79,13 +85,18 @@ description: step by step guide how generate tests with UTBotCpp
     * press Finish
     * Open `UTBot explorer` from left corner or press F1 and type `View: Show UTBot explorer`
     * In `UTBOT FOLDERS` on source folders right click `mark as UTBot Source Folder`
+
+    ![wizardGif](https://github.com/UnitTestBot/unittestbot.github.io/raw/source/resources/gifs/wizard.gif)
     
-8) #### First tests generation
+7) #### First tests generation
     * right click on some source file `Generate Tests` -> `for Current File`
     * in lower right corner press `Create build folder`
     * in lower right corner press `Configure`
 
+    ![generateGif](https://github.com/UnitTestBot/unittestbot.github.io/raw/source/resources/gifs/generate.gif )
+
 8) #### Generate tests
+    [More generate tests](generating-tests)
     - For project
         * in VSCode inovke `UTBot: Generate Tests For Project` command from the Command pallette `Shift + Ctrl + P` or `F1`
         * right click in VSCode folder explorer and click `UTBot: Generate Tests For Project`
