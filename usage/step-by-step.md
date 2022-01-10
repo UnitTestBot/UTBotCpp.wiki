@@ -78,9 +78,6 @@ description: step by step guide how generate tests with UTBotCpp
     * `Remote Path` page
         * `(same machine)` set path to project that you open
         * `(remote only)` set same with SFTP remotePath
-    * `Remote Path` page
-        * `(same machine)` set path to project that you open
-        * `(remote only)` set same with SFTP remotePath
     * use defaults`Build Directory` and `CMake Options`
     * press Finish
     * Open `UTBot explorer` from left corner or press F1 and type `View: Show UTBot explorer`
