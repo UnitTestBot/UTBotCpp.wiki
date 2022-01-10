@@ -64,7 +64,7 @@ description: step by step guide how generate tests with UTBotCpp
 
 7) #### Configure VSCode plugin
     [More about UTBot wizard](wizard)
-    * in VSCode inovke `Extensions: Install from VSIX` command from the Command pallette `Shift + Ctrl + P` or `F1`
+    * in VSCode inovke `Run UTBot: Quickstart Wizard` command from the Command pallette `Shift + Ctrl + P` or `F1`
     * `Host` on `Connection` page
         * `(same machine)` set `127.0.0.1` 
         * `(remote only)` set same with SFTP host ip
