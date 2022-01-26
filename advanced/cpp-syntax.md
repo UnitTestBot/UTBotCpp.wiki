@@ -21,8 +21,6 @@ All code snippets below were taken from [this directory](https://github.com/Unit
 
 <!-- tocstop -->
 
-
-
 ## Reference parameters
 
 <!---

@@ -24,4 +24,8 @@
   * [Targets](targets)
   * [Supported C Syntax](c-syntax)
   * [Supported C++ Syntax](cpp-syntax)
+### Develop
+  * [Build](build)
+  * [TODO](todo)
+  * [Troubleshooting](troubleshooting)
 ### [FAQ](faq)
