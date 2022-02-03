@@ -26,6 +26,6 @@
   * [Supported C++ Syntax](cpp-syntax)
 ### Develop
   * [Build](build)
-  * [TODO](todo)
+  * [ToDo](todo)
   * [Troubleshooting](troubleshooting)
 ### [FAQ](faq)
