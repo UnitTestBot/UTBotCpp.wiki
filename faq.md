@@ -20,6 +20,13 @@ description: In case you've faced some issues, we may have already detected them
 ### File not found in compilation_commands.json
   * Delete build directory from your project path
 
+### bear make -j
+  * Delete build directory from your project path
+
 ### UNAVAILABLE: No connection established in vscode
   * Check if utbot server is up
   * in VSCode inovke `Developer: Reload Window` command from the Command pallette `Shift + Ctrl + P` or `F1`
+
+### No logs, or incorrect logs
+  * kill all utbot server instance and run new one.
+    `ps aux | grep "utbot server" | grep -v grep | awk '{print $2;}' | xargs kill`

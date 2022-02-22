@@ -3,6 +3,7 @@
 List of features that we want to support in the future
 
 [All C++ related issue](https://github.com/UnitTestBot/UTBotCpp/issues?q=label%3Acpp)
+
 [Open C++ related issue](https://github.com/UnitTestBot/UTBotCpp/labels/cpp)
 
 ### C++ Features and improvements

@@ -63,8 +63,7 @@ description: step by step guide how generate tests with UTBotCpp
     "port": 22, // ssh port to server usually 22
     "username": "utbot", // username on server
     "remotePath": "/home/utbot/remote/c-example", // path for project should same with path that you set in UTBotCpp plugin settings 
-    "uploadOnSave": true, 
-    "privateKeyPath": "~/.ssh/id_rsa" // path to rsa key for ssh connect to server, you can use "passphrase" : "password" instead it
+    "uploadOnSave": true
 }
 ``` 
 
@@ -81,16 +80,15 @@ description: step by step guide how generate tests with UTBotCpp
     * use defaults`Build Directory` and `CMake Options`
     * press Finish
     * Open `UTBot explorer` from left corner or press F1 and type `View: Show UTBot explorer`
-    * In `UTBOT FOLDERS` on source folders right click `mark as UTBot Source Folder`
 
-    ![wizardGif](https://github.com/UnitTestBot/unittestbot.github.io/raw/source/resources/gifs/wizard.gif)
+    ![wizardGif]( https://github.com/UnitTestBot/unittestbot.github.io/raw/source/resources/gifs/wizard.gif)
     
 7) #### First tests generation
     * right click on some source file `Generate Tests` -> `for Current File`
     * in lower right corner press `Create build folder`
     * in lower right corner press `Configure`
 
-    ![generateGif](https://github.com/UnitTestBot/unittestbot.github.io/raw/source/resources/gifs/generate.gif )
+    ![generateGif]( https://github.com/UnitTestBot/unittestbot.github.io/raw/source/resources/gifs/generate.gif )
 
 8) #### Generate tests
     [More generate tests](generating-tests)
