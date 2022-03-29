@@ -1,8 +1,8 @@
 <!---
 name: Step by step
-route: /docs/cpp/advanced/step-by-step
+route: /docs/cpp/usage/step-by-step
 parent: Documentation
-menu: Advanced
+menu: usage
 description: step by step guide how generate tests with UTBotCpp   
 --->
 # Step by step release use

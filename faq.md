@@ -18,10 +18,10 @@ description: In case you've faced some issues, we may have already detected them
     `src`, `lib`, `build\src`, `build\lib`
 
 ### File not found in compilation_commands.json
-  * Delete build directory from your project path
+  * in VSCode inovke  `UTBot: Reset cache and configure project` command from the Command pallette `Shift + Ctrl + P` or `F1`
 
 ### bear make -j
-  * Delete build directory from your project path
+  * in VSCode inovke  `UTBot: Reset cache and configure project` command from the Command pallette `Shift + Ctrl + P` or `F1`
 
 ### UNAVAILABLE: No connection established in vscode
   * Check if utbot server is up

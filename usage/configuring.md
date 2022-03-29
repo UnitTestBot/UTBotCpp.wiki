@@ -9,7 +9,7 @@ description: When you initialize your C project with UTBot Wizard extension will
 # Configuring Project
 
 When you initialize your C project with UTBot Wizard, extension will suggest you to configure project. 
-Also, you may configure project afterwards using command 'UTBot: Configure project' in pallet.
+Also, you may configure project afterwards using command `UTBot: Configure project` or `UTBot: Reset cache and configure project` in pallet.
 
 ## Project Configuration Steps
 

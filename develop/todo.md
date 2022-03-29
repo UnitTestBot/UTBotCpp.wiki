@@ -1,3 +1,11 @@
+<!---
+name: ToDo
+route: /docs/cpp/develop/todo
+parent: Documentation
+menu: develop
+description: Feture feature list   
+--->
+
 # ToDo list
 
 List of features that we want to support in the future
@@ -17,6 +25,8 @@ List of features that we want to support in the future
   | exceptions (test that rise exception, error suite test) | |
   | template function | |
   | date and time | |
+  | stubs for c++ |  |
+  | test class constructors |  |
 
 ### C++ Parameters and return types
   

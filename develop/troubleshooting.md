@@ -1,3 +1,11 @@
+<!---
+name: Troubleshooting
+route: /docs/cpp/develop/troubleshooting
+parent: Documentation
+menu: develop
+description: List of frequently problem   
+--->
+
 ## Troubleshooting the build
 
 ### Read -i invalid option

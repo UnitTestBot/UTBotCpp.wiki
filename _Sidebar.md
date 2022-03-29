@@ -20,7 +20,7 @@
   * [How UTBot Works](utbot-inside)
   * [Makefiles](makefiles)
   * [Symbolic Stdin](symbolic-stdin)
-  * [Interactive Mode](Interactive-mode)
+  * [Interactive Mode](interactive-mode)
   * [UTBot Logging Principles](utbot-logging)
   * [Targets](targets)
   * [Supported C Syntax](c-syntax)
