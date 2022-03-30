@@ -48,16 +48,27 @@ Supported and tested development configuration are Ubuntu 18.04 / 20.04 or Windo
 
 ## Build VS Code plugin
 
-5. Launch VS Code on your local machine. Use VS Code [Remote-SSH](https://code.visualstudio.com/docs/remote/ssh) to get access to the docker insides. Navigate to `UTBotCpp/vscode-plugin` directory and run `build.sh` script.
-6. Press F5 (*Run Extension*). This will run UTBot VS Code plugin.
-7. A new VS Code window will open; this window will have UTBot VS Code plugin enabled. In this new folder, open `UTBotCpp/integration-tests/c-example` directory.
-8. When UTBot Quickstart Wizard requests you to enter server host and port, specify `localhost` and UTBot server run port 2121, respectively.
+1. Launch VS Code on your local machine. Use VS Code [Remote-SSH](https://code.visualstudio.com/docs/remote/ssh) to get access to the docker insides. Navigate to `UTBotCpp/vscode-plugin` directory and run `build.sh` script.
+2. Press F5 (*Run Extension*). This will run UTBot VS Code plugin.
+3. A new VS Code window will open; this window will have UTBot VS Code plugin enabled. In this new folder, open `UTBotCpp/integration-tests/c-example` directory.
+4. When UTBot Quickstart Wizard requests you to enter server host and port, specify `localhost` and UTBot server run port 2121, respectively.
    ![Oops, something went wrong! Please look at wizardInstall.gif](https://raw.githubusercontent.com/UnitTestBot/unittestbot.github.io/source/resources/gifs/wizardInstall.gif "UTBot Wizard Demo")
-9. Select project path as `/home/utbot/UTBotCpp/integration-tests/c-example`;
-10. You are now ready to experience UTBot capabilities! You can view possible commands in Command Palette (Press F1 and type in UTBot).
+5. Select project path as `/home/utbot/UTBotCpp/integration-tests/c-example`;
+6. You are now ready to experience UTBot capabilities! You can view possible commands in Command Palette (Press F1 and type in UTBot).
 
 If you want to change UTBot test generation preferences, you can edit them in  File > Preferences > Settings > Extensions > UnitTestBot.
 After UTBot configuration, you can select your source directories with the tab on the VSCode toolbar on the left. Then, you can generate tests with the use of Command Palette. Press **F1** and type in "UTBot": You will see tests generation options.
+
+## How to develop UTBotCpp with VS Code
+
+1. Launch VS Code on your local machine. Use VS Code [Remote-SSH](https://code.visualstudio.com/docs/remote/ssh) to get access to the docker insides. Navigate to `UTBotCpp/server` directory and run `build.sh` script.
+2. Install necessary plugins [C/C++ Extension Pack](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools-extension-pack), [GDB Debug](https://marketplace.visualstudio.com/items?itemName=DamianKoper.gdb-debug)
+3. Add debug configuration `Run -> Add configuration` and choose `(gdb) launch` set:
+    * `"program": "${workspaceFolder}/build/utbot"`
+    * `"args": ["server", "--verbosity=trace"]`
+4. Configure from CMake
+5. Build and Run
+
 
 ## How to develop UTBotCpp with an CLion
 
