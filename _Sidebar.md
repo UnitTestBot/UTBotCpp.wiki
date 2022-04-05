@@ -1,32 +1,49 @@
 ### General
-  * [Home](Home)
-  * [System Requirements](system-requirements)
+
+* [Home](Home)
+* [System Requirements](system-requirements)
+
 ### Installation
-  * [UTBot Server](install-server)
-  * [VS Code Plugin](install-vscode-plugin)
-  * [Use Cases](use-cases)
+
+* [UTBot Server](install-server)
+* [VS Code Plugin](install-vscode-plugin)
+* [Use Cases](use-cases)
+
 ### Usage
-  * [Step by step](step-by-step)
-  * [Quickstart with UTBot Wizard](wizard)
-  * [Statusbar Icons](status-bar-icons)
-  * [VS Code Extension Settings](vscode-extension-settings)
-  * [Configuring Project](configuring)
-  * [Generating Tests](generating-tests)
-  * [Formatting Tests](format-tests)
-  * [Run Generated Tests](run-generated-tests)
-  * [Stubs](stubs)
-  * [Command Line Interface](command-line-interface)
+
+* [Step by step](step-by-step)
+* [Quickstart with UTBot Wizard](wizard)
+* [Statusbar Icons](status-bar-icons)
+* [VS Code plugin](vscode-plugin)
+* [VS Code Extension Settings](vscode-extension-settings)
+* [Configuring Project](configuring)
+* [Generating Tests](generating-tests)
+* [Formatting Tests](format-tests)
+* [Run Generated Tests](run-generated-tests)
+* [Stubs](stubs)
+* [Command Line Interface](command-line-interface)
+
 ### Advanced
-  * [How UTBot Works](utbot-inside)
-  * [Makefiles](makefiles)
-  * [Symbolic Stdin](symbolic-stdin)
-  * [Interactive Mode](interactive-mode)
-  * [UTBot Logging Principles](utbot-logging)
-  * [Targets](targets)
-  * [Supported C Syntax](c-syntax)
-  * [Supported C++ Syntax](cpp-syntax)
+
+* [How UTBot Works](utbot-inside)
+* [Makefiles](makefiles)
+* [Symbolic Stdin](symbolic-stdin)
+* [UTBot Logging Principles](utbot-logging)
+* [Targets](targets)
+* [Compile database](compile-database)
+* [Coverage](coverage)
+* [Generating and running test](generating-and-runnig-tests)
+* [Incrementality](incrementality)
+* [Linking bitcode](linking-bitcode)
+* [Preparing source for klee](preparing-source-for-klee)
+* [Stubs inside](stubs-inside)
+* [Supported C Syntax](c-syntax)
+* [Supported C++ Syntax](cpp-syntax)
+
 ### Develop
-  * [Build](build)
-  * [ToDo](todo)
-  * [Troubleshooting](troubleshooting)
+
+* [Build](https://github.com/UnitTestBot/UTBotCpp/blob/main/DEVNOTE.md)
+* [ToDo](todo)
+* [Troubleshooting](troubleshooting)
+
 ### [FAQ](faq)
