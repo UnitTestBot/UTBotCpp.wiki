@@ -2,8 +2,8 @@
 name: ToDo
 route: /docs/cpp/develop/todo
 parent: Documentation
-menu: develop
-description: Feture feature list   
+menu: Develop
+description: Feature feature list   
 --->
 
 # ToDo list
