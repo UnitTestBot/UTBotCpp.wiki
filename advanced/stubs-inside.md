@@ -85,7 +85,7 @@ except the tested one with stubs. Prior to tests generation, UTBot creates a stu
 project. When the generation request specifies to use stubs, UTBot links all project targets except one not from source
 files, but from stub files. UTBot uses exactly the same commands for stubs compilation and linkage, as it would use for
 source files. For example, when tests generation for helper.a with stubs is requested in c-example project, targets will
-be replaced to stubs according to Figure 6.
+be replaced to stubs according to figure above.
 
 Running tests with symbolic stubs. Apart from generated tests, UTBot also generates Makefiles(Section 3.9) to run them.
 This Makefiles contains commands to build each test with or without stubs, and commands to run built test with/without

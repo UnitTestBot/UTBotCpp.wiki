@@ -39,7 +39,7 @@ tests [more info](generating-and-running-tests) with a single click and see the 
 VSCode Panel. UTBot uses Makefiles for test runs [more info](incrementality), so UTBot tests can be used in continuous
 integration.
 
-![UTBotCpp pipeline](file:///C:/Users/kWX1061625/work/ACM%20Conference%20Proceedings%20Primary%20Article%20Template/pipeline-utbot.png)
+![UTBotCpp pipeline](https://github.com/UnitTestBot/unittestbot.github.io/raw/source/resources/images/pipelineUtbot.png)
 
 The most important things are described below in sequential order.
 

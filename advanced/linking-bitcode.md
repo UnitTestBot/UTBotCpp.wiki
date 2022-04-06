@@ -55,7 +55,7 @@ together into the project target, operating in accordance with the following rul
 
 After linkage, UTBot will have a module with a KLEE entry function wrapper for the code and all symbols, which the
 project function might call. Such a module can be passed to KLEE. Suppose that test generation is requested for
-functions inside file3.c. Then UTBot will traverse c-example project as presented in figure after.
+functions inside file3.c. Then UTBot will traverse c-example project as presented in figure below.
 
 ![linking scheme](https://github.com/UnitTestBot/unittestbot.github.io/raw/source/resources/images/linkExample.png)
 
