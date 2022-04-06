@@ -6,9 +6,6 @@ menu: Usage
 description: Before you start working with UnitTestBot, it's worth to pay attention on the IDE's status bar and UTBot-specific controls.
 --->
 
-import ConnectionOkImg from '/resources/images/connectionOK.png'; import ConnectionAlertImg from '
-/resources/images/connectionALERT.png';
-
 # Statusbar Icons
 
 Before you start working with UnitTestBot, it's worth to pay attention to the IDE's status bar and UTBot-specific
