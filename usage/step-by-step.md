@@ -2,7 +2,7 @@
 name: Step by step
 route: /docs/cpp/usage/step-by-step
 parent: Documentation
-menu: usage
+menu: Usage
 description: step by step guide how generate tests with UTBotCpp   
 --->
 
