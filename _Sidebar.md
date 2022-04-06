@@ -42,7 +42,6 @@
 
 ### Develop
 
-* [Build](https://github.com/UnitTestBot/UTBotCpp/blob/main/DEVNOTE.md)
 * [ToDo](todo)
 * [Troubleshooting](troubleshooting)
 
