@@ -37,6 +37,7 @@
 * [Linking bitcode](linking-bitcode)
 * [Preparing source for klee](preparing-sources-for-klee)
 * [Stubs inside](stubs-inside)
+* [KLEE patches](klee-patches)
 * [Supported C Syntax](c-syntax)
 * [Supported C++ Syntax](cpp-syntax)
 
