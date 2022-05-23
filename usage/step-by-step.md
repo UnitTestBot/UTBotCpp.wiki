@@ -30,9 +30,9 @@ description: step by step guide how generate tests with UTBotCpp
 
    ![serverinstallGif](https://github.com/UnitTestBot/unittestbot.github.io/raw/source/resources/gifs/serverInstall.gif)
 
-2) #### `(remote only)` Install VSCode SFTP plugin (skip if you alredy have installed SFTP plugin)
+2) #### `(remote only)` Install VSCode SFTP plugin (skip if you already have installed SFTP plugin)
     * [link](https://marketplace.visualstudio.com/items?itemName=Natizyskunk.sftp)
-    * in VSCode invoke `Developer: Reload Window`command from the Command pallette `Shift + Ctrl + P` or `F1`
+    * in VSCode invoke `Developer: Reload Window` command from the Command Palette `Shift + Ctrl + P` or `F1`
 
    ![sftpinstallGif](https://github.com/UnitTestBot/unittestbot.github.io/raw/source/resources/gifs/sftpinstall.gif)
 
@@ -40,7 +40,7 @@ description: step by step guide how generate tests with UTBotCpp
    [More about VSCode plugin install](install-vscode-plugin)
     * `(remote only)` download archive from [github releases page](https://github.com/UnitTestBot/UTBotCpp/releases)
     * `(remote only)` unarchive zip
-    * in VSCode inovke `Extensions: Install from VSIX` command from the Command pallette `Shift + Ctrl + P` or `F1`
+    * in VSCode inovke `Extensions: Install from VSIX` command from the Command Palette `Shift + Ctrl + P` or `F1`
     * choose the `utbot_plugin.vsix` file, that contains in release zip archive.
 
    ![clientinstallGif](https://github.com/UnitTestBot/unittestbot.github.io/raw/source/resources/gifs/clientInstall.gif)
@@ -51,9 +51,9 @@ description: step by step guide how generate tests with UTBotCpp
     * `File` -> `Open Folder`
 
 5) #### `(remote only)` Add SFTP config
-    * in VSCode invoke `SFTP: config` command from the Command pallette `Shift + Ctrl + P` or `F1`
+    * in VSCode invoke `SFTP: config` command from the Command Palette `Shift + Ctrl + P` or `F1`
     * fill with your data
-    * in VSCode inovke `SFTP: Sync Local -> Remote` command from the Command pallette `Shift + Ctrl + P` or `F1`
+    * in VSCode invoke `SFTP: Sync Local -> Remote` command from the Command Palette `Shift + Ctrl + P` or `F1`
     * check files on server
 
    ![sftpconfigGif](https://github.com/UnitTestBot/unittestbot.github.io/raw/source/resources/gifs/sftpconfig.gif)
@@ -72,15 +72,15 @@ description: step by step guide how generate tests with UTBotCpp
 
 6) #### Configure VSCode plugin
    [More about UTBot wizard](wizard)
-    * in VSCode inovke `Run UTBot: Quickstart Wizard` command from the Command pallette `Shift + Ctrl + P` or `F1`
+    * in VSCode invoke `Run UTBot: Quickstart Wizard` command from the Command Palette `Shift + Ctrl + P` or `F1`
     * `Host` on `Connection` page
         * `(same machine)` set `127.0.0.1`
         * `(remote only)` set same with SFTP host ip
-    * `Port` on `Connection` page by defult `2121`, or `$PORT` that you use then run `./utbot_server_restart.sh $PORT`
+    * `Port` on `Connection` page by default `2121`, or `$PORT` that you use then run `./utbot_server_restart.sh $PORT`
     * `Remote Path` page
         * `(same machine)` set path to project that you open
         * `(remote only)` set same with SFTP remotePath
-    * use defaults`Build Directory` and `CMake Options`
+    * use defaults `Build Directory` and `CMake Options`
     * press Finish
     * Open `UTBot explorer` from left corner or press F1 and type `View: Show UTBot explorer`
 
@@ -96,14 +96,14 @@ description: step by step guide how generate tests with UTBotCpp
 8) #### Generate tests
    [More generate tests](generating-tests)
     - For project
-        * in VSCode inovke `UTBot: Generate Tests For Project` command from the Command pallette `Shift + Ctrl + P`
+        * in VSCode invoke `UTBot: Generate Tests For Project` command from the Command Palette `Shift + Ctrl + P`
           or `F1`
         * right click in VSCode folder explorer and click `UTBot: Generate Tests For Project`
     - For file open file
-        * in VSCode inovke `UTBot: Generate Tests For Current File` command from the Command pallette `Shift + Ctrl + P`
+        * in VSCode invoke `UTBot: Generate Tests For Current File` command from the Command palette `Shift + Ctrl + P`
           or `F1`
         * right click on it `Generate Tests` -> `for Current File`
     - For function open file with function
-        * place the carriage in function body, inovke `UTBot: Generate Tests For Current Function` command from the
-          Command pallette `Shift + Ctrl + P` or `F1`
+        * place the carriage in function body, invoke `UTBot: Generate Tests For Current Function` command from the
+          Command Palette `Shift + Ctrl + P` or `F1`
         * right click on function body `Generate Tests` -> `for Current Function`
