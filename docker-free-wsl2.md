@@ -62,45 +62,38 @@ sudo ./unpack_and_run_utbot.sh
   
 * User need to check the latest version of UTBot from (release artifacts)[https://github.com/UnitTestBot/UTBotCpp/releases]
   URL is taken from **Assets** (utbot-release-XXXX.zip)[https://github.com/UnitTestBot/UTBotCpp/releases/download/v1.0.167/utbot-release-1.0.167.zip]
-
 * Make the directory for UTBotCpp 
   ```
   utbot@userhwlp:~$ mkdir utbotcpp 
   ```
-
 * Go into created directory utbotcpp
   ```
   utbot@userhwlp:~$ cd utbotcpp 
   ```
-
 * Download archive from release artifacts
   ```
   utbot@userhwlp:~/utbotcpp$ wget https://github.com/UnitTestBot/UTBotCpp/releases/download/v1.0.167/utbot-release-1.0.167.zip
   ```
-
 * Unarchive downloaded zip (install unzip `sudo apt-get install unzip` first!)
   ```
   utbot@userhwlp:~/utbotcpp$ unzip utbot-release-1.0.167.zip
   ```
-
 * Unarchive dowloaded zip (install unzip `sudo apt-get install unzip` first!)
   ```
   utbot@userhwlp:~/utbotcpp$ unzip utbot-release-1.0.167.zip
   ```
-
 * Unpack tar 
   ```
   utbot@userhwlp:~/utbotcpp$ tar -xvzf utbot_distr.tar.gz
   ```
-  
 * Install and run server under the `root`
   ```
-  utbot@userhwlp:~/utbotcpp$ chmod +x unpack_and_run_utbot.sh && ./unpack_and_run_utbot.sh
+  utbot@userhwlp:~/utbotcpp$ sudo chmod +x unpack_and_run_utbot.sh && ./unpack_and_run_utbot.sh
   ```
+  **NB!** UTBot need to be run under the root to get an access to Windows File System with necessary privileges. 
 
 To run correctly UTBot server need correctly configured build-related and `gcc-9` packages.
 You can install it by running script
-
 ```bash
 #!/bin/bash
 
@@ -113,8 +106,6 @@ sudo apt-get update -y
 sudo apt-get install gcc-9 g++-9 -y
 sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-9 60 --slave /usr/bin/g++ g++ /usr/bin/g++-9
 sudo update-alternatives --config gcc
-
-select gcc-9
 ```
 ## Restart UTBot server
 Where are several ways to restart the UTBot server:
@@ -130,4 +121,5 @@ Where are several ways to restart the UTBot server:
   ```
   utbot@userhwlp:~$ sudo ~/utbotcpp/utbot_distr/utbot_server_restart.sh
   ```
-   
+## VC plugin setup
+Due to 
