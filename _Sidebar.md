@@ -22,7 +22,7 @@
 * [Run Generated Tests](run-generated-tests)
 * [Stubs](stubs)
 * [Command Line Interface](command-line-interface)
-* [Docker-free UTBotCpp in WLS2](docker-free-wsl2)
+* [Docker-free UTBot in WLS2](docker-free-wsl2)
 
 ### Advanced
 
