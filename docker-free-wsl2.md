@@ -121,5 +121,15 @@ Where are several ways to restart the UTBot server:
   ```
   utbot@userhwlp:~$ sudo ~/utbotcpp/utbot_distr/utbot_server_restart.sh
   ```
-## VC plugin setup
-Due to 
+## VC UTBot plugin setup
+Due to single FS project organization you don't need synchronize the project source on Windows with WSL2 UTBot server.
+As a result you don't need SFTP plugin.
+While mandatory setup of UTBot plugin (Run UTBot: Quickstart wizard) you need 
+* `Connection` step:
+  Type `localhost` in **Host**  field (**NB!** not `127.0.0.1`, not temporary IP that is temporary appointed to WSL2 container)
+  Type `2121` in **Port**  field
+* `Remote Path` step:
+  Type `/mnt/d/dev/c-example-my-vc` for windows project from  `d:\dev\c-example-my-vc` in **Remote Path** field
+
+That is all!
+Good luck!
