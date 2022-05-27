@@ -92,8 +92,8 @@ sudo ./unpack_and_run_utbot.sh
   ```
   **NB!** UTBot need to be run under the root to get an access to Windows File System with necessary privileges. 
 
-To run correctly UTBot server need correctly configured build-related and `gcc-9` packages.
-You can install it by running script
+To run correctly UTBot server need well-configured build-related and `gcc-9` packages.
+You can do it by running the following script
 ```bash
 #!/bin/bash
 
@@ -126,8 +126,8 @@ Due to single FS project organization you don't need synchronize the project sou
 As a result you don't need SFTP plugin.
 While mandatory setup of UTBot plugin (Run UTBot: Quickstart wizard) you need 
 * `Connection` step:
-  Type `localhost` in **Host**  field (**NB!** not `127.0.0.1`, not temporary IP that is temporary appointed to WSL2 container)
-  Type `2121` in **Port**  field
+  - Type `localhost` in **Host**  field (**NB!** not `127.0.0.1`, not temporary IP that is temporary appointed to WSL2 container)
+  - Type `2121` in **Port**  field
 * `Remote Path` step:
   Type `/mnt/d/dev/c-example-my-vc` for windows project from  `d:\dev\c-example-my-vc` in **Remote Path** field
 
