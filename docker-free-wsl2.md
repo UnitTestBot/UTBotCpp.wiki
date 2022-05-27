@@ -13,8 +13,8 @@ That can be done by command:
 PS C:\Users\user>wsl --install -d Ubuntu-18.04
 ```
 
-## After the installation you have initial setup for WSL2 user (just for unification we recommend name it 'utbot'):
-```
+After the installation you have initial setup for WSL2 user (just for unification we recommend name it 'utbot'):
+```bash
 Installing, this may take a few minutes...
 Please create a default UNIX user account. The username does not need to match your Windows username.
 For more information visit: https://aka.ms/wslusers
@@ -31,7 +31,7 @@ utbot@userhwlp:~$
 
 At this point the WSL2 initial container installation is finished. 
 By default new UTBot WSL2 container is called **Ubuntu-18.04**.
-```
+```PowerShell
 PS C:\Users\u00663918> wsl --list --verbose
   NAME                   STATE           VERSION
   Ubuntu-18.04           Running         2      <---------- Newly installed WSL2 container   
@@ -63,31 +63,31 @@ sudo ./unpack_and_run_utbot.sh
 * User need to check the latest version of UTBot from (release artifacts)[https://github.com/UnitTestBot/UTBotCpp/releases]
   URL is taken from **Assets** (utbot-release-XXXX.zip)[https://github.com/UnitTestBot/UTBotCpp/releases/download/v1.0.167/utbot-release-1.0.167.zip]
 * Make the directory for UTBotCpp 
-  ```
+  ```bash
   utbot@userhwlp:~$ mkdir utbotcpp 
   ```
 * Go into created directory utbotcpp
-  ```
+  ```bash
   utbot@userhwlp:~$ cd utbotcpp 
   ```
 * Download archive from release artifacts
-  ```
+  ```bash
   utbot@userhwlp:~/utbotcpp$ wget https://github.com/UnitTestBot/UTBotCpp/releases/download/v1.0.167/utbot-release-1.0.167.zip
   ```
 * Unarchive downloaded zip (install unzip `sudo apt-get install unzip` first!)
-  ```
+  ```bash
   utbot@userhwlp:~/utbotcpp$ unzip utbot-release-1.0.167.zip
   ```
 * Unarchive dowloaded zip (install unzip `sudo apt-get install unzip` first!)
-  ```
+  ```bash
   utbot@userhwlp:~/utbotcpp$ unzip utbot-release-1.0.167.zip
   ```
 * Unpack tar 
-  ```
+  ```bash
   utbot@userhwlp:~/utbotcpp$ tar -xvzf utbot_distr.tar.gz
   ```
 * Install and run server under the `root`
-  ```
+  ```bash
   utbot@userhwlp:~/utbotcpp$ sudo chmod +x unpack_and_run_utbot.sh && ./unpack_and_run_utbot.sh
   ```
   **NB!** UTBot need to be run under the root to get an access to Windows File System with necessary privileges. 
@@ -110,15 +110,15 @@ sudo update-alternatives --config gcc
 ## Restart UTBot server
 Where are several ways to restart the UTBot server:
 * Restart UTBot server only. You can do it by the command from home directory of `utbot` user inside WSL2 container:
-  ```
+  ```bash
   utbot@userhwlp:~$ sudo ~/utbotcpp/utbot_distr/utbot_server_restart.sh
   ```
 * Restart WSL2 subsystem from PowerShell command line
-  ```
+  ```PowerShell
   PS C:\Users\u00663918> wsl --terminate Ubuntu-18.04
   ```
   After that you need to run WSL2 container **Ubuntu-18.04** again and start the server by internal script
-  ```
+  ```bash
   utbot@userhwlp:~$ sudo ~/utbotcpp/utbot_distr/utbot_server_restart.sh
   ```
 ## VC UTBot plugin setup
