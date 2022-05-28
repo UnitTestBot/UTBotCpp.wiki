@@ -60,8 +60,9 @@ sudo ./unpack_and_run_utbot.sh
 ```
  
   
-* User need to check the latest version of UTBot from (release artifacts)[https://github.com/UnitTestBot/UTBotCpp/releases]
-  URL is taken from **Assets** (utbot-release-XXXX.zip)[https://github.com/UnitTestBot/UTBotCpp/releases/download/v1.0.167/utbot-release-1.0.167.zip]
+* You need to check the latest version of UTBot from [release artifacts](https://github.com/UnitTestBot/UTBotCpp/releases).
+  Please, find the URL of artifacts that is taken from **Assets**. As an example: [https://github.com/UnitTestBot/UTBotCpp/releases/download/v1.0.167/utbot-release-1.0.167.zip](https://github.com/UnitTestBot/UTBotCpp/releases/download/v1.0.167/utbot-release-1.0.167.zip).
+  Here "1.0.167" is the latest version at the time of writing.
 * Make the directory for UTBotCpp 
   ```bash
   utbot@userhwlp:~$ mkdir utbotcpp 
