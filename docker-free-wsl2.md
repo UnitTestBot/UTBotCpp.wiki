@@ -79,10 +79,6 @@ sudo ./unpack_and_run_utbot.sh
   ```bash
   utbot@userhwlp:~/utbotcpp$ unzip utbot-release-1.0.167.zip
   ```
-* Unarchive dowloaded zip (install unzip `sudo apt-get install unzip` first!)
-  ```bash
-  utbot@userhwlp:~/utbotcpp$ unzip utbot-release-1.0.167.zip
-  ```
 * Unpack tar 
   ```bash
   utbot@userhwlp:~/utbotcpp$ tar -xvzf utbot_distr.tar.gz
