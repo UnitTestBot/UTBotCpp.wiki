@@ -60,3 +60,42 @@ Indicates that an issue, pull request, or discussion needs more information.
 
 This will not be worked on. 
 Indicates that work won't continue on an issue, pull request, or discussion.
+
+#
+
+![customer](https://user-images.githubusercontent.com/105667799/170931035-0e5493ba-5332-45bc-957f-013c14396dfd.png)
+
+Issues from customers.
+
+#
+
+![cpp](https://user-images.githubusercontent.com/105667799/170931051-84a821a3-7515-4611-a3de-37354ada05a6.png)
+
+Related to generation tests for C++.
+
+#
+
+![performance](https://user-images.githubusercontent.com/105667799/170931061-a20a78bc-6522-4cb2-9b06-f37894793115.png)
+
+Performance issues.
+
+#
+
+![need to check](https://user-images.githubusercontent.com/105667799/170931073-c2761ad5-245e-42a2-9977-7622767407af.png)
+
+Check if the issue can be reproduced in last version.
+
+#
+
+![klee](https://user-images.githubusercontent.com/105667799/170931087-00e74e36-cb53-4480-b2c3-cc6c9b861f33.png)
+
+Related to internal work of KLEE.
+
+#
+
+![infrastructure](https://user-images.githubusercontent.com/105667799/170931096-071afb29-0585-4990-a770-fc4bc6efc92d.png)
+
+Infrastructure issues.
+
+#
+
