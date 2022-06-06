@@ -125,15 +125,15 @@ When set to `True`, UnitTestBot generates tests for C static functions, otherwis
 >
 > In C, a static function is not visible outside of its translation unit, which is the object file it is compiled into. In other words, making a function static limits its scope. Due to this, you can think of a static function as of  "private" function in other programming languages. It's commonly believed, that such functions shouldn't be tested, as they are not visible outside and can't be called elsewhere. However, as some projects (e.g. GNU Coreutils) tend to implement the main functionality inside static functions, UnitTestBot gives an opportunity to test them as well.
 
-## Apply Huawei's Five Step Rule Standard
+## Verbose formatting
 
 **Expected value format**: `boolean (checkbox)`;
 
 **Default value**:  `False`;
 
-**JSON identifier**: `unittestbot.testsGeneration.applyHuawei'sFiveStepRuleStandard`.
+**JSON identifier**: `unittestbot.testsGeneration.verboseFormatting`.
 
-When set to `True` UnitTestBot generates tests in accordance with Huawei's Five Step Rule Standard (verbose formatting),
+When set to `True` UnitTestBot generates tests in accordance verbose formatting,
 otherwise the tests are generated in a simpler form and take less space (lines of code).
 
 ## Stubs
