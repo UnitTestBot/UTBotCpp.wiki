@@ -1,3 +1,10 @@
+<!---
+name: Docker-free UTBot in WLS2
+route: /docs/cpp/usage/docker-free-wsl2
+parent: Documentation
+menu: Usage
+--->
+
 # Docker-free UTBot in WLS2
 
 If you have a project on Windows you may like to use lightweight solution for the UTBot that is based on WSL2 virtualization approach.
