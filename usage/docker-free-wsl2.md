@@ -8,7 +8,7 @@ and the [Windows 10 Upgrade Assistance](https://support.microsoft.com/en-us/topi
 is the best way to go.
 
 In the simplest variant you need to create an empty WSL2 container with recommended version of Ubuntu (currently it is **Ubuntu 18.04**)
-That can be done by command (may require the `Administrator's` privileging):
+That can be done by command (may need administrator privileges):
 ```
 PS C:\Users\user>wsl --install -d Ubuntu-18.04
 ```
