@@ -8,7 +8,7 @@ and the [Windows 10 Upgrade Assistance](https://support.microsoft.com/en-us/topi
 is the best way to go.
 
 In the simplest variant you need to create an empty WSL2 container with recommended version of Ubuntu (currently it is **Ubuntu 18.04**)
-That can be done by command:
+That can be done by command (may require the `Administrator's` privileging):
 ```
 PS C:\Users\user>wsl --install -d Ubuntu-18.04
 ```
@@ -39,7 +39,7 @@ PS C:\Users\u00663918> wsl --list --verbose
 Now you need to install the UTBot server in it.
 
 For the common case this step is described in the [install server](https://github.com/UnitTestBot/UTBotCpp/wiki/install-server)
-document, but this simplified WSL2 installation has some specific and described below.
+document, but this simplified WSL2 installation has some specifics and is described below.
 
 ## Step by step UTBot server installation and the first run
 **Hint**: you can skip this section by running the script from home **utbot** folder:
@@ -105,7 +105,7 @@ sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-9 60 --slave /u
 sudo update-alternatives --config gcc
 ```
 ## Restart UTBot server
-Where are several ways to restart the UTBot server:
+There are several ways to restart the UTBot server:
 * Restart UTBot server only. You can do it by the command from home directory of `utbot` user inside WSL2 container:
   ```bash
   utbot@userhwlp:~$ sudo ~/utbotcpp/utbot_distr/utbot_server_restart.sh
