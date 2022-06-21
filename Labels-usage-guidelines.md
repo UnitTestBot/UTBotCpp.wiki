@@ -44,7 +44,7 @@ Indicates that a maintainer wants help on an issue or pull request.
 
 ![invalid](https://user-images.githubusercontent.com/105667799/170537586-ef98f24c-d12d-47b3-95eb-e396c2a14337.png)
 
-This doesn't seem right.
+This issue / PR doesn't seem right.
 Indicates that an issue, pull request, or discussion is no longer relevant.
 
 #
