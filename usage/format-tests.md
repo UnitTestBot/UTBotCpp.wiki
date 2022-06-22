@@ -13,7 +13,7 @@ UnitTestBot supports two formatting styles for generated tests:
 * **Short form**: so-called "one-liners", concise checks that are suitable for utility functions with many branches to
   cover;
 * **Verbose form**: parameters declarations, expected and actual values, the function call are placed on separated
-  lines (aka "Huawei's Five Rules"). Tests are easy to read and understand, but they occupy much more space in the code
+  lines (aka "Five Rules Standard"). Tests are easy to read and understand, but they occupy much more space in the code
   editor.
 
 > ✔️ **Statusbar**
