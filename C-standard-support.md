@@ -57,6 +57,7 @@
 - [Generic selection](https://en.cppreference.com/w/c/language/generic)
 ***
 # UTBot examples
+> Note: all of the following examples can be found [here](https://github.com/UnitTestBot/UTBotCpp/tree/main/integration-tests/c-example/lib)
 ## Basic types
 ### Char
 ```cpp
