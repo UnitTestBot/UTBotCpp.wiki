@@ -214,3 +214,66 @@ TEST(regression, long_double_arith_test_2)
 }
 ```
 </details> 
+
+## Enums
+
+```cpp
+enum Sign {
+    NEGATIVE,
+    ZERO,
+    POSITIVE
+};
+
+int getSignValue(enum Sign s) {
+    switch (s) {
+        case NEGATIVE:
+            return 0;
+        case ZERO:
+            return 1;
+        case POSITIVE:
+            return 2;
+        default:
+            return -1;
+    }
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+TEST(regression, getSignValue_test_1)
+{
+    int actual = getSignValue(NEGATIVE);
+    EXPECT_EQ(0, actual);
+}
+
+TEST(regression, getSignValue_test_2)
+{
+    int actual = getSignValue(ZERO);
+    EXPECT_EQ(1, actual);
+}
+
+TEST(regression, getSignValue_test_3)
+{
+    int actual = getSignValue(POSITIVE);
+    EXPECT_EQ(2, actual);
+}
+```
+</details> 
+
+***
+
+### Example template
+
+```cpp
+// Enter the source code
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+// Enter generated tests
+```
+</details> 
