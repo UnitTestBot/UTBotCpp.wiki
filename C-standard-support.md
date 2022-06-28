@@ -5,7 +5,7 @@
     - **[extended]** __int128 / __uint128
     - _Bool ✔️ [[example]](#_bool-type)
     - floating-point types ✔️ [[example]](#floating-point-types)
-- [Enums](https://en.cppreference.com/w/c/language/enum)
+- [Enums](https://en.cppreference.com/w/c/language/enum) ✔️ (#enums)
 - [Arrays](https://en.cppreference.com/w/c/language/array)
     - arrays of constant known size
     - variable-length array
