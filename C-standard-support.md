@@ -39,4 +39,8 @@
     - [const](https://en.cppreference.com/w/c/language/const)
     - [volatile](https://en.cppreference.com/w/c/language/volatile)
     - [restrict](https://en.cppreference.com/w/c/language/restrict)
-    
+- [Program support utilities](https://en.cppreference.com/w/c/program)
+- [Error handling](https://en.cppreference.com/w/c/error)
+    - errno
+    - assert
+- [Dynamic memory management](https://en.cppreference.com/w/c/memory)
