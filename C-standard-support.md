@@ -77,34 +77,14 @@ signed long long int max_long(long long a, signed long long b) {
 ```cpp
 TEST(regression, max_long_test_1)
 {
-    // Construct input
-    long long a = 0LL;
-    long long b = -1LL;
-
-    // Expected output
-    long long expected = 0LL;
-
-    // Trigger the function
-    long long actual = max_long(a, b);
-
-    // Check results
-    EXPECT_EQ(expected, actual);
+    long long actual = max_long(0LL, -1LL);
+    EXPECT_EQ(0LL, actual);
 }
 
 TEST(regression, max_long_test_2)
 {
-    // Construct input
-    long long a = 0LL;
-    long long b = 0LL;
-
-    // Expected output
-    long long expected = 0LL;
-
-    // Trigger the function
-    long long actual = max_long(a, b);
-
-    // Check results
-    EXPECT_EQ(expected, actual);
+    long long actual = max_long(0LL, 0LL);
+    EXPECT_EQ(0LL, actual);
 }
 ```
 </details>
