@@ -2,7 +2,7 @@
 - [Basic types](https://en.cppreference.com/w/c/language/type):
     - char ✔️ [[examples]](#char)
     - integral types ✔️  [[examples]](#integral-types)
-    - **[extended]** __int128 / __uint128
+    - **[extended]** __int128 / __uint128 
     - _Bool ✔️ [[examples]](#_bool-type)
     - floating-point types ✔️ [[examples]](#floating-point-types)
 - [Enums](https://en.cppreference.com/w/c/language/enum) ✔️ [[examples]](#enums)
