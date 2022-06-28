@@ -23,7 +23,6 @@
     - pointers to functions
     - pointers to void
     - multidimensional pointers
-- Static variables
 - [Statements and loops](https://en.cppreference.com/w/c/language/statements)
     - [if](https://en.cppreference.com/w/c/language/if)
     - [switch](https://en.cppreference.com/w/c/language/switch) 
