@@ -32,6 +32,7 @@
     - [break](https://en.cppreference.com/w/c/language/break)
     - [goto](https://en.cppreference.com/w/c/language/goto)
     - [conditional (ternary) operator](https://en.cppreference.com/w/c/language/operator_other#Conditional_operator)
+- [Typedefs](https://en.cppreference.com/w/c/language/typedef)
 - [Preprocessor](https://en.cppreference.com/w/c/preprocessor)
     - [#if - #ifdef - #ifndef - #elif - #else - #endif](https://en.cppreference.com/w/c/preprocessor/conditional)
     - [#define](https://en.cppreference.com/w/c/preprocessor/replace)
@@ -239,6 +240,7 @@ TEST(regression, plain_isnan_test_2)
     EXPECT_EQ(0, actual);
 }
 ```
+</details>
 
 ## Enums
 
