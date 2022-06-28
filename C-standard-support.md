@@ -2,7 +2,7 @@
 # C features
 - [Basic types](https://en.cppreference.com/w/c/language/type):
     - char
-    - integral types :heavy_check_mark: [[example]](#intergal-types)
+    - integral types :heavy_check_mark: [[example]](#integral-types)
     - [extended] __int128 / __uint128
     - _Bool
     - floating-point types: float, double, long double
