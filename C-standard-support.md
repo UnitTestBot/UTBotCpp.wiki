@@ -8,6 +8,18 @@
     - _Bool
     - floating-point types: float, double, long double
 - [Enums](https://en.cppreference.com/w/c/language/enum)
+- [Arrays](https://en.cppreference.com/w/c/language/array)
+    - arrays of constant known size
+    - variable-length array
+    - arrays of unknown size
+    - multidimensional arrays
+- [Structs](https://en.cppreference.com/w/c/language/struct)
+- [Unions](https://en.cppreference.com/w/c/language/union)
+- [Functions](https://en.cppreference.com/w/c/language/functions)
+- [Pointers](https://en.cppreference.com/w/c/language/pointer)
+    - pointers to functions
+    - pointers to void
+
 - [Statements and loops](https://en.cppreference.com/w/c/language/statements)
     - [if](https://en.cppreference.com/w/c/language/if)
     - [switch](https://en.cppreference.com/w/c/language/switch) 
