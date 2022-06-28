@@ -1,11 +1,11 @@
 # C features
 - [Basic types](https://en.cppreference.com/w/c/language/type):
-    - char ✔️ [[example]](#char)
-    - integral types ✔️  [[example]](#integral-types)
+    - char ✔️ [[examples]](#char)
+    - integral types ✔️  [[examples]](#integral-types)
     - **[extended]** __int128 / __uint128
-    - _Bool ✔️ [[example]](#_bool-type)
-    - floating-point types ✔️ [[example]](#floating-point-types)
-- [Enums](https://en.cppreference.com/w/c/language/enum) ✔️ [[example]](#enums)
+    - _Bool ✔️ [[examples]](#_bool-type)
+    - floating-point types ✔️ [[examples]](#floating-point-types)
+- [Enums](https://en.cppreference.com/w/c/language/enum) ✔️ [[examples]](#enums)
 - [Arrays](https://en.cppreference.com/w/c/language/array)
     - arrays of constant known size
     - variable-length array
@@ -196,7 +196,6 @@ float long_double_arith(long double x) {
     }
 }
 ```
-
 <details> 
   <summary>Generated tests</summary>
 
@@ -214,6 +213,32 @@ TEST(regression, long_double_arith_test_2)
 }
 ```
 </details> 
+
+```cpp
+int plain_isnan(float x) {
+    if (x != x) {
+        return 1;
+    } else {
+        return 0;
+    }
+}
+```
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+TEST(regression, plain_isnan_test_1)
+{
+    int actual = plain_isnan(NAN);
+    EXPECT_EQ(1, actual);
+}
+
+TEST(regression, plain_isnan_test_2)
+{
+    int actual = plain_isnan(0.000000e+00);
+    EXPECT_EQ(0, actual);
+}
+```
 
 ## Enums
 
