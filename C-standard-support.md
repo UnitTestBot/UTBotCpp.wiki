@@ -1,4 +1,3 @@
-:heavy_check_mark: :x:
 # C features
 - [Basic types](https://en.cppreference.com/w/c/language/type):
     - char
@@ -21,7 +20,7 @@
     - static functions
 - [Pointers](https://en.cppreference.com/w/c/language/pointer)
     - pointers to functions
-    - pointers to void
+    - pointers to void :x:
     - multidimensional pointers
 - [Statements and loops](https://en.cppreference.com/w/c/language/statements)
     - [if](https://en.cppreference.com/w/c/language/if)
