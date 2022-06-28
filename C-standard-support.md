@@ -1,6 +1,6 @@
 # C features
 - [Basic types](https://en.cppreference.com/w/c/language/type):
-    - char
+    - char ✔️ [[example]](#char)
     - integral types ✔️  [[example]](#integral-types)
     - **[extended]** __int128 / __uint128
     - _Bool ✔️ [[example]](#_bool-type)
