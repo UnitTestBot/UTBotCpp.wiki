@@ -16,10 +16,11 @@
 - [Structs](https://en.cppreference.com/w/c/language/struct)
 - [Unions](https://en.cppreference.com/w/c/language/union)
 - [Functions](https://en.cppreference.com/w/c/language/functions)
+    - [variadic](https://en.cppreference.com/w/c/language/variadic)
 - [Pointers](https://en.cppreference.com/w/c/language/pointer)
     - pointers to functions
     - pointers to void
-
+    - multidimensional pointers
 - [Statements and loops](https://en.cppreference.com/w/c/language/statements)
     - [if](https://en.cppreference.com/w/c/language/if)
     - [switch](https://en.cppreference.com/w/c/language/switch) 
@@ -29,8 +30,13 @@
     - [continue](https://en.cppreference.com/w/c/language/continue)
     - [break](https://en.cppreference.com/w/c/language/break)
     - [goto](https://en.cppreference.com/w/c/language/goto)
+    - [conditional (ternary) operator](https://en.cppreference.com/w/c/language/operator_other#Conditional_operator)
 - [Preprocessor](https://en.cppreference.com/w/c/preprocessor)
     - [#if - #ifdef - #ifndef - #elif - #else - #endif](https://en.cppreference.com/w/c/preprocessor/conditional)
     - [#define](https://en.cppreference.com/w/c/preprocessor/replace)
     - [#include](https://en.cppreference.com/w/c/preprocessor/include)
-- 
+- Qualifiers
+    - [const](https://en.cppreference.com/w/c/language/const)
+    - [volatile](https://en.cppreference.com/w/c/language/volatile)
+    - [restrict](https://en.cppreference.com/w/c/language/restrict)
+    
