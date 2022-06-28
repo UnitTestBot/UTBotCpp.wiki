@@ -2,7 +2,7 @@
 # C features
 - [Basic types](https://en.cppreference.com/w/c/language/type):
     - char
-    - integral types: signed / unsigned char, (unsigned) short, (unsigned) int, (unsigned) long, (unsigned) long long
+    - integral types :heavy_check_mark: [[example]](#intergal-types)
     - [extended] __int128 / __uint128
     - _Bool
     - floating-point types: float, double, long double
@@ -58,3 +58,54 @@
 - [Generic selection](https://en.cppreference.com/w/c/language/generic)
 ***
 # UTBot examples
+## Integral types
+
+> `short, unsigned short, int, unsigned int, long, unsigned long, long long, unsigned long long, unsigned char`
+
+```cpp
+signed long long int max_long(long long a, signed long long b) {
+    if (a > b) {
+        return a;
+    }
+    return b;
+}
+```
+
+<details> 
+  <summary>Tests code</summary>
+
+```cpp
+TEST(regression, max_long_test_1)
+{
+    // Construct input
+    long long a = 0LL;
+    long long b = -1LL;
+
+    // Expected output
+    long long expected = 0LL;
+
+    // Trigger the function
+    long long actual = max_long(a, b);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, max_long_test_2)
+{
+    // Construct input
+    long long a = 0LL;
+    long long b = 0LL;
+
+    // Expected output
+    long long expected = 0LL;
+
+    // Trigger the function
+    long long actual = max_long(a, b);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+```
+
+</details>
