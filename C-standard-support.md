@@ -1,10 +1,10 @@
 # C features
 - [Basic types](https://en.cppreference.com/w/c/language/type):
     - char
-    - integral types :heavy_check_mark: [[example]](#integral-types)
+    - integral types ✔️  [[example]](#integral-types)
     - [extended] __int128 / __uint128
-    - _Bool
-    - floating-point types: float, double, long double
+    - _Bool ✔️ [[example]](#_bool-type)
+    - floating-point types ✔️ [[example]](#floating-point-types)
 - [Enums](https://en.cppreference.com/w/c/language/enum)
 - [Arrays](https://en.cppreference.com/w/c/language/array)
     - arrays of constant known size
@@ -20,7 +20,7 @@
     - static functions
 - [Pointers](https://en.cppreference.com/w/c/language/pointer)
     - pointers to functions
-    - pointers to void :x:
+    - pointers to void ❌ 
     - multidimensional pointers
 - [Statements and loops](https://en.cppreference.com/w/c/language/statements)
     - [if](https://en.cppreference.com/w/c/language/if)
@@ -57,7 +57,8 @@
 - [Generic selection](https://en.cppreference.com/w/c/language/generic)
 ***
 # UTBot examples
-## Integral types
+## Basic types
+### Integral types
 
 > `short, unsigned short, int, unsigned int, long, unsigned long, long long, unsigned long long, unsigned char`
 
@@ -106,5 +107,140 @@ TEST(regression, max_long_test_2)
     EXPECT_EQ(expected, actual);
 }
 ```
-
 </details>
+
+### _Bool type
+
+> There is also a type alias bool for _Bool, defined in `<stdbool.h>`.
+
+```cpp
+int fun_that_accept_bools(_Bool a, bool b) {
+    if (a && b) return 1;
+    if (a) return 2;
+    if (b) return 3;
+    return 4;
+}
+```
+
+<details> 
+  <summary>Tests code</summary>
+
+```cpp
+TEST(regression, fun_that_accept_bools_test_1)
+{
+    // Construct input
+    bool a = true;
+    bool b = false;
+
+    // Expected output
+    int expected = 2;
+
+    // Trigger the function
+    int actual = fun_that_accept_bools(a, b);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, fun_that_accept_bools_test_2)
+{
+    // Construct input
+    bool a = false;
+    bool b = false;
+
+    // Expected output
+    int expected = 4;
+
+    // Trigger the function
+    int actual = fun_that_accept_bools(a, b);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, fun_that_accept_bools_test_3)
+{
+    // Construct input
+    bool a = false;
+    bool b = true;
+
+    // Expected output
+    int expected = 3;
+
+    // Trigger the function
+    int actual = fun_that_accept_bools(a, b);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, fun_that_accept_bools_test_4)
+{
+    // Construct input
+    bool a = true;
+    bool b = true;
+
+    // Expected output
+    int expected = 1;
+
+    // Trigger the function
+    int actual = fun_that_accept_bools(a, b);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+```
+</details>
+
+### Floating-point types
+
+> `double, float, long double`
+
+```cpp
+float long_double_arith(long double x) {
+    x *= 2;
+    x -= 3.21;
+    x *= fabsl(x);
+    if (x == 1.0) {
+        return 1.0;
+    } else {
+        return 3.5;
+    }
+}
+```
+
+<details> 
+  <summary>Tests code</summary>
+
+```cpp
+TEST(regression, long_double_arith_test_1)
+{
+    // Construct input
+    long double x = 2.105000e+00;
+
+    // Expected output
+    float expected = 1.000000e+00;
+
+    // Trigger the function
+    float actual = long_double_arith(x);
+
+    // Check results
+    EXPECT_NEAR(expected, actual, utbot_abs_error);
+}
+
+TEST(regression, long_double_arith_test_2)
+{
+    // Construct input
+    long double x = 0.000000e+00;
+
+    // Expected output
+    float expected = 3.500000e+00;
+
+    // Trigger the function
+    float actual = long_double_arith(x);
+
+    // Check results
+    EXPECT_NEAR(expected, actual, utbot_abs_error);
+}
+```
+</details> 
