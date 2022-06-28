@@ -55,5 +55,6 @@
 - [Pseudo random number generation](https://en.cppreference.com/w/c/numeric/random)
 - [Complex number arithmetic](https://en.cppreference.com/w/c/numeric/complex)
 - [Concurrency](https://en.cppreference.com/w/c/thread)
+- [Generic selection](https://en.cppreference.com/w/c/language/generic)
 ***
 # UTBot examples
