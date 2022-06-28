@@ -2,7 +2,7 @@
 - [Basic types](https://en.cppreference.com/w/c/language/type):
     - char
     - integral types ✔️  [[example]](#integral-types)
-    - [extended] __int128 / __uint128
+    - **[extended]** __int128 / __uint128
     - _Bool ✔️ [[example]](#_bool-type)
     - floating-point types ✔️ [[example]](#floating-point-types)
 - [Enums](https://en.cppreference.com/w/c/language/enum)
@@ -49,7 +49,7 @@
     - errno
     - assert
 - [Dynamic memory management](https://en.cppreference.com/w/c/memory)
-- [File input/output](https://en.cppreference.com/w/c/io)
+- [Input/Output](https://en.cppreference.com/w/c/io)
 - [Algorithms](https://en.cppreference.com/w/c/algorithm)
 - [Pseudo random number generation](https://en.cppreference.com/w/c/numeric/random)
 - [Complex number arithmetic](https://en.cppreference.com/w/c/numeric/complex)
