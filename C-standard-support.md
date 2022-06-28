@@ -58,6 +58,53 @@
 ***
 # UTBot examples
 ## Basic types
+### Char
+```cpp
+char a_or_b(char a, char b) {
+    if (a == 'a') {
+        return a;
+    }
+    if (b == 'b') {
+        return b;
+    }
+
+    if (a > b) {
+        return a;
+    }
+    return b;
+}
+```
+
+<details> 
+  <summary>Tests code</summary>
+
+```cpp
+TEST(regression, a_or_b_test_1)
+{
+    char actual = a_or_b('b', 'b');
+    EXPECT_EQ('b', actual);
+}
+
+TEST(regression, a_or_b_test_2)
+{
+    char actual = a_or_b('p', 'j');
+    EXPECT_EQ('p', actual);
+}
+
+TEST(regression, a_or_b_test_3)
+{
+    char actual = a_or_b('i', 'n');
+    EXPECT_EQ('n', actual);
+}
+
+TEST(regression, a_or_b_test_4)
+{
+    char actual = a_or_b('a', 'c');
+    EXPECT_EQ('a', actual);
+}
+```
+</details>
+
 ### Integral types
 
 > `short, unsigned short, int, unsigned int, long, unsigned long, long long, unsigned long long, signed char, unsigned char`
