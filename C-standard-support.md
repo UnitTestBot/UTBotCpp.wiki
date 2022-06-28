@@ -76,7 +76,7 @@ char a_or_b(char a, char b) {
 ```
 
 <details> 
-  <summary>Tests code</summary>
+  <summary>Generated tests</summary>
 
 ```cpp
 TEST(regression, a_or_b_test_1)
@@ -119,7 +119,7 @@ signed long long int max_long(long long a, signed long long b) {
 ```
 
 <details> 
-  <summary>Tests code</summary>
+  <summary>Generated tests</summary>
 
 ```cpp
 TEST(regression, max_long_test_1)
@@ -150,7 +150,7 @@ int fun_that_accept_bools(_Bool a, bool b) {
 ```
 
 <details> 
-  <summary>Tests code</summary>
+  <summary>Generated tests</summary>
 
 ```cpp
 TEST(regression, fun_that_accept_bools_test_1)
@@ -197,37 +197,19 @@ float long_double_arith(long double x) {
 ```
 
 <details> 
-  <summary>Tests code</summary>
+  <summary>Generated tests</summary>
 
 ```cpp
 TEST(regression, long_double_arith_test_1)
 {
-    // Construct input
-    long double x = 2.105000e+00;
-
-    // Expected output
-    float expected = 1.000000e+00;
-
-    // Trigger the function
-    float actual = long_double_arith(x);
-
-    // Check results
-    EXPECT_NEAR(expected, actual, utbot_abs_error);
+    float actual = long_double_arith(2.105000e+00);
+    EXPECT_NEAR(1.000000e+00, actual, utbot_abs_error);
 }
 
 TEST(regression, long_double_arith_test_2)
 {
-    // Construct input
-    long double x = 0.000000e+00;
-
-    // Expected output
-    float expected = 3.500000e+00;
-
-    // Trigger the function
-    float actual = long_double_arith(x);
-
-    // Check results
-    EXPECT_NEAR(expected, actual, utbot_abs_error);
+    float actual = long_double_arith(0.000000e+00);
+    EXPECT_NEAR(3.500000e+00, actual, utbot_abs_error);
 }
 ```
 </details> 
