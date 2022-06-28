@@ -60,7 +60,7 @@
 ## Basic types
 ### Integral types
 
-> `short, unsigned short, int, unsigned int, long, unsigned long, long long, unsigned long long, unsigned char`
+> `short, unsigned short, int, unsigned int, long, unsigned long, long long, unsigned long long, signed char, unsigned char`
 
 ```cpp
 signed long long int max_long(long long a, signed long long b) {
@@ -108,66 +108,26 @@ int fun_that_accept_bools(_Bool a, bool b) {
 ```cpp
 TEST(regression, fun_that_accept_bools_test_1)
 {
-    // Construct input
-    bool a = true;
-    bool b = false;
-
-    // Expected output
-    int expected = 2;
-
-    // Trigger the function
-    int actual = fun_that_accept_bools(a, b);
-
-    // Check results
-    EXPECT_EQ(expected, actual);
+    int actual = fun_that_accept_bools(true, false);
+    EXPECT_EQ(2, actual);
 }
 
 TEST(regression, fun_that_accept_bools_test_2)
 {
-    // Construct input
-    bool a = false;
-    bool b = false;
-
-    // Expected output
-    int expected = 4;
-
-    // Trigger the function
-    int actual = fun_that_accept_bools(a, b);
-
-    // Check results
-    EXPECT_EQ(expected, actual);
+    int actual = fun_that_accept_bools(false, true);
+    EXPECT_EQ(3, actual);
 }
 
 TEST(regression, fun_that_accept_bools_test_3)
 {
-    // Construct input
-    bool a = false;
-    bool b = true;
-
-    // Expected output
-    int expected = 3;
-
-    // Trigger the function
-    int actual = fun_that_accept_bools(a, b);
-
-    // Check results
-    EXPECT_EQ(expected, actual);
+    int actual = fun_that_accept_bools(false, false);
+    EXPECT_EQ(4, actual);
 }
 
 TEST(regression, fun_that_accept_bools_test_4)
 {
-    // Construct input
-    bool a = true;
-    bool b = true;
-
-    // Expected output
-    int expected = 1;
-
-    // Trigger the function
-    int actual = fun_that_accept_bools(a, b);
-
-    // Check results
-    EXPECT_EQ(expected, actual);
+    int actual = fun_that_accept_bools(true, true);
+    EXPECT_EQ(1, actual);
 }
 ```
 </details>
