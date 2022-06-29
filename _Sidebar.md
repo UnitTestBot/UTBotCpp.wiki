@@ -23,6 +23,7 @@
 * [Stubs](stubs)
 * [Command Line Interface](command-line-interface)
 * [Docker-free UTBot in WSL2](docker-free-wsl2)
+* [Code Analyzer](CodeAnalyzer)
 
 ### Advanced
 
