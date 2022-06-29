@@ -20,7 +20,7 @@
     - static functions
 - [Pointers](https://en.cppreference.com/w/c/language/pointer)
     - pointers to functions
-    - pointers to void ❌ 
+    - pointers to void ❌ [[discussion]](https://github.com/UnitTestBot/UTBotCpp/pull/221#discussion_r861876337)
     - multidimensional pointers
 - [Statements and loops](https://en.cppreference.com/w/c/language/statements)
     - [if](https://en.cppreference.com/w/c/language/if)
