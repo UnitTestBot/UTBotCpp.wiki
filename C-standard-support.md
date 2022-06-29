@@ -23,7 +23,7 @@
         - multidimensional pointers
     - [Atomic types](https://en.cppreference.com/w/c/language/atomic)
 - [Functions](https://en.cppreference.com/w/c/language/functions)
-    - [variadic](https://en.cppreference.com/w/c/language/variadic)
+    - [variadic arguments](https://en.cppreference.com/w/c/language/variadic)
     - static functions
     - [inline functions](https://en.cppreference.com/w/c/language/inline)
 - [Statements and loops](https://en.cppreference.com/w/c/language/statements)
