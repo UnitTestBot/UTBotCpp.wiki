@@ -1,29 +1,31 @@
 # C features
-- [Basic types](https://en.cppreference.com/w/c/language/type)
-    - char ✔️ [[examples]](#char)
-    - integral types ✔️  [[examples]](#integral-types)
-    - **[extended]** __int128 / __uint128 
-    - _Bool ✔️ [[examples]](#_bool-type)
-    - floating-point types ✔️ [[examples]](#floating-point-types)
-- [Bit fields](https://en.cppreference.com/w/c/language/bit_field)
-- [Enums](https://en.cppreference.com/w/c/language/enum) ✔️ [[examples]](#enums)
-- [Arrays](https://en.cppreference.com/w/c/language/array)
-    - arrays of constant known size
-    - variable-length array
-    - arrays of unknown size
-    - multidimensional arrays
-- [Structs](https://en.cppreference.com/w/c/language/struct)
-    - anonymous structs
-- [Unions](https://en.cppreference.com/w/c/language/union)
-    - anonymous union
+- Types
+    - [Basic types](https://en.cppreference.com/w/c/language/type)
+        - char ✔️ [[examples]](#char)
+        - integral types ✔️  [[examples]](#integral-types)
+        - **[extended]** __int128 / __uint128 
+        - _Bool ✔️ [[examples]](#_bool-type)
+        - floating-point types ✔️ [[examples]](#floating-point-types)
+    - [Enums](https://en.cppreference.com/w/c/language/enum) ✔️ [[examples]](#enums)
+    - [Arrays](https://en.cppreference.com/w/c/language/array)
+        - arrays of constant known size
+        - variable-length array
+        - arrays of unknown size
+        - multidimensional arrays
+    - [Structs](https://en.cppreference.com/w/c/language/struct)
+        - anonymous structs
+        - [bit fields](https://en.cppreference.com/w/c/language/bit_field)
+    - [Unions](https://en.cppreference.com/w/c/language/union)
+        - anonymous union
+    - [Pointers](https://en.cppreference.com/w/c/language/pointer)
+        - pointers to functions
+        - pointers to void ❌ [[discussion]](https://github.com/UnitTestBot/UTBotCpp/pull/221#discussion_r861876337)
+        - multidimensional pointers
+    - [Atomic types](https://en.cppreference.com/w/c/language/atomic)
 - [Functions](https://en.cppreference.com/w/c/language/functions)
     - [variadic](https://en.cppreference.com/w/c/language/variadic)
     - static functions
     - [inline functions](https://en.cppreference.com/w/c/language/inline)
-- [Pointers](https://en.cppreference.com/w/c/language/pointer)
-    - pointers to functions
-    - pointers to void ❌ [[discussion]](https://github.com/UnitTestBot/UTBotCpp/pull/221#discussion_r861876337)
-    - multidimensional pointers
 - [Statements and loops](https://en.cppreference.com/w/c/language/statements)
     - [if](https://en.cppreference.com/w/c/language/if)
     - [switch](https://en.cppreference.com/w/c/language/switch) 
