@@ -19,6 +19,7 @@
 - [Functions](https://en.cppreference.com/w/c/language/functions)
     - [variadic](https://en.cppreference.com/w/c/language/variadic)
     - static functions
+    - [inline](https://en.cppreference.com/w/c/language/inline) functions
 - [Pointers](https://en.cppreference.com/w/c/language/pointer)
     - pointers to functions
     - pointers to void ❌ [[discussion]](https://github.com/UnitTestBot/UTBotCpp/pull/221#discussion_r861876337)
