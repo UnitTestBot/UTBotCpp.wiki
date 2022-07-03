@@ -31,6 +31,7 @@ from [this directory](https://github.com/UnitTestBot/UTBotCpp/tree/main/integrat
 - [Static functions](#static-functions)
 - [Qualifiers: const, volatile, restrict etc.](#qualifiers-const-volatile-restrict-etc)
 - [Global variables](#global-variables)
+- [Inline assembly](#inline-assembly)
 
 <!-- tocstop -->
 
@@ -1646,6 +1647,39 @@ TEST(regression, use_global_strings_test_3)
     EXPECT_EQ(expected_global_mutable_string, (*global_mutable_string));
     char expected_global_const_string = '\0';
     EXPECT_EQ(expected_global_const_string, (*global_const_string));
+}
+```
+
+</details>
+
+## Inline assembly
+
+[Source code example](https://github.com/UnitTestBot/UTBotCpp/tree/main/integration-tests/c-example/lib/inline_asm.c#L64)
+
+```cpp
+int asm_example(int a) {
+    if (a == 42) {
+        return -1;
+    }
+    asm("addl  $5, %0" : "+r"(a));
+    return a;
+}
+```
+
+<details> 
+  <summary>Tests code</summary>
+
+```cpp
+TEST(regression, asm_example_test_1)
+{
+    int actual = asm_example(42);
+    EXPECT_EQ(-1, actual);
+}
+
+TEST(regression, asm_example_test_2)
+{
+    int actual = asm_example(0);
+    EXPECT_EQ(5, actual);
 }
 ```
 
