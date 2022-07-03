@@ -1654,7 +1654,7 @@ TEST(regression, use_global_strings_test_3)
 
 ## Inline assembly
 
-[Source code example](https://github.com/UnitTestBot/UTBotCpp/tree/main/integration-tests/c-example/lib/inline_asm.c#L64)
+[Source code example](https://github.com/UnitTestBot/UTBotCpp/tree/main/integration-tests/c-example/lib/inline_asm.c#L6)
 
 ```cpp
 int asm_example(int a) {
