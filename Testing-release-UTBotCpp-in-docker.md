@@ -1,0 +1,57 @@
+## Create docker container for tests
+
+Create container
+```bash
+docker container create -i -t -p 5522:22 -p 5521:2121 --name utbot-test ubuntu:20.04 #5522 ssh port, 5521 utbot port
+docker start utbot-test
+```
+
+Install dependency
+```bash
+apt update && apt install sudo vim openssh-server unzip -y
+```
+
+Go into container 
+```bash
+docker exec -it utbot-test /bin/bash
+```
+
+Create user
+```bash
+useradd -m utbot
+passwd utbot
+usermod -aG sudo utbot
+```
+
+Set up ssh
+```bash
+service ssh start
+```
+
+Exit from docker
+```bash
+exit
+```
+
+## Setup UTBotCpp
+
+Download archive from result of [github publish UTBot as an archive](https://github.com/UnitTestBot/UTBotCpp/actions/workflows/publish-utbot.yml)
+
+Copy archive to docker
+```bash
+scp -P 5522 utbot-dev-2022.7.198.zip utbot@10.199.128.220:/home/utbot/
+```
+
+ssh into docker
+```bash
+ssh utbot@127.0.0.1 -p 5522
+```
+
+Setup UTBotCpp
+```bash
+chsh -s /bin/bash  #change sh to bash
+chmod +x unpack_and_run_utbot.sh
+./unpack_and_run_utbot.sh
+```
+
+## Next same as [step-by-step](https://github.com/UnitTestBot/UTBotCpp/wiki/step-by-step)
