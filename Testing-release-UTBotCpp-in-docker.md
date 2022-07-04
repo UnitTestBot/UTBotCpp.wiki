@@ -19,8 +19,12 @@ apt update && apt install sudo vim openssh-server unzip gcc-9 g++-9 make -y
 Create user
 ```bash
 useradd -m utbot
-passwd utbot
 usermod -aG sudo utbot
+```
+
+Set user password
+```bash
+passwd utbot
 ```
 
 Set up ssh
