@@ -8,7 +8,8 @@ docker start utbot-test
 
 Install dependency
 ```bash
-apt update && apt install sudo vim openssh-server unzip -y
+apt update && apt install sudo vim openssh-server unzip gcc-9 g++-9 make
+ -y
 ```
 
 Go into container 
@@ -50,6 +51,8 @@ ssh utbot@127.0.0.1 -p 5522
 Setup UTBotCpp
 ```bash
 chsh -s /bin/bash  #change sh to bash
+sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-9 60 --slave /usr/bin/g++ g++ /usr/bin/g++-9
+sudo update-alternatives --config gcc
 chmod +x unpack_and_run_utbot.sh
 ./unpack_and_run_utbot.sh
 ```
