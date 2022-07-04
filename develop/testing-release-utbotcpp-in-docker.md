@@ -1,3 +1,11 @@
+<!---
+name: Create release
+route: /docs/cpp/develop/testing-release-utbotcpp-in-docker.md
+parent: Documentation
+menu: Develop
+description: Step by step instruction for create docker for testing UTBotCpp release image
+--->
+
 ## Create docker container for tests
 
 Create container

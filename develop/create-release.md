@@ -1,6 +1,6 @@
 <!---
 name: Create release
-route: /docs/cpp/develop/step-by-step
+route: /docs/cpp/develop/create-release
 parent: Documentation
 menu: Develop
 description: Step by step instruction for release UTBotCpp
