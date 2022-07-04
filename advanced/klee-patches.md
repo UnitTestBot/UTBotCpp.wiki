@@ -86,4 +86,13 @@ Calling inline assembly as _external_ functions has been added. Now `klee` can e
 and `UTBot` generate tests for it. Due to the fact that there is an _external_ call, we may not cover all branches,
 but `UTBot` will generate at least some tests. `klee` can call the assembler of the platform on which it itself runs. In particular,
 vector instructions work on `x86`. `klee` can execute all assembly that represent as `call <type> asm ...` in `LLVM IR`,
-so `UTBot` still can't do anything with assembler files.
+so `UTBot` still can't do anything with assembler files. Also, it does not work with the assembler at the module level, in particular, assembly functions do not work:
+```c
+int my_sub(void); //call my_sub will fail
+
+asm (
+"my_sub:\n\t"
+"  mov $100,%eax\n\t"
+"  ret\n\t"
+);
+```
