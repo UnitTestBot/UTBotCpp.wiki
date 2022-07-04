@@ -6,15 +6,15 @@ docker container create -i -t -p 5522:22 -p 5521:2121 --name utbot-test ubuntu:2
 docker start utbot-test
 ```
 
+Go into container 
+```bash
+docker exec -it utbot-test /bin/bash
+```
+
 Install dependency
 ```bash
 apt update && apt install sudo vim openssh-server unzip gcc-9 g++-9 make
  -y
-```
-
-Go into container 
-```bash
-docker exec -it utbot-test /bin/bash
 ```
 
 Create user
