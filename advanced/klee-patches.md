@@ -79,3 +79,11 @@ See the difference in time:
 | with interactive and 1 parallel process         | 3.8s  | 14.9s | 30.3s  | 189s   |
 | with interactive and 5 parallel process         | 2.2s  | 6.6s  | 12.4s  | 66.8s  |
 | with interactive and 10 parallel process        | 1.9s  | 5.7s  | 10.4s  | 52.3s  |
+
+## Inline assembly
+
+Calling inline assembly as _external_ functions has been added. Now `klee` can execute branches with inline assembly
+and `UTBot` generate tests for it. Due to the fact that there is an _external_ call, we may not cover all branches,
+but `UTBot` will generate at least some tests. `klee` can call the assembler of the platform on which it itself runs. In particular,
+vector instructions work on `x86`. `klee` can execute all assembly that represent as `call <type> asm ...` in `LLVM IR`,
+so `UTBot` still can't do anything with assembler files.
