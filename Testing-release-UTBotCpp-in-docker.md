@@ -13,8 +13,7 @@ docker exec -it utbot-test /bin/bash
 
 Install dependency
 ```bash
-apt update && apt install sudo vim openssh-server unzip gcc-9 g++-9 make
- -y
+apt update && apt install sudo vim openssh-server unzip gcc-9 g++-9 make -y
 ```
 
 Create user
