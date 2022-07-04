@@ -47,6 +47,7 @@
 
 * [ToDo](todo)
 * [Troubleshooting](troubleshooting)
+* [Create new release](create-release)
 * [Testing release UTBotCpp in docker](Testing-release-UTBotCpp-in-docker)
 
 ### [FAQ](faq)
