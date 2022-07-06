@@ -239,3 +239,9 @@ TEST(regression, check_password_test_10)
     EXPECT_EQ(expected, actual);
 }
 ```
+
+### Trouble with interactive mode
+
+In previous version UTBot doesn't preprocess functions which work with stdin before send bitcode to KLEE. But when we added interactive mode, we faced difficulties: KLEE couldn't work in one launch with multiple entrypoints that used stdin. It is because KLEE substitutes the original entrypoint to posix wrapper, which initializes environment and adds symbolic variables `stdin`, `stdin-stat`, `stdin-read` and `model-version`, and then launches on this wrapper as if the wrapper was the initial entrypoint. 
+
+Now UTBot generates posix wrapper for every function in `.c` files, for which it generates tests, and doesn't use the wrapper from KLEE.
