@@ -9,8 +9,7 @@ description: This page provides a detailed description on how UnitTestBot handle
 # Symbolic stdin
 
 UTBot is able to generate tests for C code that reads values from **stdin**, **file descriptor** or **STDIN_FILENO**.
-UTBot marks read values as symbolic, generates tests, puts the needed data into a C-string buffer and redirects **
-stdin** to the buffer so tests can be executed properly.
+UTBot marks read values as symbolic, generates tests, puts the needed data into a C-string buffer and redirects **stdin** to the buffer so tests can be executed properly.
 
 Here is an example of a function that reads values from stdin:
 
