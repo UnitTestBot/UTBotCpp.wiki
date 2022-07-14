@@ -2,14 +2,15 @@
 - Types
     - [Basic types](https://en.cppreference.com/w/c/language/type)
         - char ✔️ [[examples]](#char)
+        - **[extended]** wchar_t ❓ [[examples]](#wchar_t)
         - integral types ✔️  [[examples]](#integral-types)
-        - **[extended]** __int128 / __uint128 
+        - **[extended]** __int128 / __uint128 ❌
         - _Bool ✔️ [[examples]](#_bool-type)
         - floating-point types ✔️ [[examples]](#floating-point-types)
     - [Enums](https://en.cppreference.com/w/c/language/enum) ✔️ [[examples]](#enums)
     - [Arrays](https://en.cppreference.com/w/c/language/array)
-        - arrays of constant known size
-        - variable-length array
+        - arrays of constant known size ✔️ [[examples]](#arrays-of-constant-known-size)
+        - variable-length array ❌
         - arrays of unknown size
         - multidimensional arrays
     - [Structs](https://en.cppreference.com/w/c/language/struct)
@@ -27,15 +28,15 @@
     - static functions
     - [inline functions](https://en.cppreference.com/w/c/language/inline)
 - [Statements and loops](https://en.cppreference.com/w/c/language/statements)
-    - [if](https://en.cppreference.com/w/c/language/if)
-    - [switch](https://en.cppreference.com/w/c/language/switch) 
-    - [for](https://en.cppreference.com/w/c/language/for)
-    - [while](https://en.cppreference.com/w/c/language/while)
-    - [do-while](https://en.cppreference.com/w/c/language/do)
-    - [continue](https://en.cppreference.com/w/c/language/continue)
-    - [break](https://en.cppreference.com/w/c/language/break)
-    - [goto](https://en.cppreference.com/w/c/language/goto)
-    - [conditional (ternary) operator](https://en.cppreference.com/w/c/language/operator_other#Conditional_operator)
+    - [if](https://en.cppreference.com/w/c/language/if) ✔️ [[examples]](#inputoutput)
+    - [switch](https://en.cppreference.com/w/c/language/switch) ✔️ [[examples]](#enums)
+    - [for](https://en.cppreference.com/w/c/language/for) ✔️ [[examples]](#for)
+    - [while](https://en.cppreference.com/w/c/language/while) ✔️ [[examples]](#while)
+    - [do-while](https://en.cppreference.com/w/c/language/do) ✔️ [[examples]](#do--while)
+    - [continue](https://en.cppreference.com/w/c/language/continue) ✔️ [[examples]](#continue-break)
+    - [break](https://en.cppreference.com/w/c/language/break) ✔️ [[examples]](#continue-break)
+    - [goto](https://en.cppreference.com/w/c/language/goto) ✔️ [[examples]](#goto)
+    - [conditional (ternary) operator](https://en.cppreference.com/w/c/language/operator_other#Conditional_operator) ❌[[discussion]](https://github.com/UnitTestBot/UTBotCpp/issues/324)
 - [Typedefs](https://en.cppreference.com/w/c/language/typedef)
 - [Storage-class specifiers](https://en.cppreference.com/w/c/language/storage_duration)
     - static variables
@@ -106,6 +107,39 @@ TEST(regression, a_or_b_test_4)
 }
 ```
 </details>
+
+### wchar_t
+```cpp
+wchar_t wide_char(wchar_t a, wchar_t b) {
+    if (b == 'z' && a > b) return a;
+    if (b != 'z') return b;
+    return '0';
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+TEST(regression, wide_char_test_1)
+{
+    int actual = wide_char(0, 0);
+    EXPECT_EQ(0, actual);
+}
+
+TEST(regression, wide_char_test_2)
+{
+    int actual = wide_char(0, 122);
+    EXPECT_EQ(48, actual);
+}
+
+TEST(regression, wide_char_test_3)
+{
+    int actual = wide_char(123, 122);
+    EXPECT_EQ(123, actual);
+}
+```
+</details> 
 
 ### Integral types
 
@@ -289,6 +323,383 @@ TEST(regression, getSignValue_test_3)
 ```
 </details> 
 
+## Arrays
+> Arrays of any dimensions are supported, but as for pointers, only 1-d and 2-d are supported.
+### arrays of constant known size
+
+```cpp
+int sum_sign(int a[2][2]) {
+    int sum = 0;
+    for (int i = 0; i < 2; i++) {
+        for (int j = 0; j < 2; j++) {
+            sum += a[i][j];
+        }
+    }
+    if (sum == 0) {
+        return 0;
+    } else if (sum > 0) {
+        return 1;
+    } else {
+        return -1;
+    }
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+TEST(regression, sum_sign_test_1)
+{
+    int a[2][2] = {{4, 5}, {-3, -7}};
+    int actual = sum_sign(a);
+    EXPECT_EQ(-1, actual);
+    int expected_a[2][2] = {{4, 5}, {-3, -7}};
+    for (int it_40_0 = 0; it_40_0 < 2; it_40_0 ++) {
+        for (int it_40_1 = 0; it_40_1 < 2; it_40_1 ++) {
+            EXPECT_EQ(expected_a[it_40_0][it_40_1], a[it_40_0][it_40_1]);
+        }
+    }
+}
+
+TEST(regression, sum_sign_test_2)
+{
+    int a[2][2] = {{0, 7}, {8, 1}};
+    int actual = sum_sign(a);
+    EXPECT_EQ(1, actual);
+    int expected_a[2][2] = {{0, 7}, {8, 1}};
+    for (int it_41_0 = 0; it_41_0 < 2; it_41_0 ++) {
+        for (int it_41_1 = 0; it_41_1 < 2; it_41_1 ++) {
+            EXPECT_EQ(expected_a[it_41_0][it_41_1], a[it_41_0][it_41_1]);
+        }
+    }
+}
+
+TEST(regression, sum_sign_test_3)
+{
+    int a[2][2] = {{0, 0}, {0, 0}};
+    int actual = sum_sign(a);
+    EXPECT_EQ(0, actual);
+    int expected_a[2][2] = {{0, 0}, {0, 0}};
+    for (int it_42_0 = 0; it_42_0 < 2; it_42_0 ++) {
+        for (int it_42_1 = 0; it_42_1 < 2; it_42_1 ++) {
+            EXPECT_EQ(expected_a[it_42_0][it_42_1], a[it_42_0][it_42_1]);
+        }
+    }
+}
+```
+</details>
+
+### variable-length array
+
+```cpp
+size_t variable_length(size_t len) {
+    if (len > 100 || len == 0) {
+        return 0;
+    }
+    size_t a[len];
+    for (size_t i = 0; i < len; ++i) {
+        a[i] = i + 1;
+    }
+    if (a[len / 2] == 3) {
+        return 1;
+    }
+    return 2;
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+// todo: create issue
+#pragma region regression
+TEST(regression, variable_length_test_1)
+{
+    unsigned long actual = variable_length(4UL);
+    EXPECT_EQ(1UL, actual);
+}
+
+TEST(regression, variable_length_test_2)
+{
+    unsigned long actual = variable_length(0UL);
+    EXPECT_EQ(0UL, actual);
+}
+
+TEST(regression, variable_length_test_3)
+{
+    unsigned long actual = variable_length(104UL);
+    EXPECT_EQ(0UL, actual);
+}
+
+#pragma endregion
+#pragma region error
+TEST(error, variable_length_test_4)
+{
+    variable_length(2UL);
+}
+
+#pragma endregion
+```
+</details>
+
+
+## Statements and loops
+### for
+
+```cpp
+int for_loop(int n) {
+  int sum = 0;
+  for (int i = 1; i <= n; ++i) {
+    sum += i;
+  }
+  if (sum == 21) {
+    return n;
+  }
+  if (sum < 10) {
+    return n * 100;
+  }
+  return 2;
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+TEST(regression, for_loop_test_1)
+{
+    int actual = for_loop(0);
+    EXPECT_EQ(0, actual);
+}
+
+TEST(regression, for_loop_test_2)
+{
+    int actual = for_loop(6);
+    EXPECT_EQ(6, actual);
+}
+
+TEST(regression, for_loop_test_3)
+{
+    int actual = for_loop(4);
+    EXPECT_EQ(2, actual);
+}
+```
+</details> 
+
+### while
+
+```cpp
+int while_loop(int n) {
+    int i = 0;
+    while (i < n) {
+        i = i + 1;
+        if (n % i == 37)
+            return 1;
+        else if (i == 50)
+            return 2;
+    }
+    return 0;
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+TEST(regression, while_loop_test_1)
+{
+    int actual = while_loop(0);
+    EXPECT_EQ(0, actual);
+}
+
+TEST(regression, while_loop_test_2)
+{
+    int actual = while_loop(536870912);
+    EXPECT_EQ(2, actual);
+}
+
+TEST(regression, while_loop_test_3)
+{
+    int actual = while_loop(2111107707);
+    EXPECT_EQ(1, actual);
+}
+```
+</details> 
+
+### do .. while
+
+```cpp
+int do_while_loop(int n) {
+    int i = 0;
+    do {
+        i = i + 1;
+        if (n % i == 37)
+            return 1;
+        else if (i == 50)
+            return 2;
+    } while (i < n);
+    return 0;
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+TEST(regression, do_while_loop_test_1)
+{
+    int actual = do_while_loop(0);
+    EXPECT_EQ(0, actual);
+}
+
+TEST(regression, do_while_loop_test_2)
+{
+    int actual = do_while_loop(16777216);
+    EXPECT_EQ(2, actual);
+}
+
+TEST(regression, do_while_loop_test_3)
+{
+    int actual = do_while_loop(301115647);
+    EXPECT_EQ(1, actual);
+}
+```
+</details>
+
+### continue, break
+
+```cpp
+int continue_break(int n) {
+    int i = n, res = 0;
+    do {
+        res += i;
+        if (res > 100) {
+            break;
+        }
+        if (i < 20) {
+            continue;
+        }
+    } while (false);
+    return res;
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+TEST(regression, continue_break_test_1)
+{
+    int actual = continue_break(32);
+    EXPECT_EQ(32, actual);
+}
+
+TEST(regression, continue_break_test_2)
+{
+    int actual = continue_break(0);
+    EXPECT_EQ(0, actual);
+}
+
+TEST(regression, continue_break_test_3)
+{
+    int actual = continue_break(101);
+    EXPECT_EQ(101, actual);
+}
+```
+</details>
+
+### goto
+
+```cpp
+int goto_keyword(unsigned int a) {
+    unsigned int sum = 0;
+    do {
+        if (a == 15) {
+            goto RET;
+        }
+        sum += a;
+        a++;
+    } while (a < 22);
+    if (sum > 1000) {
+        return 1;
+    }
+    return 2;
+    RET: return -1;
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+TEST(regression, goto_keyword_test_1)
+{
+    int actual = goto_keyword(128U);
+    EXPECT_EQ(2, actual);
+}
+
+TEST(regression, goto_keyword_test_2)
+{
+    int actual = goto_keyword(15U);
+    EXPECT_EQ(-1, actual);
+}
+
+TEST(regression, goto_keyword_test_3)
+{
+    int actual = goto_keyword(67108883U);
+    EXPECT_EQ(1, actual);
+}
+
+TEST(regression, goto_keyword_test_4)
+{
+    int actual = goto_keyword(12U);
+    EXPECT_EQ(-1, actual);
+}
+
+TEST(regression, goto_keyword_test_5)
+{
+    int actual = goto_keyword(14U);
+    EXPECT_EQ(-1, actual);
+}
+```
+</details>
+
+## Input/Output
+
+```cpp
+void print_sign(int a) {
+    if (a < 0) {
+        printf("'a' is negative\n");
+    } else if (a > 0) {
+        printf("'a' is positive\n");
+    } else {
+        printf("'a' is zero\n");
+    }
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+TEST(regression, print_sign_test_1)
+{
+    print_sign(0);
+}
+
+TEST(regression, print_sign_test_2)
+{
+    print_sign(1);
+}
+
+TEST(regression, print_sign_test_3)
+{
+    print_sign(-1);
+}
+```
+</details>
+
 ***
 
 ### Example template
@@ -303,4 +714,4 @@ TEST(regression, getSignValue_test_3)
 ```cpp
 // Enter generated tests
 ```
-</details> 
+</details>
