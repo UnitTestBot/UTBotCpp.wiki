@@ -10,7 +10,7 @@
     - [Enums](https://en.cppreference.com/w/c/language/enum) ✔️ [[examples]](#enums)
     - [Arrays](https://en.cppreference.com/w/c/language/array)
         - arrays of constant known size ✔️ [[examples]](#arrays-of-constant-known-size)
-        - variable-length array ❌
+        - variable-length array ❓ 
         - arrays of unknown size
         - multidimensional arrays
     - [Structs](https://en.cppreference.com/w/c/language/struct)
