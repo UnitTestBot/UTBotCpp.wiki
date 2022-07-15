@@ -10,14 +10,18 @@
     - [Enums](https://en.cppreference.com/w/c/language/enum) ✔️ [[examples]](#enums)
     - [Arrays](https://en.cppreference.com/w/c/language/array)
         - arrays of constant known size ✔️ [[examples]](#arrays-of-constant-known-size)
-        - variable-length array ❓ [[examples]](#variable-length-array)
+        - variable-length arrays ❓ [[examples]](#variable-length-arrays)
         - arrays of unknown size ✔️ [[examples]](#arrays-of-unknown-size)
-        - multidimensional arrays ❓ [[discussion]](https://github.com/UnitTestBot/UTBotCpp/issues/327)
+        - multidimensional arrays ❓ [[discussion]](https://github.com/UnitTestBot/UTBotCpp/issues/327) [[examples]](#multidimensional-arrays)
     - [Structs](https://en.cppreference.com/w/c/language/struct)
-        - anonymous structs
+        - basic structs ✔️ [[examples]](#basic-structs)
+        - structs as a return value ❌ [[discussion]](https://github.com/UnitTestBot/UTBotCpp/issues/323)
+        - anonymous structs ✔️ (partial, see comment below) [[examples]](#anonymous-structs)
         - [bit fields](https://en.cppreference.com/w/c/language/bit_field) ❌ [[discussion]](https://github.com/UnitTestBot/UTBotCpp/issues/237)
     - [Unions](https://en.cppreference.com/w/c/language/union)
-        - anonymous union
+        - basic unions ✔️ (partial, see comment below) [[examples]](#basic-unions)
+        - unions as a return value ❌ [[discussion]](https://github.com/UnitTestBot/UTBotCpp/issues/323)
+        - anonymous unions ✔️ (partial, see comment below) [[examples]](#anonymous-unions)
     - [Pointers](https://en.cppreference.com/w/c/language/pointer)
         - pointers to functions
         - pointers to void ❌ [[discussion]](https://github.com/UnitTestBot/UTBotCpp/pull/221#discussion_r861876337)
@@ -390,7 +394,7 @@ TEST(regression, sum_sign_test_3)
 ```
 </details>
 
-### variable-length array
+### variable-length arrays
 >Tests for the first function are weird a bit, which can be connected with [issue](https://github.com/UnitTestBot/UTBotCpp/issues/327)
 ```cpp
 size_t variable_length(size_t len) {
@@ -402,19 +406,6 @@ size_t variable_length(size_t len) {
         a[i] = i + 1;
     }
     if (a[len / 2] == 3) {
-        return 1;
-    }
-    return 2;
-}
-
-size_t variable_length_2(size_t len, unsigned int a[len]) {
-    if (len > 10 || len == 0) {
-        return 0;
-    }
-    for (size_t i = 0; i < len; ++i) {
-        a[i] = i + 1;
-    }
-    if (a[len - 1] == 3) {
         return 1;
     }
     return 2;
@@ -444,6 +435,36 @@ TEST(regression, variable_length_test_3)
     EXPECT_EQ(0UL, actual);
 }
 
+#pragma endregion
+#pragma region error
+TEST(error, variable_length_test_4)
+{
+    variable_length(2UL);
+}
+
+#pragma endregion
+```
+</details>
+
+```cpp
+size_t variable_length_2(size_t len, unsigned int a[len]) {
+    if (len > 10 || len == 0) {
+        return 0;
+    }
+    for (size_t i = 0; i < len; ++i) {
+        a[i] = i + 1;
+    }
+    if (a[len - 1] == 3) {
+        return 1;
+    }
+    return 2;
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
 TEST(regression, variable_length_2_test_1)
 {
     unsigned int a[10] = {0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U};
@@ -498,15 +519,6 @@ TEST(regression, variable_length_2_test_5)
         EXPECT_EQ(expected_a[it_74_0], a[it_74_0]);
     }
 }
-
-#pragma endregion
-#pragma region error
-TEST(error, variable_length_test_4)
-{
-    variable_length(2UL);
-}
-
-#pragma endregion
 ```
 </details>
 
@@ -584,6 +596,385 @@ TEST(regression, unknown_size_test_5)
     for (int it_27_0 = 0; it_27_0 < 10; it_27_0 ++) {
         EXPECT_EQ(expected_a[it_27_0], a[it_27_0]);
     }
+}
+```
+</details>
+
+### multidimensional arrays
+
+```cpp
+int value(int a[2][3]) {
+    for (int i = 0; i < 2; i++) {
+        for (int j = 0; j < 3; j++) {
+            if (a[i][j] > 0) {
+                return 3 * i + j;
+            }
+        }
+    }
+    return -1;
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+TEST(regression, value_test_1)
+{
+    int a[2][3] = {{0, 0, 0}, {0, 0, 0}};
+    int actual = value(a);
+    EXPECT_EQ(-1, actual);
+    int expected_a[2][3] = {{0, 0, 0}, {0, 0, 0}};
+    for (int it_63_0 = 0; it_63_0 < 2; it_63_0 ++) {
+        for (int it_63_1 = 0; it_63_1 < 3; it_63_1 ++) {
+            EXPECT_EQ(expected_a[it_63_0][it_63_1], a[it_63_0][it_63_1]);
+        }
+    }
+}
+
+TEST(regression, value_test_2)
+{
+    int a[2][3] = {{0, 0, 0}, {1, 0, 0}};
+    int actual = value(a);
+    EXPECT_EQ(3, actual);
+    int expected_a[2][3] = {{0, 0, 0}, {1, 0, 0}};
+    for (int it_64_0 = 0; it_64_0 < 2; it_64_0 ++) {
+        for (int it_64_1 = 0; it_64_1 < 3; it_64_1 ++) {
+            EXPECT_EQ(expected_a[it_64_0][it_64_1], a[it_64_0][it_64_1]);
+        }
+    }
+}
+
+TEST(regression, value_test_3)
+{
+    int a[2][3] = {{0, 1, 0}, {0, 0, 0}};
+    int actual = value(a);
+    EXPECT_EQ(1, actual);
+    int expected_a[2][3] = {{0, 1, 0}, {0, 0, 0}};
+    for (int it_65_0 = 0; it_65_0 < 2; it_65_0 ++) {
+        for (int it_65_1 = 0; it_65_1 < 3; it_65_1 ++) {
+            EXPECT_EQ(expected_a[it_65_0][it_65_1], a[it_65_0][it_65_1]);
+        }
+    }
+}
+
+TEST(regression, value_test_4)
+{
+    int a[2][3] = {{1, 0, 0}, {0, 0, 0}};
+    int actual = value(a);
+    EXPECT_EQ(0, actual);
+    int expected_a[2][3] = {{1, 0, 0}, {0, 0, 0}};
+    for (int it_66_0 = 0; it_66_0 < 2; it_66_0 ++) {
+        for (int it_66_1 = 0; it_66_1 < 3; it_66_1 ++) {
+            EXPECT_EQ(expected_a[it_66_0][it_66_1], a[it_66_0][it_66_1]);
+        }
+    }
+}
+```
+</details>
+
+```cpp
+#define W 3
+#define H 2
+static int matrix_a[W][H];
+static int matrix_b[W][H];
+static int matrix_c[W][H];
+
+int sum_matrix() {
+    int sum = 0;
+    for (int i = 0; i < W; i++) {
+        for (int j = 0; j < H; j++) {
+            matrix_c[i][j] = matrix_a[i][j] + matrix_b[i][j];
+            sum += matrix_c[i][j];
+        }
+    }
+    if (sum < 0) {
+        return sum;
+    }
+    if (sum == 0) {
+        return 0;
+    }
+    return sum;
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+TEST(regression, sum_matrix_test_1)
+{
+    int matrix_c_buffer[3][2] = {{0, 0}, {0, 0}, {0, 0}};
+    memcpy((void *) matrix_c, matrix_c_buffer, sizeof(matrix_c_buffer));
+    int matrix_a_buffer[3][2] = {{2, 8}, {-1, -1}, {-2, -1}};
+    memcpy((void *) matrix_a, matrix_a_buffer, sizeof(matrix_a_buffer));
+    int matrix_b_buffer[3][2] = {{-1, -2}, {-1, -1}, {-2, 5}};
+    memcpy((void *) matrix_b, matrix_b_buffer, sizeof(matrix_b_buffer));
+    int actual = sum_matrix();
+    EXPECT_EQ(3, actual);
+    int expected_matrix_c[3][2] = {{1, 6}, {-2, -2}, {-4, 4}};
+    for (int it_91_0 = 0; it_91_0 < 3; it_91_0 ++) {
+        for (int it_91_1 = 0; it_91_1 < 2; it_91_1 ++) {
+            EXPECT_EQ(expected_matrix_c[it_91_0][it_91_1], matrix_c[it_91_0][it_91_1]);
+        }
+    }
+    int expected_matrix_a[3][2] = {{2, 8}, {-1, -1}, {-2, -1}};
+    for (int it_92_0 = 0; it_92_0 < 3; it_92_0 ++) {
+        for (int it_92_1 = 0; it_92_1 < 2; it_92_1 ++) {
+            EXPECT_EQ(expected_matrix_a[it_92_0][it_92_1], matrix_a[it_92_0][it_92_1]);
+        }
+    }
+    int expected_matrix_b[3][2] = {{-1, -2}, {-1, -1}, {-2, 5}};
+    for (int it_93_0 = 0; it_93_0 < 3; it_93_0 ++) {
+        for (int it_93_1 = 0; it_93_1 < 2; it_93_1 ++) {
+            EXPECT_EQ(expected_matrix_b[it_93_0][it_93_1], matrix_b[it_93_0][it_93_1]);
+        }
+    }
+}
+
+TEST(regression, sum_matrix_test_2)
+{
+    int matrix_c_buffer[3][2] = {{0, 0}, {0, 0}, {0, 0}};
+    memcpy((void *) matrix_c, matrix_c_buffer, sizeof(matrix_c_buffer));
+    int matrix_a_buffer[3][2] = {{0, 0}, {0, 0}, {0, 0}};
+    memcpy((void *) matrix_a, matrix_a_buffer, sizeof(matrix_a_buffer));
+    int matrix_b_buffer[3][2] = {{0, 0}, {0, 0}, {0, 0}};
+    memcpy((void *) matrix_b, matrix_b_buffer, sizeof(matrix_b_buffer));
+    int actual = sum_matrix();
+    EXPECT_EQ(0, actual);
+    int expected_matrix_c[3][2] = {{0, 0}, {0, 0}, {0, 0}};
+    for (int it_94_0 = 0; it_94_0 < 3; it_94_0 ++) {
+        for (int it_94_1 = 0; it_94_1 < 2; it_94_1 ++) {
+            EXPECT_EQ(expected_matrix_c[it_94_0][it_94_1], matrix_c[it_94_0][it_94_1]);
+        }
+    }
+    int expected_matrix_a[3][2] = {{0, 0}, {0, 0}, {0, 0}};
+    for (int it_95_0 = 0; it_95_0 < 3; it_95_0 ++) {
+        for (int it_95_1 = 0; it_95_1 < 2; it_95_1 ++) {
+            EXPECT_EQ(expected_matrix_a[it_95_0][it_95_1], matrix_a[it_95_0][it_95_1]);
+        }
+    }
+    int expected_matrix_b[3][2] = {{0, 0}, {0, 0}, {0, 0}};
+    for (int it_96_0 = 0; it_96_0 < 3; it_96_0 ++) {
+        for (int it_96_1 = 0; it_96_1 < 2; it_96_1 ++) {
+            EXPECT_EQ(expected_matrix_b[it_96_0][it_96_1], matrix_b[it_96_0][it_96_1]);
+        }
+    }
+}
+
+TEST(regression, sum_matrix_test_3)
+{
+    int matrix_c_buffer[3][2] = {{0, 0}, {0, 0}, {0, 0}};
+    memcpy((void *) matrix_c, matrix_c_buffer, sizeof(matrix_c_buffer));
+    int matrix_a_buffer[3][2] = {{-1, 0}, {0, 0}, {0, 0}};
+    memcpy((void *) matrix_a, matrix_a_buffer, sizeof(matrix_a_buffer));
+    int matrix_b_buffer[3][2] = {{0, 0}, {0, 0}, {0, 0}};
+    memcpy((void *) matrix_b, matrix_b_buffer, sizeof(matrix_b_buffer));
+    int actual = sum_matrix();
+    EXPECT_EQ(-1, actual);
+    int expected_matrix_c[3][2] = {{-1, 0}, {0, 0}, {0, 0}};
+    for (int it_97_0 = 0; it_97_0 < 3; it_97_0 ++) {
+        for (int it_97_1 = 0; it_97_1 < 2; it_97_1 ++) {
+            EXPECT_EQ(expected_matrix_c[it_97_0][it_97_1], matrix_c[it_97_0][it_97_1]);
+        }
+    }
+    int expected_matrix_a[3][2] = {{-1, 0}, {0, 0}, {0, 0}};
+    for (int it_98_0 = 0; it_98_0 < 3; it_98_0 ++) {
+        for (int it_98_1 = 0; it_98_1 < 2; it_98_1 ++) {
+            EXPECT_EQ(expected_matrix_a[it_98_0][it_98_1], matrix_a[it_98_0][it_98_1]);
+        }
+    }
+    int expected_matrix_b[3][2] = {{0, 0}, {0, 0}, {0, 0}};
+    for (int it_99_0 = 0; it_99_0 < 3; it_99_0 ++) {
+        for (int it_99_1 = 0; it_99_1 < 2; it_99_1 ++) {
+            EXPECT_EQ(expected_matrix_b[it_99_0][it_99_1], matrix_b[it_99_0][it_99_1]);
+        }
+    }
+}
+```
+</details>
+
+## Structs
+### basic structs
+
+```cpp
+int get_sign_struct(struct MyStruct st) {
+    if (st.a == 0) {
+        return 0;
+    }
+    if (st.a < 0) {
+        return -1;
+    } else {
+        return 1;
+    }
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+TEST(regression, get_sign_struct_test_1)
+{
+    int actual = get_sign_struct({
+        .x = 0,
+        .a = 1});
+    EXPECT_EQ(1, actual);
+}
+
+TEST(regression, get_sign_struct_test_2)
+{
+    int actual = get_sign_struct({
+        .x = 0,
+        .a = -10});
+    EXPECT_EQ(-1, actual);
+}
+
+TEST(regression, get_sign_struct_test_3)
+{
+    int actual = get_sign_struct({
+        .x = 0,
+        .a = 0});
+    EXPECT_EQ(0, actual);
+}
+```
+</details>
+
+### anonymous structs
+
+>Supported, but tests are generated using `from_bytes`, which is not quite convenient.
+
+```cpp
+struct WithAnonymous {
+    struct { int x, y };
+    int m;
+};
+
+int count_equal_members(struct WithAnonymous st) {
+    if (st.x == st.y && st.x == st.m) {
+        return 3;
+    } else if (st.x == st.y || st.x == st.m || st.y == st.m) {
+        return 2;
+    }
+    return 1;
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+TEST(regression, count_equal_members_test_1)
+{
+    int actual = count_equal_members(from_bytes<WithAnonymous>({4, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0}));
+    EXPECT_EQ(1, actual);
+}
+
+TEST(regression, count_equal_members_test_2)
+{
+    int actual = count_equal_members(from_bytes<WithAnonymous>({0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}));
+    EXPECT_EQ(3, actual);
+}
+
+TEST(regression, count_equal_members_test_3)
+{
+    int actual = count_equal_members(from_bytes<WithAnonymous>({0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0}));
+    EXPECT_EQ(2, actual);
+}
+
+TEST(regression, count_equal_members_test_4)
+{
+    int actual = count_equal_members(from_bytes<WithAnonymous>({0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0}));
+    EXPECT_EQ(2, actual);
+}
+
+TEST(regression, count_equal_members_test_5)
+{
+    int actual = count_equal_members(from_bytes<WithAnonymous>({0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0}));
+    EXPECT_EQ(2, actual);
+}
+```
+</details>
+
+## Unions
+### basic unions
+
+>Supported, but tests are generated using `from_bytes`, which is not quite convenient.
+
+```cpp
+union IntBytesUnion {
+    char bytes[4];
+    int number;
+};
+
+int get_sign_union(union IntBytesUnion st) {
+    if (st.number == 0) {
+        return 0;
+    }
+    if (st.number < 0) {
+        return -1;
+    } else {
+        return 1;
+    }
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+TEST(regression, get_sign_union_test_1)
+{
+    int actual = get_sign_union(from_bytes<IntBytesUnion>({98, 97, 98, 97}));
+    EXPECT_EQ(1, actual);
+}
+
+TEST(regression, get_sign_union_test_2)
+{
+    int actual = get_sign_union(from_bytes<IntBytesUnion>({98, 98, 104, -128}));
+    EXPECT_EQ(-1, actual);
+}
+
+TEST(regression, get_sign_union_test_3)
+{
+    int actual = get_sign_union(from_bytes<IntBytesUnion>({0, 0, 0, 0}));
+    EXPECT_EQ(0, actual);
+}
+```
+</details>
+
+### anonymous unions
+
+```cpp
+struct WithAnonymous {
+   union {
+      int i, j;
+   };
+   int m;
+};
+
+int count_equal_members(struct WithAnonymous st) {
+    if (st.i == st.m) {
+        return 2;
+    }
+    return 1;
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+TEST(regression, count_equal_members_test_1)
+{
+    int actual = count_equal_members(from_bytes<WithAnonymous>({0, 0, 0, 0, 4, 0, 0, 0}));
+    EXPECT_EQ(1, actual);
+}
+
+TEST(regression, count_equal_members_test_2)
+{
+    int actual = count_equal_members(from_bytes<WithAnonymous>({0, 0, 0, 0, 0, 0, 0, 0}));
+    EXPECT_EQ(2, actual);
 }
 ```
 </details>
