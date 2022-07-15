@@ -10,9 +10,9 @@
     - [Enums](https://en.cppreference.com/w/c/language/enum) ✔️ [[examples]](#enums)
     - [Arrays](https://en.cppreference.com/w/c/language/array)
         - arrays of constant known size ✔️ [[examples]](#arrays-of-constant-known-size)
-        - variable-length array ❓ 
-        - arrays of unknown size
-        - multidimensional arrays
+        - variable-length array ❓ [[examples]](#variable-length-array)
+        - arrays of unknown size ✔️ [[examples]](#arrays-of-unknown-size)
+        - multidimensional arrays ❓ [[discussion]](https://github.com/UnitTestBot/UTBotCpp/issues/327)
     - [Structs](https://en.cppreference.com/w/c/language/struct)
         - anonymous structs
         - [bit fields](https://en.cppreference.com/w/c/language/bit_field) ❌ [[discussion]](https://github.com/UnitTestBot/UTBotCpp/issues/237)
@@ -391,7 +391,7 @@ TEST(regression, sum_sign_test_3)
 </details>
 
 ### variable-length array
-
+>Tests for the first function are weird a bit, which can be connected with [issue](https://github.com/UnitTestBot/UTBotCpp/issues/327)
 ```cpp
 size_t variable_length(size_t len) {
     if (len > 100 || len == 0) {
@@ -406,13 +406,25 @@ size_t variable_length(size_t len) {
     }
     return 2;
 }
+
+size_t variable_length_2(size_t len, unsigned int a[len]) {
+    if (len > 10 || len == 0) {
+        return 0;
+    }
+    for (size_t i = 0; i < len; ++i) {
+        a[i] = i + 1;
+    }
+    if (a[len - 1] == 3) {
+        return 1;
+    }
+    return 2;
+}
 ```
 
 <details> 
   <summary>Generated tests</summary>
 
 ```cpp
-// todo: create issue
 #pragma region regression
 TEST(regression, variable_length_test_1)
 {
@@ -432,6 +444,61 @@ TEST(regression, variable_length_test_3)
     EXPECT_EQ(0UL, actual);
 }
 
+TEST(regression, variable_length_2_test_1)
+{
+    unsigned int a[10] = {0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U};
+    unsigned long actual = variable_length_2(1UL, a);
+    EXPECT_EQ(2UL, actual);
+    unsigned int expected_a[10] = {1U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U};
+    for (int it_70_0 = 0; it_70_0 < 10; it_70_0 ++) {
+        EXPECT_EQ(expected_a[it_70_0], a[it_70_0]);
+    }
+}
+
+TEST(regression, variable_length_2_test_2)
+{
+    unsigned int a[10] = {0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U};
+    unsigned long actual = variable_length_2(18374686479671623680UL, a);
+    EXPECT_EQ(0UL, actual);
+    unsigned int expected_a[10] = {0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U};
+    for (int it_71_0 = 0; it_71_0 < 10; it_71_0 ++) {
+        EXPECT_EQ(expected_a[it_71_0], a[it_71_0]);
+    }
+}
+
+TEST(regression, variable_length_2_test_3)
+{
+    unsigned int a[10] = {0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U};
+    unsigned long actual = variable_length_2(3UL, a);
+    EXPECT_EQ(1UL, actual);
+    unsigned int expected_a[10] = {1U, 2U, 3U, 0U, 0U, 0U, 0U, 0U, 0U, 0U};
+    for (int it_72_0 = 0; it_72_0 < 10; it_72_0 ++) {
+        EXPECT_EQ(expected_a[it_72_0], a[it_72_0]);
+    }
+}
+
+TEST(regression, variable_length_2_test_4)
+{
+    unsigned int a[10] = {0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U};
+    unsigned long actual = variable_length_2(10UL, a);
+    EXPECT_EQ(2UL, actual);
+    unsigned int expected_a[10] = {1U, 2U, 3U, 4U, 5U, 6U, 7U, 8U, 9U, 10U};
+    for (int it_73_0 = 0; it_73_0 < 10; it_73_0 ++) {
+        EXPECT_EQ(expected_a[it_73_0], a[it_73_0]);
+    }
+}
+
+TEST(regression, variable_length_2_test_5)
+{
+    unsigned int a[10] = {0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U};
+    unsigned long actual = variable_length_2(0UL, a);
+    EXPECT_EQ(0UL, actual);
+    unsigned int expected_a[10] = {0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U};
+    for (int it_74_0 = 0; it_74_0 < 10; it_74_0 ++) {
+        EXPECT_EQ(expected_a[it_74_0], a[it_74_0]);
+    }
+}
+
 #pragma endregion
 #pragma region error
 TEST(error, variable_length_test_4)
@@ -443,6 +510,83 @@ TEST(error, variable_length_test_4)
 ```
 </details>
 
+### arrays of unknown size
+
+```cpp
+unsigned int unknown_size(size_t len, unsigned int a[]) {
+    if (len > 5 || len == 0) {
+        return 0;
+    }
+    for (size_t i = 0; i < len; ++i) {
+        a[i] = i + 1;
+    }
+    if (a[len - 1] == 3) {
+        return 1;
+    }
+    return 2;
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+TEST(regression, unknown_size_test_1)
+{
+    unsigned int a[10] = {0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U};
+    unsigned int actual = unknown_size(1UL, a);
+    EXPECT_EQ(2U, actual);
+    unsigned int expected_a[10] = {1U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U};
+    for (int it_23_0 = 0; it_23_0 < 10; it_23_0 ++) {
+        EXPECT_EQ(expected_a[it_23_0], a[it_23_0]);
+    }
+}
+
+TEST(regression, unknown_size_test_2)
+{
+    unsigned int a[10] = {0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U};
+    unsigned int actual = unknown_size(8UL, a);
+    EXPECT_EQ(0U, actual);
+    unsigned int expected_a[10] = {0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U};
+    for (int it_24_0 = 0; it_24_0 < 10; it_24_0 ++) {
+        EXPECT_EQ(expected_a[it_24_0], a[it_24_0]);
+    }
+}
+
+TEST(regression, unknown_size_test_3)
+{
+    unsigned int a[10] = {0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U};
+    unsigned int actual = unknown_size(3UL, a);
+    EXPECT_EQ(1U, actual);
+    unsigned int expected_a[10] = {1U, 2U, 3U, 0U, 0U, 0U, 0U, 0U, 0U, 0U};
+    for (int it_25_0 = 0; it_25_0 < 10; it_25_0 ++) {
+        EXPECT_EQ(expected_a[it_25_0], a[it_25_0]);
+    }
+}
+
+TEST(regression, unknown_size_test_4)
+{
+    unsigned int a[10] = {0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U};
+    unsigned int actual = unknown_size(5UL, a);
+    EXPECT_EQ(2U, actual);
+    unsigned int expected_a[10] = {1U, 2U, 3U, 4U, 5U, 0U, 0U, 0U, 0U, 0U};
+    for (int it_26_0 = 0; it_26_0 < 10; it_26_0 ++) {
+        EXPECT_EQ(expected_a[it_26_0], a[it_26_0]);
+    }
+}
+
+TEST(regression, unknown_size_test_5)
+{
+    unsigned int a[10] = {0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U};
+    unsigned int actual = unknown_size(0UL, a);
+    EXPECT_EQ(0U, actual);
+    unsigned int expected_a[10] = {0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U};
+    for (int it_27_0 = 0; it_27_0 < 10; it_27_0 ++) {
+        EXPECT_EQ(expected_a[it_27_0], a[it_27_0]);
+    }
+}
+```
+</details>
 
 ## Statements and loops
 ### for
