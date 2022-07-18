@@ -45,8 +45,8 @@
     - [conditional (ternary) operator](https://en.cppreference.com/w/c/language/operator_other#Conditional_operator) ❌[[discussion]](https://github.com/UnitTestBot/UTBotCpp/issues/324)
 - [Typedefs](https://en.cppreference.com/w/c/language/typedef) ✔️ [[examples]](#typedefs)
 - [Storage-class specifiers](https://en.cppreference.com/w/c/language/storage_duration)
-    - static variables ❓ [[examples]](#const)
-    - extern variables // todo
+    - static variables ❌ [[examples]](#static-variables)
+    - extern variables // todo [[examples]](#extern-variables)
 - Qualifiers ✔️
     - [const](https://en.cppreference.com/w/c/language/const) ✔️ [[examples]](#const)
     - [volatile](https://en.cppreference.com/w/c/language/volatile) ✔️ [[examples]](#volatile)
@@ -401,7 +401,7 @@ TEST(error, adder_plus_plus_test_2)
 ### static functions
 
 ```cpp
-_Bool externed_global = 0;
+static int x = 0;
 
 static int static_simple(int dx)
 {
@@ -1579,6 +1579,57 @@ TEST(regression, sign_of_typedef_struct2_test_3)
     EXPECT_EQ(expected, actual);
 }
 
+```
+</details>
+
+## Storage-class specifiers
+### static variables
+
+```cpp
+int static_adder(int n) {
+    static int sum = 0;
+    sum++;
+    if (sum == 2) {
+        return -1;
+    }
+    return sum;
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+TEST(regression, static_adder_test_1)
+{
+    // Construct input
+    int n = 0;
+
+
+
+    // Expected output
+    int expected = 1;
+
+    // Trigger the function
+    int actual = static_adder(n);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+```
+</details>
+
+### extern variables
+
+```cpp
+//todo
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+// Enter generated tests
 ```
 </details>
 
