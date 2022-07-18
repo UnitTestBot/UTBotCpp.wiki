@@ -4,6 +4,7 @@
         - char ✔️ [[examples]](#char)
         - **[extended]** wchar_t ❓ [[examples]](#wchar_t)
         - integral types ✔️  [[examples]](#integral-types)
+        - size_t ✔️  [[examples]](#size_t)
         - **[extended]** __int128 / __uint128 ❌
         - _Bool ✔️ [[examples]](#_bool-type)
         - floating-point types ✔️ [[examples]](#floating-point-types)
@@ -15,12 +16,12 @@
         - multidimensional arrays ❓ [[discussion]](https://github.com/UnitTestBot/UTBotCpp/issues/327) [[examples]](#multidimensional-arrays)
     - [Structs](https://en.cppreference.com/w/c/language/struct)
         - basic structs ✔️ [[examples]](#basic-structs)
-        - structs as a return value ❌ [[discussion]](https://github.com/UnitTestBot/UTBotCpp/issues/323)
+        - structs as a return value ❓ [[discussion]](https://github.com/UnitTestBot/UTBotCpp/issues/323)
         - anonymous structs ✔️ (partial, see comment below) [[examples]](#anonymous-structs)
         - [bit fields](https://en.cppreference.com/w/c/language/bit_field) ❌ [[discussion]](https://github.com/UnitTestBot/UTBotCpp/issues/237)
     - [Unions](https://en.cppreference.com/w/c/language/union)
         - basic unions ✔️ (partial, see comment below) [[examples]](#basic-unions)
-        - unions as a return value ❌ [[discussion]](https://github.com/UnitTestBot/UTBotCpp/issues/323)
+        - unions as a return value ❓ [[discussion]](https://github.com/UnitTestBot/UTBotCpp/issues/323)
         - anonymous unions ✔️ (partial, see comment below) [[examples]](#anonymous-unions)
     - [Pointers](https://en.cppreference.com/w/c/language/pointer)
         - pointers to functions
@@ -28,7 +29,8 @@
         - multidimensional pointers
     - [Atomic types](https://en.cppreference.com/w/c/language/atomic)
 - [Functions](https://en.cppreference.com/w/c/language/functions)
-    - [variadic arguments](https://en.cppreference.com/w/c/language/variadic)
+    - basic functions ✔️  [[examples]](#integral-types)
+    - [variadic arguments](https://en.cppreference.com/w/c/language/variadic) ✔️  [[examples]](#variadic-arguments)
     - static functions
     - [inline functions](https://en.cppreference.com/w/c/language/inline)
 - [Statements and loops](https://en.cppreference.com/w/c/language/statements)
@@ -41,14 +43,14 @@
     - [break](https://en.cppreference.com/w/c/language/break) ✔️ [[examples]](#continue-break)
     - [goto](https://en.cppreference.com/w/c/language/goto) ✔️ [[examples]](#goto)
     - [conditional (ternary) operator](https://en.cppreference.com/w/c/language/operator_other#Conditional_operator) ❌[[discussion]](https://github.com/UnitTestBot/UTBotCpp/issues/324)
-- [Typedefs](https://en.cppreference.com/w/c/language/typedef)
+- [Typedefs](https://en.cppreference.com/w/c/language/typedef) ✔️ [[examples]](#typedefs)
 - [Storage-class specifiers](https://en.cppreference.com/w/c/language/storage_duration)
     - static variables
     - extern variables
-- Qualifiers
-    - [const](https://en.cppreference.com/w/c/language/const)
-    - [volatile](https://en.cppreference.com/w/c/language/volatile)
-    - [restrict](https://en.cppreference.com/w/c/language/restrict)
+- Qualifiers ✔️
+    - [const](https://en.cppreference.com/w/c/language/const) ✔️ [[examples]](#const)
+    - [volatile](https://en.cppreference.com/w/c/language/volatile) ✔️ [[examples]](#volatile)
+    - [restrict](https://en.cppreference.com/w/c/language/restrict) ✔️ [[examples]](#restrict)
 - [Compound literals](https://en.cppreference.com/w/c/language/compound_literal)
 - [Program support utilities](https://en.cppreference.com/w/c/program)
 - [Error handling](https://en.cppreference.com/w/c/error)
@@ -172,6 +174,60 @@ TEST(regression, max_long_test_2)
 {
     long long actual = max_long(0LL, 0LL);
     EXPECT_EQ(0LL, actual);
+}
+```
+</details>
+
+### size_t
+
+```cpp
+#include <stddef.h>
+size_t min_size_t(size_t a, size_t b) {
+    if (a < b) {
+        return a;
+    }
+    return b;
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+TEST(regression, min_size_t_test_1)
+{
+    // Construct input
+    size_t a = 0UL;
+    size_t b = 0UL;
+
+
+
+    // Expected output
+    unsigned long expected = 0UL;
+
+    // Trigger the function
+    unsigned long actual = min_size_t(a, b);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, min_size_t_test_2)
+{
+    // Construct input
+    size_t a = 0UL;
+    size_t b = 1UL;
+
+
+
+    // Expected output
+    unsigned long expected = 0UL;
+
+    // Trigger the function
+    unsigned long actual = min_size_t(a, b);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
 }
 ```
 </details>
@@ -1196,6 +1252,277 @@ TEST(regression, goto_keyword_test_5)
 {
     int actual = goto_keyword(14U);
     EXPECT_EQ(-1, actual);
+}
+```
+</details>
+
+## Typedefs
+
+```cpp
+#include <stddef.h>
+
+typedef size_t size_t_alias;
+
+size_t_alias min_size_t_alias(size_t_alias a, size_t_alias b) {
+    if (a < b) {
+        return a;
+    }
+    return b;
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+TEST(regression, min_size_t_alias_test_1)
+{
+    // Construct input
+    size_t_alias a = 0UL;
+    size_t_alias b = 0UL;
+
+
+
+    // Expected output
+    unsigned long expected = 0UL;
+
+    // Trigger the function
+    unsigned long actual = min_size_t_alias(a, b);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, min_size_t_alias_test_2)
+{
+    // Construct input
+    size_t_alias a = 0UL;
+    size_t_alias b = 1UL;
+
+
+
+    // Expected output
+    unsigned long expected = 0UL;
+
+    // Trigger the function
+    unsigned long actual = min_size_t_alias(a, b);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+```
+</details>
+
+```cpp
+typedef struct __typeDefStruct {
+    int a;
+} TypeDefStruct2;
+
+int sign_of_typedef_struct2(TypeDefStruct2 x) {
+    if (x.a > 0) {
+        return 1;
+    }
+
+    if (x.a < 0) {
+        return -1;
+    }
+
+    return 0;
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+TEST(regression, sign_of_typedef_struct2_test_1)
+{
+    // Construct input
+    TypeDefStruct2 x = {
+        .a = 0};
+
+
+
+    // Expected output
+    int expected = 0;
+
+    // Trigger the function
+    int actual = sign_of_typedef_struct2(x);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, sign_of_typedef_struct2_test_2)
+{
+    // Construct input
+    TypeDefStruct2 x = {
+        .a = -10};
+
+
+
+    // Expected output
+    int expected = -1;
+
+    // Trigger the function
+    int actual = sign_of_typedef_struct2(x);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, sign_of_typedef_struct2_test_3)
+{
+    // Construct input
+    TypeDefStruct2 x = {
+        .a = 1};
+
+
+
+    // Expected output
+    int expected = 1;
+
+    // Trigger the function
+    int actual = sign_of_typedef_struct2(x);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+```
+</details>
+
+## Qualifiers
+### const
+
+```cpp
+const long long * const returns_pointer_with_min_modifier(const long long a, const long long b) {
+    static long long return_val;
+    if (a < b) {
+        return_val = a;
+    } else {
+        return_val = b;
+    }
+
+    return (&return_val);
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+TEST(regression, returns_pointer_with_min_modifier_test_1)
+{
+    const long long actual = *returns_pointer_with_min_modifier(0LL, 0LL);
+    EXPECT_EQ(0LL, actual);
+}
+
+TEST(regression, returns_pointer_with_min_modifier_test_2)
+{
+    const long long actual = *returns_pointer_with_min_modifier(0LL, 1LL);
+    EXPECT_EQ(0LL, actual);
+}
+```
+</details>
+
+### volatile
+
+```cpp
+// perhaps more interesting example with many threads is needed here
+const char * const foo_bar(volatile int a) {
+    if (a < 0) {
+        return "-1";
+    } else if (a == 0) {
+        return "0";
+    } else {
+        return "1";
+    }
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+TEST(regression, foo_bar_test_1)
+{
+    const char actual = *foo_bar(2);
+    EXPECT_EQ('1', actual);
+}
+
+TEST(regression, foo_bar_test_2)
+{
+    const char actual = *foo_bar(0);
+    EXPECT_EQ('0', actual);
+}
+
+TEST(regression, foo_bar_test_3)
+{
+    const char actual = *foo_bar(-1);
+    EXPECT_EQ('-', actual);
+}
+```
+</details>
+
+### restrict
+
+```cpp
+int c_strcmp_2(const  char * restrict const a, const char * restrict const b) {
+    for (int i = 0; ; i++) {
+        if (a[i] != b[i]) {
+            return 0;
+        } else {
+            if (a[i] == '\0' || b[i] == '\0') {
+                return a[i] == '\0' && b[i] == '\0';
+            }
+        }
+    }
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+TEST(regression, c_strcmp_2_test_1)
+{
+    char a[] = "ccacacccc";
+    char b[] = "ccacacccc";
+    int actual = c_strcmp_2(a, b);
+    EXPECT_EQ(1, actual);
+}
+
+TEST(regression, c_strcmp_2_test_2)
+{
+    char a[] = "iccccaccc";
+    char b[] = "acbcbcccc";
+    int actual = c_strcmp_2(a, b);
+    EXPECT_EQ(0, actual);
+}
+
+TEST(regression, c_strcmp_2_test_3)
+{
+    char a[] = "c";
+    char b[] = "c";
+    int actual = c_strcmp_2(a, b);
+    EXPECT_EQ(1, actual);
+}
+
+TEST(regression, c_strcmp_2_test_4)
+{
+    char a[] = "cbcccaccc";
+    char b[] = "crbcbcccc";
+    int actual = c_strcmp_2(a, b);
+    EXPECT_EQ(0, actual);
+}
+
+TEST(regression, c_strcmp_2_test_5)
+{
+    char a[] = "";
+    char b[] = "";
+    int actual = c_strcmp_2(a, b);
+    EXPECT_EQ(1, actual);
 }
 ```
 </details>
