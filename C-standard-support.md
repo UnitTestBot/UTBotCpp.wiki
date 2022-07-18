@@ -46,7 +46,7 @@
 - [Typedefs](https://en.cppreference.com/w/c/language/typedef) ✔️ [[examples]](#typedefs)
 - [Storage-class specifiers](https://en.cppreference.com/w/c/language/storage_duration)
     - static variables ❌ [[examples]](#static-variables)
-    - extern variables // todo [[examples]](#extern-variables)
+    - extern variables ✔️ [[examples]](#extern-variables)
 - Qualifiers ✔️
     - [const](https://en.cppreference.com/w/c/language/const) ✔️ [[examples]](#const)
     - [volatile](https://en.cppreference.com/w/c/language/volatile) ✔️ [[examples]](#volatile)
@@ -1622,14 +1622,35 @@ TEST(regression, static_adder_test_1)
 ### extern variables
 
 ```cpp
-//todo
+// "A.c"
+_Bool externed_global = 1;
+
+// "B.c"
+extern _Bool externed_global;
+
+int use_external_simple() {
+    if (externed_global) {
+        return -1;
+    }
+    return 2;
+}
 ```
 
 <details> 
   <summary>Generated tests</summary>
 
 ```cpp
-// Enter generated tests
+TEST(regression, use_external_simple_test_1)
+{
+    // Expected output
+    int expected = -1;
+
+    // Trigger the function
+    int actual = use_external_simple();
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
 ```
 </details>
 
