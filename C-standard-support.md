@@ -27,12 +27,12 @@
         - pointers to functions
         - pointers to void ❌ [[discussion]](https://github.com/UnitTestBot/UTBotCpp/pull/221#discussion_r861876337)
         - multidimensional pointers
-    - [Atomic types](https://en.cppreference.com/w/c/language/atomic)
+    - [Atomic types](https://en.cppreference.com/w/c/language/atomic) ❌
 - [Functions](https://en.cppreference.com/w/c/language/functions)
     - basic functions ✔️  [[examples]](#integral-types)
-    - [variadic arguments](https://en.cppreference.com/w/c/language/variadic) ✔️  [[examples]](#variadic-arguments)
-    - static functions
-    - [inline functions](https://en.cppreference.com/w/c/language/inline)
+    - [variadic arguments](https://en.cppreference.com/w/c/language/variadic) ❌  [[examples]](#variadic-arguments)
+    - static functions ✔️ [[examples]](#static-functions)
+    - [inline functions](https://en.cppreference.com/w/c/language/inline) ❓ (partial) [[examples]](#inline-functions)
 - [Statements and loops](https://en.cppreference.com/w/c/language/statements)
     - [if](https://en.cppreference.com/w/c/language/if) ✔️ [[examples]](#inputoutput)
     - [switch](https://en.cppreference.com/w/c/language/switch) ✔️ [[examples]](#enums)
@@ -45,8 +45,8 @@
     - [conditional (ternary) operator](https://en.cppreference.com/w/c/language/operator_other#Conditional_operator) ❌[[discussion]](https://github.com/UnitTestBot/UTBotCpp/issues/324)
 - [Typedefs](https://en.cppreference.com/w/c/language/typedef) ✔️ [[examples]](#typedefs)
 - [Storage-class specifiers](https://en.cppreference.com/w/c/language/storage_duration)
-    - static variables
-    - extern variables
+    - static variables ❓ [[examples]](#const)
+    - extern variables // todo
 - Qualifiers ✔️
     - [const](https://en.cppreference.com/w/c/language/const) ✔️ [[examples]](#const)
     - [volatile](https://en.cppreference.com/w/c/language/volatile) ✔️ [[examples]](#volatile)
@@ -61,7 +61,7 @@
 - [Algorithms](https://en.cppreference.com/w/c/algorithm)
 - [Pseudo random number generation](https://en.cppreference.com/w/c/numeric/random)
 - [Complex number arithmetic](https://en.cppreference.com/w/c/numeric/complex)
-- [Concurrency](https://en.cppreference.com/w/c/thread)
+- [Concurrency](https://en.cppreference.com/w/c/thread) ❌
 - [Generic selection](https://en.cppreference.com/w/c/language/generic)
 ***
 # UTBot examples
@@ -332,6 +332,196 @@ TEST(regression, plain_isnan_test_2)
 {
     int actual = plain_isnan(0.000000e+00);
     EXPECT_EQ(0, actual);
+}
+```
+</details>
+
+## Functions
+### variadic-arguments
+
+```cpp
+int adder_plus_plus(size_t nargs, int n1, int n2, ...) {
+    va_list args;
+    va_start(args, nargs);
+    int sum = n1 + n2;
+    for (size_t i = 0; i < nargs; ++i) {
+        sum += va_arg(args, int);
+    }
+    printf("Sum is %d\n", sum);
+    va_end(args);
+    return sum;
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+#pragma region regression
+TEST(regression, adder_plus_plus_test_1)
+{
+    // Construct input
+    size_t nargs = 0UL;
+    int n1 = 0;
+    int n2 = 0;
+
+
+
+    // Expected output
+    int expected = 0;
+
+    // Trigger the function
+    int actual = adder_plus_plus(nargs, n1, n2);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+#pragma endregion
+
+#pragma region error
+TEST(error, adder_plus_plus_test_2)
+{
+    // Construct input
+    size_t nargs = 1UL;
+    int n1 = 0;
+    int n2 = 0;
+
+
+
+    // Trigger the function
+    adder_plus_plus(nargs, n1, n2);
+
+    FAIL() << "Unreachable point. Function was supposed to fail, but actually completed successfully.";
+}
+#pragma endregion
+```
+</details>
+
+### static functions
+
+```cpp
+_Bool externed_global = 0;
+
+static int static_simple(int dx)
+{
+    if (x > 0) {
+        return x + dx;
+    } else if (x < 0) {
+        return -x + dx;
+    }
+    return 0;
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+TEST(regression, static_simple_test_1)
+{
+    // Initialize global variables
+    x = 0;
+
+    // Construct input
+    int dx = 0;
+
+
+
+    // Expected output
+    int expected = 0;
+
+    // Trigger the function
+    int actual = static_simple(dx);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+
+    // Check global variables
+    int expected_x = 0;
+    EXPECT_EQ(expected_x, x);
+}
+
+TEST(regression, static_simple_test_2)
+{
+    // Initialize global variables
+    x = -10;
+
+    // Construct input
+    int dx = -10;
+
+
+
+    // Expected output
+    int expected = 0;
+
+    // Trigger the function
+    int actual = static_simple(dx);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+
+    // Check global variables
+    int expected_x = -10;
+    EXPECT_EQ(expected_x, x);
+}
+
+TEST(regression, static_simple_test_3)
+{
+    // Initialize global variables
+    x = 1;
+
+    // Construct input
+    int dx = -1;
+
+
+
+    // Expected output
+    int expected = 0;
+
+    // Trigger the function
+    int actual = static_simple(dx);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+
+    // Check global variables
+    int expected_x = 1;
+    EXPECT_EQ(expected_x, x);
+}
+```
+</details>
+
+### inline functions
+
+> `inline` functions without `static` or `extern` specifier is not supported by now
+
+```cpp
+static inline int static_inline_sum(int a, int b) {
+    return a + b;
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+TEST(regression, static_inline_sum_test_1)
+{
+    // Construct input
+    int a = 0;
+    int b = 0;
+
+
+
+    // Expected output
+    int expected = 0;
+
+    // Trigger the function
+    int actual = static_inline_sum(a, b);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
 }
 ```
 </details>
