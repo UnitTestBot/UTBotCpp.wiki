@@ -24,9 +24,12 @@
         - unions as a return value ❓ [[discussion]](https://github.com/UnitTestBot/UTBotCpp/issues/323)
         - anonymous unions ✔️ (partial, see comment below) [[examples]](#anonymous-unions)
     - [Pointers](https://en.cppreference.com/w/c/language/pointer)
-        - pointers to functions
+        - pointers as parameters ✔️ [[examples]](#pointers-as-parameters)
+        - pointers as return value ✔️ [[examples]](#const)
+        - null pointers ✔️ [[examples]](#null-pointers)
+        - pointers to functions ❓ (partial) [[examples]](#pointers-to-functions)
         - pointers to void ❌ [[discussion]](https://github.com/UnitTestBot/UTBotCpp/pull/221#discussion_r861876337)
-        - multidimensional pointers
+        - multidimensional pointers ❓ (partial) [[examples]](#multidimensional-pointers)
     - [Atomic types](https://en.cppreference.com/w/c/language/atomic) ❌
 - [Functions](https://en.cppreference.com/w/c/language/functions)
     - basic functions ✔️  [[examples]](#integral-types)
@@ -42,7 +45,7 @@
     - [continue](https://en.cppreference.com/w/c/language/continue) ✔️ [[examples]](#continue-break)
     - [break](https://en.cppreference.com/w/c/language/break) ✔️ [[examples]](#continue-break)
     - [goto](https://en.cppreference.com/w/c/language/goto) ✔️ [[examples]](#goto)
-    - [conditional (ternary) operator](https://en.cppreference.com/w/c/language/operator_other#Conditional_operator) ❌[[discussion]](https://github.com/UnitTestBot/UTBotCpp/issues/324)
+    - [conditional (ternary) operator](https://en.cppreference.com/w/c/language/operator_other#Conditional_operator) ❌ [[discussion]](https://github.com/UnitTestBot/UTBotCpp/issues/324)
 - [Typedefs](https://en.cppreference.com/w/c/language/typedef) ✔️ [[examples]](#typedefs)
 - [Storage-class specifiers](https://en.cppreference.com/w/c/language/storage_duration)
     - static variables ❌ [[examples]](#static-variables)
@@ -51,18 +54,23 @@
     - [const](https://en.cppreference.com/w/c/language/const) ✔️ [[examples]](#const)
     - [volatile](https://en.cppreference.com/w/c/language/volatile) ✔️ [[examples]](#volatile)
     - [restrict](https://en.cppreference.com/w/c/language/restrict) ✔️ [[examples]](#restrict)
-- [Compound literals](https://en.cppreference.com/w/c/language/compound_literal)
-- [Program support utilities](https://en.cppreference.com/w/c/program)
+- [Compound literals](https://en.cppreference.com/w/c/language/compound_literal) ✔️ [[examples]](#compound-literals)
+- [Program execution control](https://en.cppreference.com/w/c/program)
+    - [abort](https://en.cppreference.com/w/c/program/abort) ✔️ [[examples]](#abort)
+    - [exit](https://en.cppreference.com/w/c/program/exit) ❓ (partial) [[examples]](#exit)
+    - [atexit](https://en.cppreference.com/w/c/program/atexit) ✔️ [[examples]](#exit)
+    - [raise](https://en.cppreference.com/w/c/program/raise) ❓ (partial) [[examples]](#raise)
 - [Error handling](https://en.cppreference.com/w/c/error)
-    - errno
-    - assert
+    - errno ❌ [[examples]](#errno)
+    - assert ✔️ [[examples]](#assert)
 - [Dynamic memory management](https://en.cppreference.com/w/c/memory)
 - [Input/Output](https://en.cppreference.com/w/c/io)
-- [Algorithms](https://en.cppreference.com/w/c/algorithm)
+- [Algorithms](https://en.cppreference.com/w/c/algorithm) ✔️ (partially) [[examples]](#algorithms)
 - [Pseudo random number generation](https://en.cppreference.com/w/c/numeric/random)
 - [Complex number arithmetic](https://en.cppreference.com/w/c/numeric/complex)
 - [Concurrency](https://en.cppreference.com/w/c/thread) ❌
 - [Generic selection](https://en.cppreference.com/w/c/language/generic)
+- [Inline assembly](https://en.cppreference.com/w/c/language/asm) ❌ [[discussion]](https://github.com/UnitTestBot/klee/pull/17)
 ***
 # UTBot examples
 > **Note**: all of the following examples can be found [here](https://github.com/UnitTestBot/UTBotCpp/tree/main/integration-tests/c-example/lib).
@@ -336,8 +344,467 @@ TEST(regression, plain_isnan_test_2)
 ```
 </details>
 
+## Pointers
+
+> If a pointer is used as a return value, UTBot is not yet capable of determining if it is used as an array, so only value under the pointer itself will be checked in generated tests.
+
+### pointers as parameters
+
+```cpp
+int c_strcmp(const char* a, const char *b) {
+    for (int i = 0; ; i++) {
+        if (a[i] != b[i]) {
+            return 0;
+        } else {
+            if (a[i] == '\0' || b[i] == '\0') {
+                return a[i] == '\0' && b[i] == '\0';
+            }
+        }
+    }
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+TEST(regression, c_strcmp_test_1)
+{
+    // Construct input
+    char a_buffer[] = "ccacacccc";
+    const char * a = a_buffer;
+    char b_buffer[] = "ccacacccc";
+    const char * b = b_buffer;
+
+
+
+    // Expected output
+    int expected = 1;
+
+    // Trigger the function
+    int actual = c_strcmp(a, b);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, c_strcmp_test_2)
+{
+    // Construct input
+    char a_buffer[] = "iccccaccc";
+    const char * a = a_buffer;
+    char b_buffer[] = "acbcbcccc";
+    const char * b = b_buffer;
+
+
+
+    // Expected output
+    int expected = 0;
+
+    // Trigger the function
+    int actual = c_strcmp(a, b);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, c_strcmp_test_3)
+{
+    // Construct input
+    char a_buffer[] = "c";
+    const char * a = a_buffer;
+    char b_buffer[] = "c";
+    const char * b = b_buffer;
+
+
+
+    // Expected output
+    int expected = 1;
+
+    // Trigger the function
+    int actual = c_strcmp(a, b);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, c_strcmp_test_4)
+{
+    // Construct input
+    char a_buffer[] = "cbcccaccc";
+    const char * a = a_buffer;
+    char b_buffer[] = "crbcbcccc";
+    const char * b = b_buffer;
+
+
+
+    // Expected output
+    int expected = 0;
+
+    // Trigger the function
+    int actual = c_strcmp(a, b);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, c_strcmp_test_5)
+{
+    // Construct input
+    char a_buffer[] = "";
+    const char * a = a_buffer;
+    char b_buffer[] = "";
+    const char * b = b_buffer;
+
+
+
+    // Expected output
+    int expected = 1;
+
+    // Trigger the function
+    int actual = c_strcmp(a, b);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+```
+</details>
+
+```cpp
+int longptr_cmp(long *a, long *b) {
+    return (*a == *b);
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+TEST(regression, longptr_cmp_test_1)
+{
+    // Construct input
+    long a = 0L;
+    long b = 0L;
+
+
+
+    // Expected output
+    int expected = 1;
+
+    // Trigger the function
+    int actual = longptr_cmp(&a, &b);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+
+    // Check function parameters
+    long expected_a = 0L;
+    EXPECT_EQ(expected_a, a);
+    long expected_b = 0L;
+    EXPECT_EQ(expected_b, b);
+}
+```
+</details>
+
+### null pointers
+
+```cpp
+int* return_nullptr(int x) {
+    static int ret = 5;
+    static int nine = 9;
+    if (x == 11) {
+        return &nine;
+    } else if (x == 0) {
+        return NULL;
+    } else {
+        return &ret;
+    }
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+TEST(regression, return_nullptr_test_1)
+{
+    // Construct input
+    int x = 2;
+
+
+
+    // Expected output
+    int expected = 5;
+
+    // Trigger the function
+    int actual = *return_nullptr(x);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, return_nullptr_test_2)
+{
+    // Construct input
+    int x = 0;
+
+
+
+    // Expected output
+    // No output variable check for function returning null
+
+    // Trigger the function
+    int* actual = return_nullptr(x);
+
+    // Check results
+    EXPECT_TRUE(actual == NULL);
+}
+
+TEST(regression, return_nullptr_test_3)
+{
+    // Construct input
+    int x = 11;
+
+
+
+    // Expected output
+    int expected = 9;
+
+    // Trigger the function
+    int actual = *return_nullptr(x);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+```
+</details>
+
+### pointers to functions
+
+> * If return type is a pointer to function, UTBot doesn't checking expected value - comparing pointers doesn't make any sense.
+> * We support arrays of pointers to functions also, but 1-dimensional only.
+> * If a function takes pointer to another function as parameter, UTBot generates stub for this parameter.
+
+> Known issues: [[#331](https://github.com/UnitTestBot/UTBotCpp/issues/331)]
+
+```cpp
+int receiver(int f(int, int), char c) {
+    if (c == 'a') {
+        return f(2, 3);
+    } else if (c == 'b') {
+        return f(4, 5) + 8;
+    } else {
+        return -1;
+    }
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+TEST(regression, receiver_test_1)
+{
+    // Construct input
+    receiver_f_arg f = *_receiver_f_stub;
+    char c = 'c';
+
+
+
+    // Expected output
+    int expected = -1;
+
+    // Trigger the function
+    int actual = receiver(f, c);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, receiver_test_2)
+{
+    // Construct input
+    receiver_f_arg f = *_receiver_f_stub;
+    char c = 'b';
+
+
+
+    // Expected output
+    int expected = 8;
+
+    // Trigger the function
+    int actual = receiver(f, c);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, receiver_test_3)
+{
+    // Construct input
+    receiver_f_arg f = *_receiver_f_stub;
+    char c = 'a';
+
+
+
+    // Expected output
+    int expected = 0;
+
+    // Trigger the function
+    int actual = receiver(f, c);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+```
+</details>
+
+### multidimensional pointers
+> Only 1d and 2d pointers are supported.
+
+> Known issues: [[327](https://github.com/UnitTestBot/UTBotCpp/issues/327)]
+
+```cpp
+int some_method(int **pointer2d) {
+    for (int i = 0; i < 2; i++) {
+        for (int j = 0; j < 2; j++) {
+            if (pointer2d[i][j] > 0) {
+                return i * 2 + j;
+            }
+        }
+    }
+    return -1;
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+TEST(regression, some_method_test_1)
+{
+    // Construct input
+    int _pointer2d[2][2] = {{0, 0}, {0, 0}};
+    int ** pointer2d = (int **) calloc(3, sizeof(int *));
+    for (int it_14_0 = 0; it_14_0 < 2; it_14_0 ++) {
+        pointer2d[it_14_0] = _pointer2d[it_14_0];
+    }
+    pointer2d[2] = NULL;
+
+
+
+    // Expected output
+    int expected = -1;
+
+    // Trigger the function
+    int actual = some_method(pointer2d);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+
+    // Check function parameters
+    int expected_pointer2d[2][2] = {{0, 0}, {0, 0}};
+    for (int it_15_0 = 0; it_15_0 < 2; it_15_0 ++) {
+        for (int it_15_1 = 0; it_15_1 < 2; it_15_1 ++) {
+            EXPECT_EQ(expected_pointer2d[it_15_0][it_15_1], _pointer2d[it_15_0][it_15_1]);
+        }
+    }
+}
+
+TEST(regression, some_method_test_2)
+{
+    // Construct input
+    int _pointer2d[2][2] = {{0, 0}, {1, 0}};
+    int ** pointer2d = (int **) calloc(3, sizeof(int *));
+    for (int it_16_0 = 0; it_16_0 < 2; it_16_0 ++) {
+        pointer2d[it_16_0] = _pointer2d[it_16_0];
+    }
+    pointer2d[2] = NULL;
+
+
+
+    // Expected output
+    int expected = 2;
+
+    // Trigger the function
+    int actual = some_method(pointer2d);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+
+    // Check function parameters
+    int expected_pointer2d[2][2] = {{0, 0}, {1, 0}};
+    for (int it_17_0 = 0; it_17_0 < 2; it_17_0 ++) {
+        for (int it_17_1 = 0; it_17_1 < 2; it_17_1 ++) {
+            EXPECT_EQ(expected_pointer2d[it_17_0][it_17_1], _pointer2d[it_17_0][it_17_1]);
+        }
+    }
+}
+
+TEST(regression, some_method_test_3)
+{
+    // Construct input
+    int _pointer2d[2][2] = {{0, 1}, {0, 0}};
+    int ** pointer2d = (int **) calloc(3, sizeof(int *));
+    for (int it_18_0 = 0; it_18_0 < 2; it_18_0 ++) {
+        pointer2d[it_18_0] = _pointer2d[it_18_0];
+    }
+    pointer2d[2] = NULL;
+
+
+
+    // Expected output
+    int expected = 1;
+
+    // Trigger the function
+    int actual = some_method(pointer2d);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+
+    // Check function parameters
+    int expected_pointer2d[2][2] = {{0, 1}, {0, 0}};
+    for (int it_19_0 = 0; it_19_0 < 2; it_19_0 ++) {
+        for (int it_19_1 = 0; it_19_1 < 2; it_19_1 ++) {
+            EXPECT_EQ(expected_pointer2d[it_19_0][it_19_1], _pointer2d[it_19_0][it_19_1]);
+        }
+    }
+}
+
+TEST(regression, some_method_test_4)
+{
+    // Construct input
+    int _pointer2d[2][2] = {{1, 0}, {0, 0}};
+    int ** pointer2d = (int **) calloc(3, sizeof(int *));
+    for (int it_20_0 = 0; it_20_0 < 2; it_20_0 ++) {
+        pointer2d[it_20_0] = _pointer2d[it_20_0];
+    }
+    pointer2d[2] = NULL;
+
+
+
+    // Expected output
+    int expected = 0;
+
+    // Trigger the function
+    int actual = some_method(pointer2d);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+
+    // Check function parameters
+    int expected_pointer2d[2][2] = {{1, 0}, {0, 0}};
+    for (int it_21_0 = 0; it_21_0 < 2; it_21_0 ++) {
+        for (int it_21_1 = 0; it_21_1 < 2; it_21_1 ++) {
+            EXPECT_EQ(expected_pointer2d[it_21_0][it_21_1], _pointer2d[it_21_0][it_21_1]);
+        }
+    }
+}
+```
+</details>
+
 ## Functions
-### variadic-arguments
+### variadic arguments
 
 ```cpp
 int adder_plus_plus(size_t nargs, int n1, int n2, ...) {
@@ -1622,14 +2089,18 @@ TEST(regression, static_adder_test_1)
 ### extern variables
 
 ```cpp
+// "C.h"
+extern _Bool externed_global;
+
 // "A.c"
+#include "C.h"
 _Bool externed_global = 1;
 
 // "B.c"
-extern _Bool externed_global;
+#include "C.h"
 
 int use_external_simple() {
-    if (externed_global) {
+    if (externed_global) { // should always return -1
         return -1;
     }
     return 2;
@@ -1789,6 +2260,293 @@ TEST(regression, c_strcmp_2_test_5)
 ```
 </details>
 
+## compound literals
+
+```cpp
+int f() {
+    struct s {
+        int i;
+    } *p = 0, *q;
+    int j = 0;
+    again:
+    q = p, p = &((struct s) { j++ });
+    if (j < 2) goto again;
+    return p == q && q->i == 1; // always returns 1
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+TEST(regression, f_test_1)
+{
+    // Expected output
+    int expected = 1;
+
+    // Trigger the function
+    int actual = f();
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+```
+</details>
+
+## Program execution control
+### abort
+
+```cpp
+#include <stdio.h>
+#include <stdlib.h>
+
+void cleanup() {
+    fprintf(stderr, "Normal program termination with cleaning up\n");
+}
+
+int call_abort() {
+    if (atexit(cleanup)) {
+        return EXIT_FAILURE;
+    }
+    fprintf(stderr, "Going to abort the program\n");
+    abort();
+}
+```
+
+<details> 
+  <summary>Generated tests and output</summary>
+
+Generated tests:
+```cpp
+TEST(regression, cleanup_test_1)
+{
+    // Expected output
+    // No output variable for void function
+
+    // Trigger the function
+    cleanup();
+
+    // Check results
+    // No check results for void function
+}
+
+TEST(error, call_abort_test_1)
+{
+
+
+
+    // Trigger the function
+    call_abort();
+
+    FAIL() << "Unreachable point. Function was supposed to fail, but actually completed successfully.";
+}
+```
+
+Output:
+```
+Going to abort the program
+```
+</details>
+
+### exit
+
+> See comments in the tests
+
+```cpp
+#include <stdio.h>
+#include <stdlib.h>
+
+void cleanup() {
+    fprintf(stderr, "Normal program termination with cleaning up\n");
+}
+
+int call_exit() {
+    if (atexit(cleanup)) {
+        return EXIT_FAILURE;
+    }
+    fprintf(stderr, "Going to exit the program\n");
+    exit(EXIT_SUCCESS);
+}
+```
+
+<details> 
+  <summary>Generated tests and output</summary>
+
+Generated tests:
+```cpp
+TEST(regression, cleanup_test_1)
+{
+    // Expected output
+    // No output variable for void function
+
+    // Trigger the function
+    cleanup();
+
+    // Check results
+    // No check results for void function
+}
+
+TEST(regression, call_exit_test_1) // should be error test
+{
+    // Expected output
+    int expected = 0;
+
+    // Trigger the function
+    int actual = call_exit();
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+```
+
+Output:
+```
+Going to exit the program
+Normal program termination with cleaning up
+```
+</details>
+
+### raise
+
+```cpp
+int raise_by_num(int num) {
+    return raise(num);
+}
+
+int raise_stop(int _) {
+    return raise(SIGSTOP);
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+// Tests for raise_stop were not generated. Maybe the function is too complex.
+
+TEST(regression, raise_by_num_test_1)
+{
+    // Construct input
+    int num = 0;
+
+    // Expected output
+    int expected = 0;
+
+    // Trigger the function
+    int actual = raise_by_num(num);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+```
+</details>
+
+## Error handling
+
+### errno
+
+```cpp
+#include <errno.h>
+#include <stdio.h>
+
+int errno_usage() {
+    perror("current error");
+    if (errno == EACCES) {
+        return -1;
+    }
+    return 0;
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+TEST(regression, errno_usage_test_1)
+{
+    // Expected output
+    int expected = 0;
+
+    // Trigger the function
+    int actual = errno_usage();
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+```
+</details>
+
+### assert
+
+```cpp
+int buggy_function1(int a, int b) {
+    if (a > b) {
+        assert(a != 42);
+        return a;
+    }
+    else {
+        return b;
+    }
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+TEST(regression, buggy_function1_test_1)
+{
+    // Construct input
+    int a = 0;
+    int b = 0;
+
+
+
+    // Expected output
+    int expected = 0;
+
+    // Trigger the function
+    int actual = buggy_function1(a, b);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, buggy_function1_test_2)
+{
+    // Construct input
+    int a = 0;
+    int b = -1;
+
+
+
+    // Expected output
+    int expected = 0;
+
+    // Trigger the function
+    int actual = buggy_function1(a, b);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(error, buggy_function1_test_3)
+{
+    // Construct input
+    int a = 42;
+    int b = 0;
+
+
+
+    // Trigger the function
+    buggy_function1(a, b);
+
+    FAIL() << "Unreachable point. Function was supposed to fail, but actually completed successfully.";
+}
+
+```
+</details>
+
 ## Input/Output
 
 ```cpp
@@ -1821,6 +2579,287 @@ TEST(regression, print_sign_test_3)
 {
     print_sign(-1);
 }
+```
+</details>
+
+### Algorithms
+
+> Simple functions like `abs`, `atoi` are supported, but complex functions like qsort only partially supported.
+
+```cpp
+#include <stdlib.h>
+
+int abs_val(int x) {
+    if (x < 0 && abs(x) > 0) {
+        return -1;
+    } else if (x > 0) {
+        return 1;
+    }
+    return abs(x);
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+TEST(regression, abs_val_test_1)
+{
+    // Construct input
+    int x = 0;
+
+
+
+    // Expected output
+    int expected = 0;
+
+    // Trigger the function
+    int actual = abs_val(x);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, abs_val_test_2)
+{
+    // Construct input
+    int x = 2;
+
+
+
+    // Expected output
+    int expected = 1;
+
+    // Trigger the function
+    int actual = abs_val(x);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, abs_val_test_3)
+{
+    // Construct input
+    int x = -1;
+
+
+
+    // Expected output
+    int expected = -1;
+
+    // Trigger the function
+    int actual = abs_val(x);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+```
+</details>
+
+```cpp
+#include <stdlib.h>
+
+int sign(char const *str) {
+    int x = atoi(str);
+    if (x == 5) {
+        return 7;
+    }
+    if (x > 0) {
+        return 1;
+    } else if (x < 0) {
+        return -1;
+    }
+    return 0;
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+TEST(regression, sign_test_1)
+{
+    // Construct input
+    char str_buffer[] = "00000005@";
+    const char * str = str_buffer;
+
+
+
+    // Expected output
+    int expected = 7;
+
+    // Trigger the function
+    int actual = sign(str);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, sign_test_2)
+{
+    // Construct input
+    char str_buffer[] = "000000005";
+    const char * str = str_buffer;
+
+
+
+    // Expected output
+    int expected = 7;
+
+    // Trigger the function
+    int actual = sign(str);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, sign_test_3)
+{
+    // Construct input
+    char str_buffer[] = "";
+    const char * str = str_buffer;
+
+
+
+    // Expected output
+    int expected = 0;
+
+    // Trigger the function
+    int actual = sign(str);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, sign_test_4)
+{
+    // Construct input
+    char str_buffer[] = "5@ccccccc";
+    const char * str = str_buffer;
+
+
+
+    // Expected output
+    int expected = 7;
+
+    // Trigger the function
+    int actual = sign(str);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, sign_test_5)
+{
+    // Construct input
+    char str_buffer[] = "22222222@";
+    const char * str = str_buffer;
+
+
+
+    // Expected output
+    int expected = 1;
+
+    // Trigger the function
+    int actual = sign(str);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, sign_test_6)
+{
+    // Construct input
+    char str_buffer[] = "2@ccccccc";
+    const char * str = str_buffer;
+
+
+
+    // Expected output
+    int expected = 1;
+
+    // Trigger the function
+    int actual = sign(str);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, sign_test_7)
+{
+    // Construct input
+    char str_buffer[] = "{cccccccc";
+    const char * str = str_buffer;
+
+
+
+    // Expected output
+    int expected = 0;
+
+    // Trigger the function
+    int actual = sign(str);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, sign_test_8)
+{
+    // Construct input
+    char str_buffer[] = "hcccccccc";
+    const char * str = str_buffer;
+
+
+
+    // Expected output
+    int expected = 0;
+
+    // Trigger the function
+    int actual = sign(str);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, sign_test_9)
+{
+    // Construct input
+    char str_buffer[] = "Ycccccccc";
+    const char * str = str_buffer;
+
+
+
+    // Expected output
+    int expected = 0;
+
+    // Trigger the function
+    int actual = sign(str);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+```
+</details>
+
+## Inline assembly
+
+```cpp
+int asm_example(int a) {
+    if (a == 42) {
+        return -1;
+    }
+    asm("addl  $5, %0" : "+r"(a));
+    return a;
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+//todo
+
+```cpp
+// Enter generated tests
 ```
 </details>
 
