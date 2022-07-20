@@ -66,8 +66,8 @@
 - [Dynamic memory management](https://en.cppreference.com/w/c/memory) ❓ (partial) [[examples]](#dynamic-memory-management)
 - [Input/Output](https://en.cppreference.com/w/c/io)
 - [Algorithms](https://en.cppreference.com/w/c/algorithm) ✔️ (partially) [[examples]](#algorithms)
-- [Pseudo random number generation](https://en.cppreference.com/w/c/numeric/random)
-- [Complex number arithmetic](https://en.cppreference.com/w/c/numeric/complex)
+- [Pseudo random number generation](https://en.cppreference.com/w/c/numeric/random) ❌ [[examples]](#random)
+- [Complex number arithmetic](https://en.cppreference.com/w/c/numeric/complex) ❌
 - [Concurrency](https://en.cppreference.com/w/c/thread) ❌
 - [Generic selection](https://en.cppreference.com/w/c/language/generic)
 - [Inline assembly](https://en.cppreference.com/w/c/language/asm) ❌ [[discussion]](https://github.com/UnitTestBot/klee/pull/17)
@@ -3352,6 +3352,99 @@ TEST(regression, sign_test_9)
 
     // Trigger the function
     int actual = sign(str);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+```
+</details>
+
+## random
+
+```cpp
+#include <stdlib.h>
+#include <time.h>
+
+int sign_rand() {
+    srand(42);
+    int x = rand();
+    if (x > 0) {
+        return 1;
+    } else if (x < 0) {
+        return -1;
+    }
+    return 0;
+}
+
+int sign_rand_seeded(unsigned seed) {
+    srand(seed);
+    int x = rand();
+    if (x > 0) {
+        return 1;
+    } else if (x < 0) {
+        return -1;
+    }
+    return 0;
+}
+
+int sign_rand_rand() {
+    srand(time(NULL));
+    int x = rand();
+    if (x > 0) {
+        return 1;
+    } else if (x < 0) {
+        return -1;
+    }
+    return 0;
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+TEST(regression, sign_rand_test_1)
+{
+
+
+
+    // Expected output
+    int expected = 1;
+
+    // Trigger the function
+    int actual = sign_rand();
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, sign_rand_seeded_test_1)
+{
+    // Construct input
+    unsigned int seed = 0U;
+
+
+
+    // Expected output
+    int expected = 1;
+
+    // Trigger the function
+    int actual = sign_rand_seeded(seed);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, sign_rand_rand_test_1)
+{
+
+
+
+    // Expected output
+    int expected = 1;
+
+    // Trigger the function
+    int actual = sign_rand_rand();
 
     // Check results
     EXPECT_EQ(expected, actual);
