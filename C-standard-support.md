@@ -48,8 +48,9 @@
     - [conditional (ternary) operator](https://en.cppreference.com/w/c/language/operator_other#Conditional_operator) ❌ [[discussion]](https://github.com/UnitTestBot/UTBotCpp/issues/324)
 - [Typedefs](https://en.cppreference.com/w/c/language/typedef) ✔️ [[examples]](#typedefs)
 - [Storage-class specifiers](https://en.cppreference.com/w/c/language/storage_duration)
-    - static variables ❌ [[examples]](#static-variables)
+    - static variables ❌ (partial) [[examples]](#static-variables)
     - extern variables ✔️ [[examples]](#extern-variables)
+    - global variables  [[examples]](#global-variables)
 - Qualifiers ✔️
     - [const](https://en.cppreference.com/w/c/language/const) ✔️ [[examples]](#const)
     - [volatile](https://en.cppreference.com/w/c/language/volatile) ✔️ [[examples]](#volatile)
@@ -63,7 +64,7 @@
 - [Error handling](https://en.cppreference.com/w/c/error)
     - errno ❌ [[examples]](#errno)
     - assert ✔️ [[examples]](#assert)
-- [Dynamic memory management](https://en.cppreference.com/w/c/memory)
+- [Dynamic memory management](https://en.cppreference.com/w/c/memory) ❓ (partial) [[examples]](#dynamic-memory-management)
 - [Input/Output](https://en.cppreference.com/w/c/io)
 - [Algorithms](https://en.cppreference.com/w/c/algorithm) ✔️ (partially) [[examples]](#algorithms)
 - [Pseudo random number generation](https://en.cppreference.com/w/c/numeric/random)
@@ -2547,6 +2548,265 @@ TEST(error, buggy_function1_test_3)
 ```
 </details>
 
+## Dynamic memory management
+
+> Known limitations: [[disscussion](https://github.com/UnitTestBot/UTBotCpp/issues/328#issuecomment-1190107226)]
+> [Examples of usage in tests](#multidimensional-pointers)
+
+```cpp
+int reserve_and_zero_big_on_heap(size_t size) {
+    if (size < 11) {
+        return -2;
+    }
+    int *p = calloc(size + 1, sizeof(int));
+    if (p == NULL) {
+        return -1;
+    }
+    return 1;
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+TEST(regression, reserve_and_zero_big_on_heap_test_1)
+{
+    // Construct input
+    size_t size = 2305843009213693951UL;
+
+
+
+    // Expected output
+    int expected = -1;
+
+    // Trigger the function
+    int actual = reserve_and_zero_big_on_heap(size);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, reserve_and_zero_big_on_heap_test_2)
+{
+    // Construct input
+    size_t size = 11UL;
+
+
+
+    // Expected output
+    int expected = 1;
+
+    // Trigger the function
+    int actual = reserve_and_zero_big_on_heap(size);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, reserve_and_zero_big_on_heap_test_3)
+{
+    // Construct input
+    size_t size = 0UL;
+
+
+
+    // Expected output
+    int expected = -2;
+
+    // Trigger the function
+    int actual = reserve_and_zero_big_on_heap(size);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(error, reserve_and_zero_big_on_heap_test_4) // incorrect suite
+{
+    // Construct input
+    size_t size = 12UL;
+
+
+
+    // Trigger the function
+    reserve_and_zero_big_on_heap(size);
+
+    FAIL() << "Unreachable point. Function was supposed to fail, but actually completed successfully.";
+}
+```
+</details>
+
+```cpp
+int out_of_bound_access_to_heap(int num) {
+    int *p = calloc(5, sizeof(int));
+    return p[num];
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+TEST(error, out_of_bound_access_to_heap_test_1)
+{
+    // Construct input
+    int num = 0;
+
+
+
+    // Trigger the function
+    out_of_bound_access_to_heap(num);
+
+    FAIL() << "Unreachable point. Function was supposed to fail, but actually completed successfully.";
+}
+```
+</details>
+
+```cpp
+int out_of_bound_access_to_stack(int num) {
+    int a[5];
+    memset(a, 0, sizeof(a));
+    return a[num];
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+TEST(regression, out_of_bound_access_to_stack_test_1)
+{
+    // Construct input
+    int num = 0;
+
+
+
+    // Expected output
+    int expected = 0;
+
+    // Trigger the function
+    int actual = out_of_bound_access_to_stack(num);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(error, out_of_bound_access_to_stack_test_2)
+{
+    // Construct input
+    int num = 8;
+
+
+
+    // Trigger the function
+    out_of_bound_access_to_stack(num);
+
+    FAIL() << "Unreachable point. Function was supposed to fail, but actually completed successfully.";
+}
+```
+</details>
+
+```cpp
+#include <stdlib.h>
+#include <string.h>
+
+static char* leak_stack() {
+    char x[524];
+    memset(x, 0, sizeof(x));
+    return passthrough(&x[0]);
+}
+
+char use_after_return() {
+    char x = *leak_stack();
+    return x;
+}
+
+int use_after_free() {
+    int *p = calloc(5, sizeof(int));
+    free(p);
+    return *p;
+}
+
+char use_after_return() {
+    char x = *leak_stack();
+    return x;
+}
+
+void double_free() {
+    int *p = calloc(5, sizeof(int));
+    free(p);
+    free(p);
+}
+
+int invalid_free() {
+    char p[524];
+    free(p);
+    return p[0];
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+TEST(error, leak_stack_test_1) // incorrect suite
+{
+
+
+
+    // Trigger the function
+    leak_stack();
+
+    FAIL() << "Unreachable point. Function was supposed to fail, but actually completed successfully.";
+}
+
+TEST(error, use_after_free_test_1)
+{
+
+
+
+    // Trigger the function
+    use_after_free();
+
+    FAIL() << "Unreachable point. Function was supposed to fail, but actually completed successfully.";
+}
+
+TEST(error, use_after_return_test_1)
+{
+
+
+
+    // Trigger the function
+    use_after_return();
+
+    FAIL() << "Unreachable point. Function was supposed to fail, but actually completed successfully.";
+}
+
+TEST(error, double_free_test_1)
+{
+
+
+
+    // Trigger the function
+    double_free();
+
+    FAIL() << "Unreachable point. Function was supposed to fail, but actually completed successfully.";
+}
+
+TEST(error, invalid_free_test_1)
+{
+
+
+
+    // Trigger the function
+    invalid_free();
+
+    FAIL() << "Unreachable point. Function was supposed to fail, but actually completed successfully.";
+}
+
+```
+</details>
+
 ## Input/Output
 
 ```cpp
@@ -2838,28 +3098,6 @@ TEST(regression, sign_test_9)
     // Check results
     EXPECT_EQ(expected, actual);
 }
-```
-</details>
-
-## Inline assembly
-
-```cpp
-int asm_example(int a) {
-    if (a == 42) {
-        return -1;
-    }
-    asm("addl  $5, %0" : "+r"(a));
-    return a;
-}
-```
-
-<details> 
-  <summary>Generated tests</summary>
-
-//todo
-
-```cpp
-// Enter generated tests
 ```
 </details>
 
