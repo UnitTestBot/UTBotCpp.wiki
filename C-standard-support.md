@@ -49,8 +49,7 @@
 - [Typedefs](https://en.cppreference.com/w/c/language/typedef) ✔️ [[examples]](#typedefs)
 - [Storage-class specifiers](https://en.cppreference.com/w/c/language/storage_duration)
     - static variables ❌ (partial) [[examples]](#static-variables)
-    - extern variables ✔️ [[examples]](#extern-variables)
-    - global variables  [[examples]](#global-variables)
+    - extern variables ❌ (partial) [[examples]](#extern-variables)
 - Qualifiers ✔️
     - [const](https://en.cppreference.com/w/c/language/const) ✔️ [[examples]](#const)
     - [volatile](https://en.cppreference.com/w/c/language/volatile) ✔️ [[examples]](#volatile)
@@ -2053,8 +2052,105 @@ TEST(regression, sign_of_typedef_struct2_test_3)
 ## Storage-class specifiers
 ### static variables
 
+> See comments in tests for [external variables](#extern-variables)
+
 ```cpp
-int static_adder(int n) {
+static int x = 0;
+
+static int static_simple(int dx)
+{
+    if (x > 0)
+    {
+        return x + dx;
+    }
+    if (x < 0)
+    {
+        return -x + dx;
+    }
+    return 0;
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+TEST(regression, static_simple_test_1)
+{
+    // Initialize global variables
+    x = 0;
+
+    // Construct input
+    int dx = 0;
+
+
+
+    // Expected output
+    int expected = 0;
+
+    // Trigger the function
+    int actual = static_simple(dx);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+
+    // Check global variables
+    int expected_x = 0;
+    EXPECT_EQ(expected_x, x);
+}
+
+TEST(regression, static_simple_test_2)
+{
+    // Initialize global variables
+    x = -10;
+
+    // Construct input
+    int dx = -10;
+
+
+
+    // Expected output
+    int expected = 0;
+
+    // Trigger the function
+    int actual = static_simple(dx);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+
+    // Check global variables
+    int expected_x = -10;
+    EXPECT_EQ(expected_x, x);
+}
+
+TEST(regression, static_simple_test_3)
+{
+    // Initialize global variables
+    x = 1;
+
+    // Construct input
+    int dx = -1;
+
+
+
+    // Expected output
+    int expected = 0;
+
+    // Trigger the function
+    int actual = static_simple(dx);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+
+    // Check global variables
+    int expected_x = 1;
+    EXPECT_EQ(expected_x, x);
+}
+```
+</details>
+
+```cpp
+int static_adder() {
     static int sum = 0;
     sum++;
     if (sum == 2) {
@@ -2080,6 +2176,106 @@ TEST(regression, static_adder_test_1)
 
     // Trigger the function
     int actual = static_adder(n);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+```
+</details>
+
+```cpp
+#include <stddef.h>
+
+static int x = 0;
+
+static int static_simple(int dx)
+{
+    if (x > 0)
+    {
+        return x + dx;
+    }
+    if (x < 0)
+    {
+        return -x + dx;
+    }
+    return 0;
+}
+
+int static_adder() {
+    static int sum = 0;
+    sum++;
+    if (sum == 2) {
+        return -1;
+    }
+    return sum;
+}
+
+int static_adder_caller(size_t num) {
+    int res = 0;
+    for (size_t i = 0; i < num; ++i) {
+        res = static_adder();
+    }
+    if (res == 1) {
+        return 1;
+    } else if (res == -1) {
+        return 2;
+    } else if (res == 3) {
+        return 3;
+    }
+    return res;
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+TEST(regression, static_adder_caller_test_1)
+{
+    // Construct input
+    size_t num = 0UL;
+
+
+
+    // Expected output
+    int expected = 0;
+
+    // Trigger the function
+    int actual = static_adder_caller(num);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, static_adder_caller_test_2)
+{
+    // Construct input
+    size_t num = 1UL;
+
+
+
+    // Expected output
+    int expected = 1;
+
+    // Trigger the function
+    int actual = static_adder_caller(num);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, static_adder_caller_test_3)
+{
+    // Construct input
+    size_t num = 2UL;
+
+
+
+    // Expected output
+    int expected = 2;
+
+    // Trigger the function
+    int actual = static_adder_caller(num);
 
     // Check results
     EXPECT_EQ(expected, actual);
@@ -2125,6 +2321,68 @@ TEST(regression, use_external_simple_test_1)
 }
 ```
 </details>
+
+> Functions depending on external state and functions, which result depends on the number of calls aren't supported by now.
+
+```cpp
+// "C.h"
+extern _Bool externed_global;
+
+// "A.c"
+#include "C.h"
+_Bool externed_global = 1;
+
+// "B.c"
+#include "C.h"
+
+int use_external_simple() {
+    if (externed_global) { // should always return -1
+        return -1;
+    }
+    return 2;
+}
+
+void reset_global() {
+    externed_global = 0;
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+TEST(regression, use_external_simple_test_1)
+{
+
+
+
+    // Expected output
+    int expected = -1;
+
+    // Trigger the function
+    int actual = use_external_simple();
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, reset_global_test_1)
+{
+
+
+
+    // Expected output
+    // No output variable for void function
+
+    // Trigger the function
+    reset_global();
+
+    // Check results
+    // No check results for void function
+}
+```
+</details>
+
 
 ## Qualifiers
 ### const
