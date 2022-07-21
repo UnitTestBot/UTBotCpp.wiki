@@ -1,3 +1,22 @@
+Mode 1:
+✔️ --- fully supported
+🧪 --- partially supported (more yes than no)
+✖️ --- partially supported (more no than yes)
+❌ --- not supported
+
+Mode 2:
+🌑 | :new_moon:
+🌒 | :waxing_crescent_moon:
+🌓 | :first_quarter_moon:
+🌔 | :waxing_gibbous_moon:
+🌕 | :full_moon:
+🌖 | :waning_gibbous_moon:
+🌗 | :last_quarter_moon:
+🌘 | :waning_crescent_moon:
+🌑 | :new_moon:
+
+
+
 # C features
 - Types
     - [Basic types](https://en.cppreference.com/w/c/language/type)
@@ -66,10 +85,10 @@
 - [Dynamic memory management](https://en.cppreference.com/w/c/memory) ❓ (partial) [[examples]](#dynamic-memory-management)
 - [Input/Output](https://en.cppreference.com/w/c/io)
 - [Algorithms](https://en.cppreference.com/w/c/algorithm) ✔️ (partially) [[examples]](#algorithms)
-- [Pseudo random number generation](https://en.cppreference.com/w/c/numeric/random) ❌ [[examples]](#random)
+- [Pseudo random number generation](https://en.cppreference.com/w/c/numeric/random) ❌ (partially) [[examples]](#pseudo-random-number-generation)
 - [Complex number arithmetic](https://en.cppreference.com/w/c/numeric/complex) ❌
 - [Concurrency](https://en.cppreference.com/w/c/thread) ❌
-- [Generic selection](https://en.cppreference.com/w/c/language/generic)
+- [Generic selection](https://en.cppreference.com/w/c/language/generic) ✔️ [[examples]](#generic-selection)
 - [Inline assembly](https://en.cppreference.com/w/c/language/asm) ❌ [[discussion]](https://github.com/UnitTestBot/klee/pull/17)
 ***
 # UTBot examples
@@ -3359,36 +3378,75 @@ TEST(regression, sign_test_9)
 ```
 </details>
 
-## random
+## Pseudo random number generation
+
+```cpp
+#include <stdlib.h>
+
+int randdd() {
+    srand(42);
+    return rand();
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+TEST(regression, randdd_test_1)
+{
+
+
+
+    // Expected output
+    int expected = 71876166;
+
+    // Trigger the function
+    int actual = randdd();
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+```
+</details>
 
 ```cpp
 #include <stdlib.h>
 #include <time.h>
 
+int random_random() {
+    srand(time(NULL));
+    return rand();
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+TEST(regression, random_random_test_1) // fails
+{
+
+
+
+    // Expected output
+    int expected = 1791780077;
+
+    // Trigger the function
+    int actual = random_random();
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+```
+</details>
+
+```cpp
+#include <stdlib.h>
+
 int sign_rand() {
     srand(42);
-    int x = rand();
-    if (x > 0) {
-        return 1;
-    } else if (x < 0) {
-        return -1;
-    }
-    return 0;
-}
-
-int sign_rand_seeded(unsigned seed) {
-    srand(seed);
-    int x = rand();
-    if (x > 0) {
-        return 1;
-    } else if (x < 0) {
-        return -1;
-    }
-    return 0;
-}
-
-int sign_rand_rand() {
-    srand(time(NULL));
     int x = rand();
     if (x > 0) {
         return 1;
@@ -3417,7 +3475,28 @@ TEST(regression, sign_rand_test_1)
     // Check results
     EXPECT_EQ(expected, actual);
 }
+```
+</details>
 
+```cpp
+#include <stdlib.h>
+
+int sign_rand_seeded(unsigned seed) {
+    srand(seed);
+    int x = rand();
+    if (x > 0) {
+        return 1;
+    } else if (x < 0) {
+        return -1;
+    }
+    return 0;
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
 TEST(regression, sign_rand_seeded_test_1)
 {
     // Construct input
@@ -3434,7 +3513,30 @@ TEST(regression, sign_rand_seeded_test_1)
     // Check results
     EXPECT_EQ(expected, actual);
 }
+```
+</details>
 
+
+```cpp
+#include <stdlib.h>
+#include <time.h>
+
+int sign_rand_rand() {
+    srand(time(NULL));
+    int x = rand();
+    if (x > 0) {
+        return 1;
+    } else if (x < 0) {
+        return -1;
+    }
+    return 0;
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
 TEST(regression, sign_rand_rand_test_1)
 {
 
@@ -3445,6 +3547,123 @@ TEST(regression, sign_rand_rand_test_1)
 
     // Trigger the function
     int actual = sign_rand_rand();
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+```
+</details>
+
+## Generic selection
+
+```cpp
+#define typeid(x) _Generic((x), \
+        _Bool: 0,               \
+         char: 1,               \
+          int: 2,               \
+        float: 3,               \
+      default: 4)
+
+int get_typeid(unsigned short int casen) {
+    switch (casen) {
+        case 0:
+            return typeid((_Bool const) 0);
+        case 1:
+            return typeid((char) 'c');
+        case 2:
+            return typeid(24);
+        case 3:
+            return typeid(42.f);
+        default:
+            return typeid("char const *");
+    }
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+TEST(regression, get_typeid_test_1)
+{
+    // Construct input
+    unsigned short casen = 4;
+
+
+
+    // Expected output
+    int expected = 4;
+
+    // Trigger the function
+    int actual = get_typeid(casen);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, get_typeid_test_2)
+{
+    // Construct input
+    unsigned short casen = 0;
+
+
+
+    // Expected output
+    int expected = 0;
+
+    // Trigger the function
+    int actual = get_typeid(casen);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, get_typeid_test_3)
+{
+    // Construct input
+    unsigned short casen = 3;
+
+
+
+    // Expected output
+    int expected = 3;
+
+    // Trigger the function
+    int actual = get_typeid(casen);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, get_typeid_test_4)
+{
+    // Construct input
+    unsigned short casen = 2;
+
+
+
+    // Expected output
+    int expected = 2;
+
+    // Trigger the function
+    int actual = get_typeid(casen);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, get_typeid_test_5)
+{
+    // Construct input
+    unsigned short casen = 1;
+
+
+
+    // Expected output
+    int expected = 1;
+
+    // Trigger the function
+    int actual = get_typeid(casen);
 
     // Check results
     EXPECT_EQ(expected, actual);
@@ -3467,3 +3686,5 @@ TEST(regression, sign_rand_rand_test_1)
 // Enter generated tests
 ```
 </details>
+
+
