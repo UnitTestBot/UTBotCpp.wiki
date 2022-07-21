@@ -1,29 +1,12 @@
-Mode 1:
-
-* ✔️ | :heavy_check_mark: - fully supported
-* 🧪 | :test_tube: - partially supported (more yes than no)
-* ✖️ | :heavy_multiplication_x: - partially supported (more no than yes)
-* ❌ | :x: - not supported
-
-Mode 2:
-
-* 🌑 | :new_moon:
-* 🌒 | :waxing_crescent_moon:
-* 🌓 | :first_quarter_moon:
-* 🌔 | :waxing_gibbous_moon:
-* 🌕 | :full_moon:
-* 🌖 | :waning_gibbous_moon:
-* 🌗 | :last_quarter_moon:
-* 🌘 | :waning_crescent_moon:
-* 🌑 | :new_moon:
-
-
-
 # C features
+Legend:
+✔️ — fully supported,
+🟡 — partially supported,
+❌ — not supported.
 - Types
     - [Basic types](https://en.cppreference.com/w/c/language/type)
         - char ✔️ [[examples]](#char)
-        - **[extended]** wchar_t ❓ [[examples]](#wchar_t)
+        - **[extended]** wchar_t 🟡 [[examples]](#wchar_t)
         - integral types ✔️  [[examples]](#integral-types)
         - size_t ✔️  [[examples]](#size_t)
         - **[extended]** __int128 / __uint128 ❌
@@ -37,26 +20,26 @@ Mode 2:
         - multidimensional arrays ❓ [[discussion]](https://github.com/UnitTestBot/UTBotCpp/issues/327) [[examples]](#multidimensional-arrays)
     - [Structs](https://en.cppreference.com/w/c/language/struct)
         - basic structs ✔️ [[examples]](#basic-structs)
-        - structs as a return value ❓ [[discussion]](https://github.com/UnitTestBot/UTBotCpp/issues/323)
-        - anonymous structs ✔️ (partial, see comment below) [[examples]](#anonymous-structs)
+        - structs as a return value 🟡 [[discussion]](https://github.com/UnitTestBot/UTBotCpp/issues/323)
+        - anonymous structs 🟡 [[examples]](#anonymous-structs)
         - [bit fields](https://en.cppreference.com/w/c/language/bit_field) ❌ [[discussion]](https://github.com/UnitTestBot/UTBotCpp/issues/237)
     - [Unions](https://en.cppreference.com/w/c/language/union)
-        - basic unions ✔️ (partial, see comment below) [[examples]](#basic-unions)
-        - unions as a return value ❓ [[discussion]](https://github.com/UnitTestBot/UTBotCpp/issues/323)
-        - anonymous unions ✔️ (partial, see comment below) [[examples]](#anonymous-unions)
+        - basic unions 🟡 [[examples]](#basic-unions)
+        - unions as a return value 🟡 [[discussion]](https://github.com/UnitTestBot/UTBotCpp/issues/323)
+        - anonymous unions 🟡 [[examples]](#anonymous-unions)
     - [Pointers](https://en.cppreference.com/w/c/language/pointer)
         - pointers as parameters ✔️ [[examples]](#pointers-as-parameters)
         - pointers as return value ✔️ [[examples]](#const)
         - null pointers ✔️ [[examples]](#null-pointers)
-        - pointers to functions ❓ (partial) [[examples]](#pointers-to-functions)
+        - pointers to functions 🟡 [[examples]](#pointers-to-functions)
         - pointers to void ❌ [[discussion]](https://github.com/UnitTestBot/UTBotCpp/pull/221#discussion_r861876337)
-        - multidimensional pointers ❓ (partial) [[examples]](#multidimensional-pointers)
+        - multidimensional pointers 🟡 [[examples]](#multidimensional-pointers)
     - [Atomic types](https://en.cppreference.com/w/c/language/atomic) ❌
 - [Functions](https://en.cppreference.com/w/c/language/functions)
     - basic functions ✔️  [[examples]](#integral-types)
-    - [variadic arguments](https://en.cppreference.com/w/c/language/variadic) ❌  [[examples]](#variadic-arguments)
+    - [variadic arguments](https://en.cppreference.com/w/c/language/variadic) ❌ [[examples]](#variadic-arguments)
     - static functions ✔️ [[examples]](#static-functions)
-    - [inline functions](https://en.cppreference.com/w/c/language/inline) ❓ (partial) [[examples]](#inline-functions)
+    - [inline functions](https://en.cppreference.com/w/c/language/inline) 🟡 [[examples]](#inline-functions)
 - [Statements and loops](https://en.cppreference.com/w/c/language/statements)
     - [if](https://en.cppreference.com/w/c/language/if) ✔️ [[examples]](#inputoutput)
     - [switch](https://en.cppreference.com/w/c/language/switch) ✔️ [[examples]](#enums)
@@ -69,8 +52,8 @@ Mode 2:
     - [conditional (ternary) operator](https://en.cppreference.com/w/c/language/operator_other#Conditional_operator) ❌ [[discussion]](https://github.com/UnitTestBot/UTBotCpp/issues/324)
 - [Typedefs](https://en.cppreference.com/w/c/language/typedef) ✔️ [[examples]](#typedefs)
 - [Storage-class specifiers](https://en.cppreference.com/w/c/language/storage_duration)
-    - static variables ❌ (partial) [[examples]](#static-variables)
-    - extern variables ❌ (partial) [[examples]](#extern-variables)
+    - static variables 🟡 [[examples]](#static-variables)
+    - extern variables 🟡 [[examples]](#extern-variables)
 - Qualifiers ✔️
     - [const](https://en.cppreference.com/w/c/language/const) ✔️ [[examples]](#const)
     - [volatile](https://en.cppreference.com/w/c/language/volatile) ✔️ [[examples]](#volatile)
@@ -78,16 +61,16 @@ Mode 2:
 - [Compound literals](https://en.cppreference.com/w/c/language/compound_literal) ✔️ [[examples]](#compound-literals)
 - [Program execution control](https://en.cppreference.com/w/c/program)
     - [abort](https://en.cppreference.com/w/c/program/abort) ✔️ [[examples]](#abort)
-    - [exit](https://en.cppreference.com/w/c/program/exit) ❓ (partial) [[examples]](#exit)
+    - [exit](https://en.cppreference.com/w/c/program/exit) 🟡 [[examples]](#exit)
     - [atexit](https://en.cppreference.com/w/c/program/atexit) ✔️ [[examples]](#exit)
-    - [raise](https://en.cppreference.com/w/c/program/raise) ❓ (partial) [[examples]](#raise)
+    - [raise](https://en.cppreference.com/w/c/program/raise) 🟡 [[examples]](#raise)
 - [Error handling](https://en.cppreference.com/w/c/error)
     - errno ❌ [[examples]](#errno)
     - assert ✔️ [[examples]](#assert)
-- [Dynamic memory management](https://en.cppreference.com/w/c/memory) ❓ (partial) [[examples]](#dynamic-memory-management)
-- [Input/Output](https://en.cppreference.com/w/c/io)
-- [Algorithms](https://en.cppreference.com/w/c/algorithm) ✔️ (partially) [[examples]](#algorithms)
-- [Pseudo random number generation](https://en.cppreference.com/w/c/numeric/random) ❌ (partially) [[examples]](#pseudo-random-number-generation)
+- [Dynamic memory management](https://en.cppreference.com/w/c/memory) 🟡 [[examples]](#dynamic-memory-management)
+- [Input/Output](https://en.cppreference.com/w/c/io) 🟡 [[examples]](#inputoutput)
+- [Algorithms](https://en.cppreference.com/w/c/algorithm) 🟡 [[examples]](#algorithms)
+- [Pseudo random number generation](https://en.cppreference.com/w/c/numeric/random) 🟡 [[examples]](#pseudo-random-number-generation)
 - [Complex number arithmetic](https://en.cppreference.com/w/c/numeric/complex) ❌
 - [Concurrency](https://en.cppreference.com/w/c/thread) ❌
 - [Generic selection](https://en.cppreference.com/w/c/language/generic) ✔️ [[examples]](#generic-selection)
@@ -145,6 +128,8 @@ TEST(regression, a_or_b_test_4)
 
 ### wchar_t
 ```cpp
+#include <wchar.h>
+
 wchar_t wide_char(wchar_t a, wchar_t b) {
     if (b == 'z' && a > b) return a;
     if (b != 'z') return b;
@@ -158,20 +143,56 @@ wchar_t wide_char(wchar_t a, wchar_t b) {
 ```cpp
 TEST(regression, wide_char_test_1)
 {
-    int actual = wide_char(0, 0);
-    EXPECT_EQ(0, actual);
+    // Construct input
+    wchar_t a = 0;
+    wchar_t b = 0;
+
+
+
+    // Expected output
+    int expected = 0;
+
+    // Trigger the function
+    int actual = wide_char(a, b);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
 }
 
 TEST(regression, wide_char_test_2)
 {
-    int actual = wide_char(0, 122);
-    EXPECT_EQ(48, actual);
+    // Construct input
+    wchar_t a = 0;
+    wchar_t b = 122;
+
+
+
+    // Expected output
+    int expected = 48;
+
+    // Trigger the function
+    int actual = wide_char(a, b);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
 }
 
 TEST(regression, wide_char_test_3)
 {
-    int actual = wide_char(123, 122);
-    EXPECT_EQ(123, actual);
+    // Construct input
+    wchar_t a = 123;
+    wchar_t b = 122;
+
+
+
+    // Expected output
+    int expected = 123;
+
+    // Trigger the function
+    int actual = wide_char(a, b);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
 }
 ```
 </details> 
@@ -835,7 +856,6 @@ int adder_plus_plus(size_t nargs, int n1, int n2, ...) {
     for (size_t i = 0; i < nargs; ++i) {
         sum += va_arg(args, int);
     }
-    printf("Sum is %d\n", sum);
     va_end(args);
     return sum;
 }
@@ -3088,14 +3108,29 @@ TEST(error, invalid_free_test_1)
 
 ## Input/Output
 
+> `printf`, `scanf` and file input/output is not supported by now.
+
 ```cpp
-void print_sign(int a) {
-    if (a < 0) {
-        printf("'a' is negative\n");
-    } else if (a > 0) {
-        printf("'a' is positive\n");
+int simple_fgetc(int x) {
+    if (x >= 0 && x <= 9) {
+        unsigned char a = fgetc(stdin);
+        if (a >= 'a' && a <= 'z') {
+            return 1;
+        } else {
+            return 2;
+        }
     } else {
-        printf("'a' is zero\n");
+        unsigned char a = fgetc(stdin);
+        unsigned char b = fgetc(stdin);
+        if (a >= 'a' && a <= 'z') {
+            if (b >= '0' && b <= '9') {
+                return 3;
+            } else {
+                return 4;
+            }
+        } else {
+            return 5;
+        }
     }
 }
 ```
@@ -3104,26 +3139,420 @@ void print_sign(int a) {
   <summary>Generated tests</summary>
 
 ```cpp
-TEST(regression, print_sign_test_1)
+TEST(regression, simple_fgetc_test_1)
 {
-    print_sign(0);
+    // Redirect stdin
+    char stdin_buf[] = "d0";
+    int utbot_redirect_stdin_status = 0;
+    utbot_redirect_stdin(stdin_buf, utbot_redirect_stdin_status);
+    if (utbot_redirect_stdin_status != 0) {
+        FAIL() << "Unable to redirect stdin.";
+    }
+    // Construct input
+    int x = 10;
+
+
+
+    // Expected output
+    int expected = 3;
+
+    // Trigger the function
+    int actual = simple_fgetc(x);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
 }
 
-TEST(regression, print_sign_test_2)
+TEST(regression, simple_fgetc_test_2)
 {
-    print_sign(1);
+    // Redirect stdin
+    char stdin_buf[] = "d";
+    int utbot_redirect_stdin_status = 0;
+    utbot_redirect_stdin(stdin_buf, utbot_redirect_stdin_status);
+    if (utbot_redirect_stdin_status != 0) {
+        FAIL() << "Unable to redirect stdin.";
+    }
+    // Construct input
+    int x = 0;
+
+
+
+    // Expected output
+    int expected = 1;
+
+    // Trigger the function
+    int actual = simple_fgetc(x);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
 }
 
-TEST(regression, print_sign_test_3)
+TEST(regression, simple_fgetc_test_3)
 {
-    print_sign(-1);
+    // Redirect stdin
+    char stdin_buf[] = "\0""\0""";
+    int utbot_redirect_stdin_status = 0;
+    utbot_redirect_stdin(stdin_buf, utbot_redirect_stdin_status);
+    if (utbot_redirect_stdin_status != 0) {
+        FAIL() << "Unable to redirect stdin.";
+    }
+    // Construct input
+    int x = -1;
+
+
+
+    // Expected output
+    int expected = 5;
+
+    // Trigger the function
+    int actual = simple_fgetc(x);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, simple_fgetc_test_4)
+{
+    // Redirect stdin
+    char stdin_buf[] = "\xe1""";
+    int utbot_redirect_stdin_status = 0;
+    utbot_redirect_stdin(stdin_buf, utbot_redirect_stdin_status);
+    if (utbot_redirect_stdin_status != 0) {
+        FAIL() << "Unable to redirect stdin.";
+    }
+    // Construct input
+    int x = 0;
+
+
+
+    // Expected output
+    int expected = 2;
+
+    // Trigger the function
+    int actual = simple_fgetc(x);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, simple_fgetc_test_5)
+{
+    // Redirect stdin
+    char stdin_buf[] = "d0";
+    int utbot_redirect_stdin_status = 0;
+    utbot_redirect_stdin(stdin_buf, utbot_redirect_stdin_status);
+    if (utbot_redirect_stdin_status != 0) {
+        FAIL() << "Unable to redirect stdin.";
+    }
+    // Construct input
+    int x = -1;
+
+
+
+    // Expected output
+    int expected = 3;
+
+    // Trigger the function
+    int actual = simple_fgetc(x);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, simple_fgetc_test_6)
+{
+    // Redirect stdin
+    char stdin_buf[] = "\0""";
+    int utbot_redirect_stdin_status = 0;
+    utbot_redirect_stdin(stdin_buf, utbot_redirect_stdin_status);
+    if (utbot_redirect_stdin_status != 0) {
+        FAIL() << "Unable to redirect stdin.";
+    }
+    // Construct input
+    int x = 0;
+
+
+
+    // Expected output
+    int expected = 2;
+
+    // Trigger the function
+    int actual = simple_fgetc(x);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, simple_fgetc_test_7)
+{
+    // Redirect stdin
+    char stdin_buf[] = "\xe1""\xe1""";
+    int utbot_redirect_stdin_status = 0;
+    utbot_redirect_stdin(stdin_buf, utbot_redirect_stdin_status);
+    if (utbot_redirect_stdin_status != 0) {
+        FAIL() << "Unable to redirect stdin.";
+    }
+    // Construct input
+    int x = -1;
+
+
+
+    // Expected output
+    int expected = 5;
+
+    // Trigger the function
+    int actual = simple_fgetc(x);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, simple_fgetc_test_8)
+{
+    // Redirect stdin
+    char stdin_buf[] = "d\0""";
+    int utbot_redirect_stdin_status = 0;
+    utbot_redirect_stdin(stdin_buf, utbot_redirect_stdin_status);
+    if (utbot_redirect_stdin_status != 0) {
+        FAIL() << "Unable to redirect stdin.";
+    }
+    // Construct input
+    int x = -1;
+
+
+
+    // Expected output
+    int expected = 4;
+
+    // Trigger the function
+    int actual = simple_fgetc(x);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, simple_fgetc_test_9)
+{
+    // Redirect stdin
+    char stdin_buf[] = "d@";
+    int utbot_redirect_stdin_status = 0;
+    utbot_redirect_stdin(stdin_buf, utbot_redirect_stdin_status);
+    if (utbot_redirect_stdin_status != 0) {
+        FAIL() << "Unable to redirect stdin.";
+    }
+    // Construct input
+    int x = -1;
+
+
+
+    // Expected output
+    int expected = 4;
+
+    // Trigger the function
+    int actual = simple_fgetc(x);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+```
+</details>
+
+```cpp
+int simple_fgets() {
+    char a[8];
+    fgets(a, 6, stdin);
+    if (a[0] == 'u' && a[1] == 't' && a[2] == 'b' && a[3] == 'o' && a[4] == 't') {
+        return 1;
+    }
+    return 0;
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+TEST(regression, simple_fgets_test_1)
+{
+    // Redirect stdin
+    char stdin_buf[] = "utbot";
+    int utbot_redirect_stdin_status = 0;
+    utbot_redirect_stdin(stdin_buf, utbot_redirect_stdin_status);
+    if (utbot_redirect_stdin_status != 0) {
+        FAIL() << "Unable to redirect stdin.";
+    }
+
+
+
+    // Expected output
+    int expected = 1;
+
+    // Trigger the function
+    int actual = simple_fgets();
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, simple_fgets_test_2)
+{
+    // Redirect stdin
+    char stdin_buf[] = "\0""\0""\0""\0""\0""";
+    int utbot_redirect_stdin_status = 0;
+    utbot_redirect_stdin(stdin_buf, utbot_redirect_stdin_status);
+    if (utbot_redirect_stdin_status != 0) {
+        FAIL() << "Unable to redirect stdin.";
+    }
+
+
+
+    // Expected output
+    int expected = 0;
+
+    // Trigger the function
+    int actual = simple_fgets();
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, simple_fgets_test_3)
+{
+    // Redirect stdin
+    char stdin_buf[] = "\n""";
+    int utbot_redirect_stdin_status = 0;
+    utbot_redirect_stdin(stdin_buf, utbot_redirect_stdin_status);
+    if (utbot_redirect_stdin_status != 0) {
+        FAIL() << "Unable to redirect stdin.";
+    }
+
+
+
+    // Expected output
+    int expected = 0;
+
+    // Trigger the function
+    int actual = simple_fgets();
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, simple_fgets_test_4)
+{
+    // Redirect stdin
+    char stdin_buf[] = "utbo\0""";
+    int utbot_redirect_stdin_status = 0;
+    utbot_redirect_stdin(stdin_buf, utbot_redirect_stdin_status);
+    if (utbot_redirect_stdin_status != 0) {
+        FAIL() << "Unable to redirect stdin.";
+    }
+
+
+
+    // Expected output
+    int expected = 0;
+
+    // Trigger the function
+    int actual = simple_fgets();
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, simple_fgets_test_5)
+{
+    // Redirect stdin
+    char stdin_buf[] = "u\n""";
+    int utbot_redirect_stdin_status = 0;
+    utbot_redirect_stdin(stdin_buf, utbot_redirect_stdin_status);
+    if (utbot_redirect_stdin_status != 0) {
+        FAIL() << "Unable to redirect stdin.";
+    }
+
+
+
+    // Expected output
+    int expected = 0;
+
+    // Trigger the function
+    int actual = simple_fgets();
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, simple_fgets_test_6)
+{
+    // Redirect stdin
+    char stdin_buf[] = "u\0""\0""\0""\0""";
+    int utbot_redirect_stdin_status = 0;
+    utbot_redirect_stdin(stdin_buf, utbot_redirect_stdin_status);
+    if (utbot_redirect_stdin_status != 0) {
+        FAIL() << "Unable to redirect stdin.";
+    }
+
+
+
+    // Expected output
+    int expected = 0;
+
+    // Trigger the function
+    int actual = simple_fgets();
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, simple_fgets_test_7)
+{
+    // Redirect stdin
+    char stdin_buf[] = "ut\0""\0""\0""";
+    int utbot_redirect_stdin_status = 0;
+    utbot_redirect_stdin(stdin_buf, utbot_redirect_stdin_status);
+    if (utbot_redirect_stdin_status != 0) {
+        FAIL() << "Unable to redirect stdin.";
+    }
+
+
+
+    // Expected output
+    int expected = 0;
+
+    // Trigger the function
+    int actual = simple_fgets();
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, simple_fgets_test_8)
+{
+    // Redirect stdin
+    char stdin_buf[] = "utb\0""\0""";
+    int utbot_redirect_stdin_status = 0;
+    utbot_redirect_stdin(stdin_buf, utbot_redirect_stdin_status);
+    if (utbot_redirect_stdin_status != 0) {
+        FAIL() << "Unable to redirect stdin.";
+    }
+
+
+
+    // Expected output
+    int expected = 0;
+
+    // Trigger the function
+    int actual = simple_fgets();
+
+    // Check results
+    EXPECT_EQ(expected, actual);
 }
 ```
 </details>
 
 ### Algorithms
 
-> Simple functions like `abs`, `atoi` are supported, but complex functions like qsort only partially supported.
+> Simple functions like `abs`, `atoi` are supported, but complex functions like `qsort` only partially supported.
 
 ```cpp
 #include <stdlib.h>
