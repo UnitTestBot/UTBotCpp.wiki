@@ -32,7 +32,7 @@ utbot@userhwlp:~$
 At this point the WSL2 initial container installation is finished. 
 By default new UTBot WSL2 container is called **Ubuntu-18.04**.
 ```PowerShell
-PS C:\Users\u00663918> wsl --list --verbose
+PS C:\Users\user> wsl --list --verbose
   NAME                   STATE           VERSION
   Ubuntu-18.04           Running         2      <---------- Newly installed WSL2 container   
 ```
