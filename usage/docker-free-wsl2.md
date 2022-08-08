@@ -47,11 +47,11 @@ document, but this simplified WSL2 installation has some specifics and is descri
 #!/bin/bash
 
 #please, change UTBOT_VERSION value to the latest version from https://github.com/UnitTestBot/UTBotCpp/releases
-export UTBOT_VERSION="1.0.167" 
+export UTBOT_VERSION="2022.7.3" 
 
 mkdir utbotcpp
 cd utbotcpp
-wget https://github.com/UnitTestBot/UTBotCpp/releases/download/v$UTBOT_VERSION/utbot-release-$UTBOT_VERSION.zip
+wget --no-check-certificate https://github.com/UnitTestBot/UTBotCpp/releases/download/$UTBOT_VERSION/utbot-release-$UTBOT_VERSION.zip
 sudo apt-get install unzip
 unzip utbot-release-$UTBOT_VERSION.zip
 tar -xvzf utbot_distr.tar.gz
@@ -61,8 +61,8 @@ sudo ./unpack_and_run_utbot.sh
  
   
 * You need to check the latest version of UTBot from [release artifacts](https://github.com/UnitTestBot/UTBotCpp/releases).
-  Please, find the URL of artifacts that is taken from **Assets**. As an example: [https://github.com/UnitTestBot/UTBotCpp/releases/download/v1.0.167/utbot-release-1.0.167.zip](https://github.com/UnitTestBot/UTBotCpp/releases/download/v1.0.167/utbot-release-1.0.167.zip).
-  Here "1.0.167" is the latest version at the time of writing.
+  Please, find the URL of artifacts that is taken from **Assets**. As an example: [https://github.com/UnitTestBot/UTBotCpp/releases/download/2022.7.3/utbot-release-2022.7.3.zip](https://github.com/UnitTestBot/UTBotCpp/releases/download/2022.7.3/utbot-release-2022.7.3.zip).
+  Here "2022.7.3" is the latest version at the time of writing.
 * Make the directory for UTBotCpp 
   ```bash
   utbot@userhwlp:~$ mkdir utbotcpp 
@@ -73,11 +73,11 @@ sudo ./unpack_and_run_utbot.sh
   ```
 * Download archive from release artifacts
   ```bash
-  utbot@userhwlp:~/utbotcpp$ wget https://github.com/UnitTestBot/UTBotCpp/releases/download/v1.0.167/utbot-release-1.0.167.zip
+  utbot@userhwlp:~/utbotcpp$ wget --no-check-certificate https://github.com/UnitTestBot/UTBotCpp/releases/download/2022.7.3/utbot-release-2022.7.3.zip
   ```
 * Unarchive downloaded zip (install unzip `sudo apt-get install unzip` first!)
   ```bash
-  utbot@userhwlp:~/utbotcpp$ unzip utbot-release-1.0.167.zip
+  utbot@userhwlp:~/utbotcpp$ unzip utbot-release-2022.7.3.zip
   ```
 * Unpack tar 
   ```bash
