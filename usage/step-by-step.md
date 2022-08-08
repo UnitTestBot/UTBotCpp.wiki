@@ -74,7 +74,7 @@ description: step by step guide how generate tests with UTBotCpp
    [More about UTBot wizard](wizard)
     * in VSCode invoke `Run UTBot: Quickstart Wizard` command from the Command Palette `Shift + Ctrl + P` or `F1`
     * `Host` on `Connection` page
-        * `(same machine)` set `127.0.0.1`
+        * `(same machine)` set `localhost`
         * `(remote only)` set same with SFTP host ip
     * `Port` on `Connection` page by default `2121`, or `$PORT` that you use then run `./utbot_server_restart.sh $PORT`
     * `Remote Path` page
