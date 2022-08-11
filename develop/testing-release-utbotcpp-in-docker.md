@@ -51,7 +51,7 @@ Download archive from result of [github publish UTBot as an archive](https://git
 
 Copy archive to docker
 ```bash
-scp -P 5522 utbot-dev-2022.7.198.zip utbot@10.199.128.220:/home/utbot/
+scp -P 5522 utbot-dev-2022.7.198.zip utbot@127.0.0.1:/home/utbot/
 ```
 
 ssh into docker
