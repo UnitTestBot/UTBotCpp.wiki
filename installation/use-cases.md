@@ -40,10 +40,10 @@ After you complete the UTBot Wizard, you should be ready to experience UTBot cap
 ![wizardInstallGif](https://github.com/UnitTestBot/unittestbot.github.io/raw/source/resources/gifs/wizardInstall.gif)
 
 ## Using CLion plugin 
+
 When you open your project in CLion with enabled plugin, UTBot Wizard will be shown. It is the same as Wizard for VSCode extension, 
 you can refer to instructions there. 
 
-![clionWizardInstallGif](https://github.com/UnitTestBot/UTBotCpp/tree/main/clion-plugin/images/plugin_usage/wizard/wizard-demo.gif)
 
 ## Using Command Line Interface
 
