@@ -7,6 +7,7 @@
 
 * [UTBot Server](install-server)
 * [VS Code Plugin](install-vscode-plugin)
+* [CLion plugin](Clion plugin)
 * [Use Cases](use-cases)
 
 ### Usage
