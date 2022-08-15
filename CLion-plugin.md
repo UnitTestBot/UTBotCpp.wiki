@@ -1,4 +1,4 @@
-# UTBotCpp-CLion-plugin
+# CLion plugin for UTBot
 <!-- Plugin description -->
 Plugin to communicate with [UTBotCpp](https://github.com/UnitTestBot/UTBotCpp) server in CLion.
 <!-- Plugin description end -->
