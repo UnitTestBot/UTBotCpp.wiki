@@ -1,9 +1,15 @@
 # CLion plugin for UTBot
-<!-- Plugin description -->
-Plugin to communicate with [UTBotCpp](https://github.com/UnitTestBot/UTBotCpp) server in CLion.
-<!-- Plugin description end -->
+<!---
+name: Installing the CLion Plugin
+route: /docs/cpp/installation/installing-the-clion-plugin
+parent: Documentation
+menu: Installation
+description: A step-by-step instruction to install UnitTestBot plugin for CLion. 
+--->
 
-### Installation
+# Installing the CLion Plugin
+
+## Steps to install
 
 1. Open CLion. Go to `Settings -> plugins`
 2. Uninstall the previous version of plugin. Skip this step if you install it for the first time
@@ -12,4 +18,3 @@ Plugin to communicate with [UTBotCpp](https://github.com/UnitTestBot/UTBotCpp) s
 4. Choose plugin's zip file: `clion_plugin.zip`
 5. Restart CLion
 
-See ... to configure the plugin before use.
