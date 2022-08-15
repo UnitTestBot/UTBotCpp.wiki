@@ -138,19 +138,6 @@ otherwise the tests are generated in a simpler form and take less space (lines o
 
 ## Stubs
 
-#### Implicitly Generate Stubs
-
-**Expected value format**: `boolean (checkbox)`;
-
-**Default value**:  `False`;
-
-**JSON identifier**: `unittestbot.stubs.implicitlyGenerateStubs`.
-
-When set to `True`, UTBot will generate stubs for the functions from external modules automatically.
-
-The function is a part of external module with respect to function (or file) the tests are generated for if it's a part
-of different linking unit. UTBot detects linking units via link_commands.json.
-
 #### Use Stubs
 
 **Expected value format**: `boolean (checkbox)`;
