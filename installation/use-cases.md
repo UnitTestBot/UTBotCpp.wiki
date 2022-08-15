@@ -13,8 +13,10 @@ sources as well:
 
 * You can use VS Code with UTBot extension locally and synchronize files with files on UTBot server host. For that, we
   recommend using VS Code [SFTP plugin](https://marketplace.visualstudio.com/items?itemName=liximomo.sftp).
-* You can Use VS Code [Remote-SSH](https://code.visualstudio.com/docs/remote/ssh) feature to use VS Code with UTBot
+* You can use VS Code [Remote-SSH](https://code.visualstudio.com/docs/remote/ssh) feature to use VS Code with UTBot
   extension on the same host that runs UTBot server.
+* You can use CLion with UTBot plugin locally and synchronize files with files on UTBot server host. For that, CLion 
+[Deployment](https://www.jetbrains.com/help/clion/deploying-applications.html).
 * You can operate UTBot Server via its [Command Line Interface](command-line-interface).
 
 ## Using VS Code extension
@@ -36,6 +38,14 @@ notifications that UTBot will send.
 After you complete the UTBot Wizard, you should be ready to experience UTBot capabilities!
 
 ![wizardInstallGif](https://github.com/UnitTestBot/unittestbot.github.io/raw/source/resources/gifs/wizardInstall.gif)
+
+## Using CLion plugin 
+When you open your project in CLion with enabled plugin, UTBot Wizard will be shown. It is the same as Wizard for VSCode extension, 
+you can refer to instructions there. 
+
+![clionWizardInstallGif](https://github.com/UnitTestBot/UTBotCpp/tree/main/clion-plugin/images/plugin_usage/wizard/wizard-demo.gif)
+
+![(https://github.com/UnitTestBot/UTBotCpp/tree/main/clion-plugin/images/plugin_usage/wizard/wizard-welcome.png)
 
 ## Using Command Line Interface
 
