@@ -45,8 +45,6 @@ you can refer to instructions there.
 
 ![clionWizardInstallGif](https://github.com/UnitTestBot/UTBotCpp/tree/main/clion-plugin/images/plugin_usage/wizard/wizard-demo.gif)
 
-![(https://github.com/UnitTestBot/UTBotCpp/tree/main/clion-plugin/images/plugin_usage/wizard/wizard-welcome.png)
-
 ## Using Command Line Interface
 
 This case is much simpler: you can stop the UTBot Server and invoke it as specified in
