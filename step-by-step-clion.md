@@ -35,10 +35,7 @@ Here is demo of these three steps:
 
 4) #### Configure CLion plugin
    - Press `Shift` twice and search for `UTBot: Quickstart Wizard` or click on a connection widget 
-and choose `Quickstart Wizard`: 
-
-<img src="https://github.com/UnitTestBot/unittestbot.github.io/blob/source/resources/images/clion_plugin/wizard/invoke-from-statusbar.png?raw=true" alt="invokeWizardFromStatusBar" width="300">
-
+and choose `Quickstart Wizard`
    - `Host` on `Connection` step
       - `(same machine)` set `localhost`
       - `(remote only)` set same with SFTP host ip
@@ -69,3 +66,5 @@ and choose `Quickstart Wizard`:
     - For function open file with function
         - place cursor in function body, right click `UTBot generate tests...`, choose invoke `UTBot: Generate Tests For Current Function`
         - place cursor in function body, invoke `UTBot: Generate Tests for Current Function` from search (opened by pressing `Shift` twice)
+
+![generateDemo](https://github.com/UnitTestBot/unittestbot.github.io/blob/source/resources/gifs/clion_plugin/generate-tests-and-run-demo.gif?raw=true)
