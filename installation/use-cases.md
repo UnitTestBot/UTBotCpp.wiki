@@ -37,13 +37,47 @@ notifications that UTBot will send.
 
 After you complete the UTBot Wizard, you should be ready to experience UTBot capabilities!
 
-![wizardInstallGif](https://github.com/UnitTestBot/unittestbot.github.io/raw/source/resources/gifs/wizardInstall.gif)
+![vscodeWizardInstallGif](https://github.com/UnitTestBot/unittestbot.github.io/raw/source/resources/gifs/wizardInstall.gif)
 
 ## Using CLion plugin 
 
-When you open your project in CLion with enabled plugin, UTBot Wizard will be shown. It is the same as Wizard for VSCode extension, 
-you can refer to instructions there. 
+When you open your project in CLion with enabled plugin, UTBot Wizard will be shown. 
+It can be also opened from search window or by clicking on connection status widget and choosing
+`Quickstart wizard`. 
 
+### Connection Step
+On the connection step you should specify port, ip and remote path to project. 
+If you are running UTBot locally or in WSL and didn't change port, you can select checkbox 
+`Default server configuration on localhost (or WSL2)` to auto-fill all values for you. 
+
+**Port**
+
+Port for sending grpc requests to UTBot server. Usually it is `2121`, if you didn't change it when running UTBot. 
+
+**Host**
+
+Ip address for sending grpc requests to UTBot server. 
+If you run UTBot locally or in WSL, leave it as `localhost`. 
+
+**Remote path**
+
+Path to your project on remote machine. Leave it empty, if you run UTBot locally. 
+If you use CLion's SFTP deployment for synchronization, make sure 
+that in SFTP config you specified the same path in mappings for synchronization. 
+ 
+### Build options step
+
+**Relative path to build directory**
+Relative to project path to directory for UTBot artifacts. It must be different from 
+build directory that CLion uses. 
+
+**CMake options**
+CMake options that UTBot uses for building the project. They must include: `-DCMAKE_EXPORT_COMPILE_COMMANDS=ON`, `-DCMAKE_EXPORT_LINK_COMMANDS=ON`
+
+### Finishing wizard 
+After you have filled all parameters correctly, you should be connected to UTBot server and you can explore UTBot capabilities. 
+
+![clionWizardInstallGif](https://github.com/UnitTestBot/unittestbot.github.io/blob/source/resources/gifs/clion_plugin/wizard/wizard-demo.gif?raw=true)
 
 ## Using Command Line Interface
 
