@@ -16,7 +16,7 @@ sources as well:
 * You can use VS Code [Remote-SSH](https://code.visualstudio.com/docs/remote/ssh) feature to use VS Code with UTBot
   extension on the same host that runs UTBot server.
 * You can use CLion with UTBot plugin locally and synchronize files with files on UTBot server host. For that, CLion 
-[Deployment](https://www.jetbrains.com/help/clion/deploying-applications.html).
+[Deployment](https://www.jetbrains.com/help/clion/deploying-applications.html) can be used.
 * You can operate UTBot Server via its [Command Line Interface](command-line-interface).
 
 ## Using VS Code extension
