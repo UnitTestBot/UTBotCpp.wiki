@@ -65,7 +65,7 @@ Path to your project on remote machine. Leave it empty, if you run UTBot locally
 If you use CLion's SFTP deployment for synchronization, make sure 
 that in SFTP config you specified the same path in mappings for synchronization. 
  
-### Build options step
+### Build Directory and CMake Options
 
 **Relative path to build directory**
 Relative to project path to directory for UTBot artifacts. It must be different from 
