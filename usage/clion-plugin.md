@@ -16,11 +16,12 @@ Main UI elements of the plugin are:
 You can trigger tests generation in multiple ways:
 - From editor context menu. For example, right click in editor and choose `UTBot Generate Tests... for File`
 
-  ![fromEditor](https://github.com/UnitTestBot/unittestbot.github.io/blob/source/resources/images/clion_plugin/generate/from-editor.png?raw=true)
+  <img src="https://github.com/UnitTestBot/unittestbot.github.io/blob/source/resources/images/clion_plugin/generate/from-editor.png?raw=true" alt="fromEditor" height="400" width="500">
+
 - From project view context menu. For example, right click on file in project view and choose: 
 `UTBot: Generate Tests For Folder`
 
-  ![fromProjectView](https://github.com/UnitTestBot/unittestbot.github.io/blob/source/resources/images/clion_plugin/generate/from-project-view.png?raw=true)
+  <img src="https://github.com/UnitTestBot/unittestbot.github.io/blob/source/resources/images/clion_plugin/generate/from-project-view.png?raw=true" alt="fromProjectView" height="600">
 - From search window. Open search window by pressing `Shift` twice. Then search for a particular 
 action, for instance `UTBot: Generate For project`
 
