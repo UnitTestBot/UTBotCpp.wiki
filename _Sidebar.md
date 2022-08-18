@@ -16,6 +16,7 @@
 * [Quickstart with UTBot Wizard](wizard)
 * [Statusbar Icons](status-bar-icons)
 * [VS Code plugin](vscode-plugin)
+* [CLion plugin](clion-plugin)
 * [VS Code Extension Settings](vscode-extension-settings)
 * [Configuring Project](configuring)
 * [Generating Tests](generating-tests)
