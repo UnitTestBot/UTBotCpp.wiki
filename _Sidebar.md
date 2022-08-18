@@ -16,7 +16,6 @@
 * [Quickstart with UTBot Wizard](wizard)
 * [Statusbar Icons](status-bar-icons)
 * [VS Code plugin](vscode-plugin)
-* [CLion plugin](clion-plugin)
 * [VS Code Extension Settings](vscode-extension-settings)
 * [Configuring Project](configuring)
 * [Generating Tests](generating-tests)
@@ -26,7 +25,10 @@
 * [Command Line Interface](command-line-interface)
 * [Docker-free UTBot in WSL2](docker-free-wsl2)
 * [Code Analyzer](CodeAnalyzer)
-
+* [CLion plugin](clion-plugin)
+* [Step by step with CLion plugin](step-by-step-clion)
+* [Status bar icons in CLion](status-bar-icons-clion)
+* [Generating Tests in CLion](generating-tests-clion)
 ### Advanced
 
 * [How UTBot Works](utbot-inside)
