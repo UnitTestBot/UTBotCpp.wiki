@@ -44,7 +44,7 @@
 * [Preparing source for klee](preparing-sources-for-klee)
 * [Stubs inside](stubs-inside)
 * [KLEE patches](klee-patches)
-* [Supported C Syntax](c-syntax)
+* [Supported C Syntax](C standard support)
 * [Supported C++ Syntax](cpp-syntax)
 
 ### Develop
