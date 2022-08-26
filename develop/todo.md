@@ -10,9 +10,9 @@ description: Feature feature list
 
 List of features that we want to support in the future
 
-[All C++ related issue](https://github.com/UnitTestBot/UTBotCpp/issues?q=label%3Acpp)
+[All C++ related issue](https://github.com/UnitTestBot/UTBotCpp/issues?q=label%3Acpp-syntax)
 
-[Open C++ related issue](https://github.com/UnitTestBot/UTBotCpp/labels/cpp)
+[Open C++ related issue](https://github.com/UnitTestBot/UTBotCpp/labels/cpp-syntax)
 
 ### C++ Features and improvements
 
