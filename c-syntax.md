@@ -22,7 +22,7 @@ Legend:
         - basic structs ✔️ [[examples]](#basic-structs)
         - structs as a return value 🟡 [[discussion]](https://github.com/UnitTestBot/UTBotCpp/issues/323)
         - anonymous structs 🟡 [[examples]](#anonymous-structs)
-        - [bit fields](https://en.cppreference.com/w/c/language/bit_field) ❌ [[discussion]](https://github.com/UnitTestBot/UTBotCpp/issues/237)
+        - [bit fields](https://en.cppreference.com/w/c/language/bit_field) ✔️ [[examples]](#bit-fields)
     - [Unions](https://en.cppreference.com/w/c/language/union)
         - basic unions 🟡 [[examples]](#basic-unions)
         - unions as a return value 🟡 [[discussion]](https://github.com/UnitTestBot/UTBotCpp/issues/323)
@@ -1646,6 +1646,231 @@ TEST(regression, count_equal_members_test_5)
 {
     int actual = count_equal_members(from_bytes<WithAnonymous>({0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0}));
     EXPECT_EQ(2, actual);
+}
+```
+</details>
+
+### bit fields
+
+```cpp
+typedef struct {
+    signed a : 24;
+    signed b : 1;
+    signed int c : 2;
+    signed int d : 5;
+} SimpleSignedStr;
+
+int check_simple_signed_str(SimpleSignedStr s) {
+    if (s.a == 1024 && s.b == -1 && s.d == -16) {
+        return 1;
+    } else if (s.b == 0) {
+        return -1;
+    }
+    return 0;
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+TEST(regression, check_simple_signed_str_test_1)
+{
+    // Construct input
+    SimpleSignedStr s = {
+        .a = 0,
+        .b = 0,
+        .c = 0,
+        .d = 0
+    };
+
+    // Expected output
+    int expected = -1;
+
+    // Trigger the function
+    int actual = check_simple_signed_str(s);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, check_simple_signed_str_test_2)
+{
+    // Construct input
+    SimpleSignedStr s = {
+        .a = 1024,
+        .b = -1,
+        .c = 0,
+        .d = 0
+    };
+
+    // Expected output
+    int expected = 0;
+
+    // Trigger the function
+    int actual = check_simple_signed_str(s);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, check_simple_signed_str_test_3)
+{
+    // Construct input
+    SimpleSignedStr s = {
+        .a = 0,
+        .b = -1,
+        .c = 0,
+        .d = 0
+    };
+
+    // Expected output
+    int expected = 0;
+
+    // Trigger the function
+    int actual = check_simple_signed_str(s);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, check_simple_signed_str_test_4)
+{
+    // Construct input
+    SimpleSignedStr s = {
+        .a = 1024,
+        .b = -1,
+        .c = 0,
+        .d = -16
+    };
+
+    // Expected output
+    int expected = 1;
+
+    // Trigger the function
+    int actual = check_simple_signed_str(s);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, check_simple_signed_str_test_5)
+{
+    // Construct input
+    SimpleSignedStr s = {
+        .a = 1024,
+        .b = 0,
+        .c = 0,
+        .d = 0
+    };
+
+    // Expected output
+    int expected = -1;
+
+    // Trigger the function
+    int actual = check_simple_signed_str(s);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+```
+</details>
+
+```cpp
+typedef struct {
+    unsigned b1 : 7;
+    unsigned : 0;
+    unsigned b2 : 6;
+    unsigned : 3;
+    unsigned b3 : 15;
+} StrWithUnnamedZeroBitfield;
+
+int is_nice(StrWithUnnamedZeroBitfield s) {
+    if (s.b1 == 69 && s.b2 == 42 && s.b3 == 1488) {
+        return 13;
+    }
+    return 0;
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+TEST(regression, is_nice_test_1)
+{
+    // Construct input
+    StrWithUnnamedZeroBitfield s = {
+        .b1 = 0U,
+        .b2 = 0U,
+        .b3 = 0U
+    };
+
+    // Expected output
+    int expected = 0;
+
+    // Trigger the function
+    int actual = is_nice(s);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, is_nice_test_2)
+{
+    // Construct input
+    StrWithUnnamedZeroBitfield s = {
+        .b1 = 69U,
+        .b2 = 0U,
+        .b3 = 0U
+    };
+
+    // Expected output
+    int expected = 0;
+
+    // Trigger the function
+    int actual = is_nice(s);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, is_nice_test_3)
+{
+    // Construct input
+    StrWithUnnamedZeroBitfield s = {
+        .b1 = 69U,
+        .b2 = 42U,
+        .b3 = 0U
+    };
+
+    // Expected output
+    int expected = 0;
+
+    // Trigger the function
+    int actual = is_nice(s);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
+}
+
+TEST(regression, is_nice_test_4)
+{
+    // Construct input
+    StrWithUnnamedZeroBitfield s = {
+        .b1 = 69U,
+        .b2 = 42U,
+        .b3 = 1488U
+    };
+
+    // Expected output
+    int expected = 13;
+
+    // Trigger the function
+    int actual = is_nice(s);
+
+    // Check results
+    EXPECT_EQ(expected, actual);
 }
 ```
 </details>
