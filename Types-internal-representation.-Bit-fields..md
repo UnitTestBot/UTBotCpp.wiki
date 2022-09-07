@@ -4,7 +4,7 @@ To add support for bit fields in UTBot, the project structure had to be redesign
 
 ![The process of fetching a struct](https://user-images.githubusercontent.com/46475907/188881079-7a00b5f1-eb7e-460b-9803-765d10004152.png)
 
-1. Fetcher uses [LibTooling](https://clang.llvm.org/docs/LibTooling.html) to obtain information about types. This library uses [callbacks](https://clang.llvm.org/doxygen/classclang_1_1ast__matchers_1_1MatchFinder_1_1MatchCallback.html) to call them when suitable condition.
+1. Fetcher (top-right corner) uses [LibTooling](https://clang.llvm.org/docs/LibTooling.html) to obtain information about types. This library uses [callbacks](https://clang.llvm.org/doxygen/classclang_1_1ast__matchers_1_1MatchFinder_1_1MatchCallback.html) to call them when suitable condition.
 2. Different callbacks (for structs and enums, for functions, for global variables, etc.) use `MatchResult` and saves information about types: name, size, and so on.
 3. This information is used on futher stages of tests generation. For example, on the stage of converting KLEE files to GTests.
 
