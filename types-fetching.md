@@ -1,3 +1,5 @@
+# Types internal representation and fetching
+
 The fetching process and the internal representation of the user's types looks like this:
 
 ![The process of fetching a struct](https://user-images.githubusercontent.com/46475907/188881079-7a00b5f1-eb7e-460b-9803-765d10004152.png)
