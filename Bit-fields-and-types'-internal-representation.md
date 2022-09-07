@@ -1,14 +1,16 @@
-[Bit fields](https://en.cppreference.com/w/c/language/bit_field) is a way to explicitly specify a width (a size) of a member of a class. They are widely used in programming embedded systems and developing device drivers -- such projects, where disk and memory space are very limited.
+[Bit field](https://en.cppreference.com/w/c/language/bit_field) is a way to explicitly specify a width (a size) of a member of a class. They are widely used in programming embedded systems and developing device drivers — such projects, where disk and memory space are very limited.
 
-To add support for bit fields in UTBot, the project structure had to be redesigned a bit. Initially, the internal representation of the user's types looked like this:
+To add support for bit fields in UTBot, the project structure had to be redesigned a bit. Initially, the fetching process and the internal representation of the user's types looked like this:
+
+![The process of fetching a struct](https://user-images.githubusercontent.com/46475907/188881079-7a00b5f1-eb7e-460b-9803-765d10004152.png)
 
 1. Fetcher uses [LibTooling](https://clang.llvm.org/docs/LibTooling.html) to obtain information about types. This library uses [callbacks](https://clang.llvm.org/doxygen/classclang_1_1ast__matchers_1_1MatchFinder_1_1MatchCallback.html) to call them when suitable condition.
 2. Different callbacks (for structs and enums, for functions, for global variables, etc.) use `MatchResult` and saves information about types: name, size, and so on.
 3. This information is used on futher stages of tests generation. For example, on the stage of converting KLEE files to GTests.
 
-In more detail consideration, callback for structs and enums calls [TypesResolver]()
+Let's consider fetching a struct in more details. Callback for structs and enums calls [TypesResolver](../blob/main/server/src/types/TypesResolver.h) which obtains from [Clang AST](https://clang.llvm.org/docs/IntroductionToTheClangAST.html) information about its size and recursively gets information about the fields of the struct. After all needed data about the fields was obtained, `StructInfo` is saved into the 'database' (actually, into the map `ID` --> `StructInfo`) that stores records about all structs and unions.
 
-[picture]()
+---
 
 Bit fields need to be stored with size and offset in bits, so these properties were also changed for all other objects.
 
