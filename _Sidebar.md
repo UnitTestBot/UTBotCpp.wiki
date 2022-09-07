@@ -32,7 +32,7 @@
 ### Advanced
 
 * [How UTBot Works](utbot-inside)
-* [How user types are fetched and stored](types-fetching)
+* [How types are fetched and stored](types-fetching)
 * [Makefiles](makefiles)
 * [Symbolic Stdin](symbolic-stdin)
 * [UTBot Logging Principles](utbot-logging)
