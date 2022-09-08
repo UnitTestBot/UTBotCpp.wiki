@@ -20,7 +20,7 @@ Legend:
         - multidimensional arrays 🟡 [[discussion]](https://github.com/UnitTestBot/UTBotCpp/issues/327) [[examples]](#multidimensional-arrays)
     - [Structs](https://en.cppreference.com/w/c/language/struct)
         - basic structs ✔️ [[examples]](#basic-structs)
-        - structs as a return value 🟡 [[discussion]](#323)
+        - structs as a return value 🟡 [[discussion]](https://github.com/UnitTestBot/UTBotCpp/issues/323)
         - anonymous structs 🟡 [[examples]](#anonymous-structs)
         - [bit fields](https://en.cppreference.com/w/c/language/bit_field) ✔️ [[examples]](#bit-fields)
     - [Unions](https://en.cppreference.com/w/c/language/union)
@@ -72,7 +72,7 @@ Legend:
 - [Algorithms](https://en.cppreference.com/w/c/algorithm) 🟡 [[examples]](#algorithms)
 - [Pseudo random number generation](https://en.cppreference.com/w/c/numeric/random) 🟡 [[examples]](#pseudo-random-number-generation)
 - [Complex number arithmetic](https://en.cppreference.com/w/c/numeric/complex) ❌ [[examples]](#complex-number-arithmetic)
-- [Concurrency](https://en.cppreference.com/w/c/thread) ❌
+- [Concurrency](https://en.cppreference.com/w/c/thread) ❌ [[examples]](#atomic-types)
 - [Generic selection](https://en.cppreference.com/w/c/language/generic) ✔️ [[examples]](#generic-selection)
 - [Inline assembly](https://en.cppreference.com/w/c/language/asm) ❌ [[discussion]](https://github.com/UnitTestBot/klee/pull/17)
 ***
@@ -895,7 +895,7 @@ int atomic_test(void) {
 <details> 
   <summary>Generated tests</summary>
 
-Local at d1ead3c: Unexpected error in RPC handling
+Local at [d1ead3c](https://github.com/UnitTestBot/UTBotCpp/commit/d1ead3c5a00b05380b59fc056f63ed024cdf9926): Unexpected error in RPC handling
 Online at https://www.utbot.org/utbot/: [LOGS](https://pastebin.com/UMAYbcFm)
 
 </details>
