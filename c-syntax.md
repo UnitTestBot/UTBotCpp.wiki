@@ -6,10 +6,10 @@ Legend:
 - Types
     - [Basic types](https://en.cppreference.com/w/c/language/type)
         - char ✔️ [[examples]](#char)
-        - **[extended]** wchar_t 🟡 [[examples]](#wchar_t)
+        - **[extended]** wchar_t ✔️ [[examples]](#wchar_t)
         - integral types ✔️  [[examples]](#integral-types)
         - size_t ✔️  [[examples]](#size_t)
-        - **[extended]** __int128 / __uint128 ❌
+        - **[extended]** __int128 / __uint128 ❌ [[examples]](#__int128-__uint128)
         - _Bool ✔️ [[examples]](#_bool-type)
         - floating-point types ✔️ [[examples]](#floating-point-types)
     - [Enums](https://en.cppreference.com/w/c/language/enum) ✔️ [[examples]](#enums)
@@ -20,7 +20,7 @@ Legend:
         - multidimensional arrays 🟡 [[discussion]](https://github.com/UnitTestBot/UTBotCpp/issues/327) [[examples]](#multidimensional-arrays)
     - [Structs](https://en.cppreference.com/w/c/language/struct)
         - basic structs ✔️ [[examples]](#basic-structs)
-        - structs as a return value 🟡 [[discussion]](https://github.com/UnitTestBot/UTBotCpp/issues/323)
+        - structs as a return value 🟡 [[discussion]](#323)
         - anonymous structs 🟡 [[examples]](#anonymous-structs)
         - [bit fields](https://en.cppreference.com/w/c/language/bit_field) ✔️ [[examples]](#bit-fields)
     - [Unions](https://en.cppreference.com/w/c/language/union)
@@ -34,7 +34,7 @@ Legend:
         - pointers to functions 🟡 [[examples]](#pointers-to-functions)
         - pointers to void ❌ [[discussion]](https://github.com/UnitTestBot/UTBotCpp/pull/221#discussion_r861876337)
         - multidimensional pointers 🟡 [[examples]](#multidimensional-pointers)
-    - [Atomic types](https://en.cppreference.com/w/c/language/atomic) ❌
+    - [Atomic types](https://en.cppreference.com/w/c/language/atomic) ❌ [[examples]](#atomic-types)
 - [Functions](https://en.cppreference.com/w/c/language/functions)
     - basic functions ✔️  [[examples]](#integral-types)
     - [variadic arguments](https://en.cppreference.com/w/c/language/variadic) ❌ [[examples]](#variadic-arguments)
@@ -71,7 +71,7 @@ Legend:
 - [Input/Output](https://en.cppreference.com/w/c/io) 🟡 [[examples]](#inputoutput)
 - [Algorithms](https://en.cppreference.com/w/c/algorithm) 🟡 [[examples]](#algorithms)
 - [Pseudo random number generation](https://en.cppreference.com/w/c/numeric/random) 🟡 [[examples]](#pseudo-random-number-generation)
-- [Complex number arithmetic](https://en.cppreference.com/w/c/numeric/complex) ❌
+- [Complex number arithmetic](https://en.cppreference.com/w/c/numeric/complex) ❌ [[examples]](#complex-number-arithmetic)
 - [Concurrency](https://en.cppreference.com/w/c/thread) ❌
 - [Generic selection](https://en.cppreference.com/w/c/language/generic) ✔️ [[examples]](#generic-selection)
 - [Inline assembly](https://en.cppreference.com/w/c/language/asm) ❌ [[discussion]](https://github.com/UnitTestBot/klee/pull/17)
@@ -280,6 +280,28 @@ TEST(regression, min_size_t_test_2)
     EXPECT_EQ(expected, actual);
 }
 ```
+</details>
+
+### __int128 / __uint128
+
+```cpp
+__uint128_t foo128(__int128_t sgnd) {
+  if (sgnd < 0) {
+    return 1;
+  } else {
+    __uint128_t unsgnd = sgnd;
+    return unsgnd;
+  }
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+No tests generated. Couldn't find any supported methods. Please check if source directories are specified correctly. See logs for more details about unsupported functions.
+
+LOGS: Function 'foo128' was skipped, as return type 'unsigned __int128' is not fully supported: Type is unknown
+
 </details>
 
 ### _Bool type
@@ -845,8 +867,44 @@ TEST(regression, some_method_test_4)
 ```
 </details>
 
+### Atomic types
+
+```cpp
+#include <stdatomic.h>
+#include <stdio.h>
+ 
+_Atomic struct A { int a[100]; } a;
+_Atomic struct B { int x, y; } b;
+
+int atomic_test(void) {
+  int res = 0;
+  if (atomic_is_lock_free(&a)) {
+    res |= 1;
+  }
+  if (atomic_is_lock_free(&b)) {
+    res |= 2;
+  }
+  printf("_Atomic struct A is lock free? %s\n", 
+          atomic_is_lock_free(&a) ? "true" : "false");
+  printf("_Atomic struct B is lock free? %s\n", 
+          atomic_is_lock_free(&b) ? "true" : "false");
+  return res;
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+Local at d1ead3c: Unexpected error in RPC handling
+Online at https://www.utbot.org/utbot/: [LOGS](https://pastebin.com/UMAYbcFm)
+
+</details>
+
+
 ## Functions
 ### variadic arguments
+
+> Tests are generated, but they don't use variadic at all.
 
 ```cpp
 int adder_plus_plus(size_t nargs, int n1, int n2, ...) {
@@ -4208,6 +4266,26 @@ TEST(regression, sign_rand_rand_test_1)
     EXPECT_EQ(expected, actual);
 }
 ```
+</details>
+
+## Complex number arithmetic
+
+```cpp
+#include <complex.h>
+#include <tgmath.h>
+
+double complex square_i() {
+    return I * I;     // imaginary unit squared
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+No tests generated. Couldn't find any supported methods. Please check if source directories are specified correctly. See logs for more details about unsupported functions.
+
+LOGS: Function 'square_i' was skipped, as return type '_Complex double' is not fully supported: Type is unknown
+
 </details>
 
 ## Generic selection
