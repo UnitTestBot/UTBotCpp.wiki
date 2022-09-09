@@ -9,7 +9,7 @@ Legend:
         - **[extended]** wchar_t ✔️ [[examples]](#wchar_t)
         - integral types ✔️  [[examples]](#integral-types)
         - size_t ✔️  [[examples]](#size_t)
-        - **[extended]** __int128 / __uint128 ❌ [[examples]](#__int128-__uint128)
+        - **[extended]** __int128 / __uint128 ❌ [[examples]](#__int128--__uint128) [[discussion]](https://github.com/UnitTestBot/UTBotCpp/issues/453)
         - _Bool ✔️ [[examples]](#_bool-type)
         - floating-point types ✔️ [[examples]](#floating-point-types)
     - [Enums](https://en.cppreference.com/w/c/language/enum) ✔️ [[examples]](#enums)
@@ -285,11 +285,11 @@ TEST(regression, min_size_t_test_2)
 ### __int128 / __uint128
 
 ```cpp
-__uint128_t foo128(__int128_t sgnd) {
+__uint128 foo128(__int128 sgnd) {
   if (sgnd < 0) {
     return 1;
   } else {
-    __uint128_t unsgnd = sgnd;
+    __uint128 unsgnd = sgnd;
     return unsgnd;
   }
 }
@@ -870,6 +870,8 @@ TEST(regression, some_method_test_4)
 ### Atomic types
 
 ```cpp
+// need to be linked with "-latomic"
+
 #include <stdatomic.h>
 #include <stdio.h>
  
