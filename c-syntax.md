@@ -24,7 +24,7 @@ Legend:
         - anonymous structs 🟡 [[examples]](#anonymous-structs)
         - [bit fields](https://en.cppreference.com/w/c/language/bit_field) ✔️ [[examples]](#bit-fields)
     - [Unions](https://en.cppreference.com/w/c/language/union)
-        - basic unions 🟡 [[examples]](#basic-unions)
+        - basic unions ✔️ [[examples]](#basic-unions)
         - unions as a return value 🟡 [[discussion]](https://github.com/UnitTestBot/UTBotCpp/issues/323)
         - anonymous unions 🟡 [[examples]](#anonymous-unions)
     - [Pointers](https://en.cppreference.com/w/c/language/pointer)
@@ -1938,8 +1938,6 @@ TEST(regression, is_nice_test_4)
 ## Unions
 ### basic unions
 
->Supported, but tests are generated using `from_bytes`, which is not quite convenient.
-
 ```cpp
 union IntBytesUnion {
     char bytes[4];
@@ -1964,25 +1962,37 @@ int get_sign_union(union IntBytesUnion st) {
 ```cpp
 TEST(regression, get_sign_union_test_1)
 {
-    int actual = get_sign_union(from_bytes<IntBytesUnion>({98, 97, 98, 97}));
-    EXPECT_EQ(1, actual);
+    int actual = get_sign_union({
+        .bytes = {'\0', '\0', '\0', '\0'}
+        // .number = 0
+    });
+    EXPECT_EQ(0, actual);
 }
 
 TEST(regression, get_sign_union_test_2)
 {
-    int actual = get_sign_union(from_bytes<IntBytesUnion>({98, 98, 104, -128}));
+    int actual = get_sign_union({
+        .bytes = {'p', 'b', 'b', '\x80'}
+        // .number = -2141035920
+    });
     EXPECT_EQ(-1, actual);
 }
 
 TEST(regression, get_sign_union_test_3)
 {
-    int actual = get_sign_union(from_bytes<IntBytesUnion>({0, 0, 0, 0}));
-    EXPECT_EQ(0, actual);
+    int actual = get_sign_union({
+        .bytes = {'p', 'p', 'p', 'b'}
+        // .number = 1651535984
+    });
+    EXPECT_EQ(1, actual);
 }
+
 ```
 </details>
 
 ### anonymous unions
+
+> Supported, but tests are generated using `from_bytes`, which is not quite convenient. #447
 
 ```cpp
 struct WithAnonymous {
