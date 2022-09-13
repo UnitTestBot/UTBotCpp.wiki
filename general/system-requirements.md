@@ -8,9 +8,10 @@ description: UnitTestBot requires Visual Studio Code 1.50 or higher and Ubuntu 1
 
 # System Requirements and Supported Systems
 
-## Client Side
+## Client Side Plugin
 
-The plugin is available for VS Code (1.50+)
+ - VS Code 1.50+
+ - CLion 2021.3+
 
 ## Server Side
 
