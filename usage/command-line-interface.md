@@ -18,7 +18,7 @@ Command Line Interface is essential for the ones who need to generate tests for 
 collect coverage information. What's more, UTBot CLI version allows to run your custom generation and running scenarios
 combining them with some external tools.
 
-**UnitTestBot CLI** is a part of a server executable and can be downloaded from [here](install).
+**UnitTestBot CLI** is a part of a server executable and can be downloaded from [release page](https://github.com/UnitTestBot/UTBotCpp/releases).
 
 The executable provides several commands: it allows user to run server or CLI commands. If no command is specified,
 server will be run. In order to learn more about utbot executable features use `-h/--help` option.
