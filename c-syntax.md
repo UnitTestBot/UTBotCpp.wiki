@@ -40,6 +40,7 @@ Legend:
     - [variadic arguments](https://en.cppreference.com/w/c/language/variadic) ❌ [[examples]](#variadic-arguments)
     - static functions ✔️ [[examples]](#static-functions)
     - [inline functions](https://en.cppreference.com/w/c/language/inline) 🟡 [[examples]](#inline-functions)
+    - old-style declaration ❌ [[examples]](#old-style-function)
 - [Statements and loops](https://en.cppreference.com/w/c/language/statements)
     - [if](https://en.cppreference.com/w/c/language/if) ✔️ [[examples]](#inputoutput)
     - [switch](https://en.cppreference.com/w/c/language/switch) ✔️ [[examples]](#enums)
@@ -1093,6 +1094,19 @@ TEST(regression, static_inline_sum_test_1)
 }
 ```
 </details>
+
+### Old-style function
+> doesn't work now, see [#495](../../issues/495)
+
+```c
+int sum(a, b)
+int a;
+int b;
+{
+    return a + b;
+}
+```
+
 
 ## Enums
 
