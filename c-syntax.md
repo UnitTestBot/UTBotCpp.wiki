@@ -74,7 +74,7 @@ Legend:
 - [Complex number arithmetic](https://en.cppreference.com/w/c/numeric/complex) ❌ [[examples]](#complex-number-arithmetic)
 - [Concurrency](https://en.cppreference.com/w/c/thread) ❌ [[examples]](#atomic-types)
 - [Generic selection](https://en.cppreference.com/w/c/language/generic) ✔️ [[examples]](#generic-selection)
-- [Inline assembly](https://en.cppreference.com/w/c/language/asm) ❌ [[discussion]](https://github.com/UnitTestBot/klee/pull/17)
+- [Inline assembly](https://en.cppreference.com/w/c/language/asm) ✔️ [[discussion]](https://github.com/UnitTestBot/klee/pull/17)
 ***
 # UTBot examples
 > **Note**: all of the following examples can be found [here](https://github.com/UnitTestBot/UTBotCpp/tree/main/integration-tests/c-example/lib).
