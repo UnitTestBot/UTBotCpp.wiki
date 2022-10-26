@@ -70,6 +70,8 @@ Legend:
     - assert ✔️ [[examples]](#assert)
 - [Dynamic memory management](https://en.cppreference.com/w/c/memory) 🟡 [[examples]](#dynamic-memory-management)
 - [Input/Output](https://en.cppreference.com/w/c/io) 🟡 [[examples]](#inputoutput)
+    - Files
+    - StdIn/StdOut
 - [Algorithms](https://en.cppreference.com/w/c/algorithm) 🟡 [[examples]](#algorithms)
 - [Pseudo random number generation](https://en.cppreference.com/w/c/numeric/random) 🟡 [[examples]](#pseudo-random-number-generation)
 - [Complex number arithmetic](https://en.cppreference.com/w/c/numeric/complex) ❌ [[examples]](#complex-number-arithmetic)
