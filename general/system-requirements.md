@@ -20,3 +20,7 @@ description: UnitTestBot requires Visual Studio Code 1.50 or higher and Ubuntu 1
 Linux : Ubuntu 18.04, 20.04
 
 Windows : WSL 1, 2 with Ubuntu 18.04+
+
+## Supported Systems
+
+UnitTestBot C/C++ runs on x86 and x64 processors (ARM processors are not supported).
