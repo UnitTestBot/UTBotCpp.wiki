@@ -256,3 +256,11 @@ int klee_entry__foo(int utbot_argc, char ** utbot_argv, char ** utbot_envp) {
     return utbot_result;
 }
 ```
+
+### Files
+
+Now we are supporting functions that have arguments with type `FILE *`. We take advantage of KLEE as it could already work with `FILE *`. 
+
+Firstly, we open files with names `A`, `B`, `C`, ... in wrapped function that we send to KLEE (we call files this way because it is KLEE restriction).
+
+After KLEE finished, we generate tests and before every test we write to corresponding file its content.
