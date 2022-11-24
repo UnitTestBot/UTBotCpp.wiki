@@ -3861,6 +3861,131 @@ TEST(regression, simple_fgets_test_8)
 ```
 </details>
 
+```cpp
+int file_fgets(FILE *fA) {
+  char a[8];
+  fgets(a, 6, fA);
+  if (a[0] == 'u' && a[1] == 't' && a[2] == 'b' && a[3] == 'o' && a[4] == 't') {
+    return 1;
+  }
+  return 0;
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+TEST(regression, file_fgets_test_1)
+{
+    write_to_file("../../../tests/lib/input_output/A", "utbo\0""");
+
+    struct _IO_FILE * fA = (UTBot::FILE *) fopen("../../../tests/lib/input_output/A", "r");
+
+    int actual = file_fgets(fA);
+    EXPECT_EQ(0, actual);
+}
+
+TEST(regression, file_fgets_test_2)
+{
+    write_to_file("../../../tests/lib/input_output/A", "ut\n""");
+
+    struct _IO_FILE * fA = (UTBot::FILE *) fopen("../../../tests/lib/input_output/A", "r");
+
+    int actual = file_fgets(fA);
+    EXPECT_EQ(0, actual);
+}
+
+TEST(regression, file_fgets_test_3)
+{
+    write_to_file("../../../tests/lib/input_output/A", "u\n""");
+
+    struct _IO_FILE * fA = (UTBot::FILE *) fopen("../../../tests/lib/input_output/A", "r");
+
+    int actual = file_fgets(fA);
+    EXPECT_EQ(0, actual);
+}
+
+TEST(regression, file_fgets_test_4)
+{
+    write_to_file("../../../tests/lib/input_output/A", "\n""");
+
+    struct _IO_FILE * fA = (UTBot::FILE *) fopen("../../../tests/lib/input_output/A", "r");
+
+    int actual = file_fgets(fA);
+    EXPECT_EQ(0, actual);
+}
+
+TEST(regression, file_fgets_test_5)
+{
+    write_to_file("../../../tests/lib/input_output/A", "utb\n""");
+
+    struct _IO_FILE * fA = (UTBot::FILE *) fopen("../../../tests/lib/input_output/A", "r");
+
+    int actual = file_fgets(fA);
+    EXPECT_EQ(0, actual);
+}
+
+TEST(regression, file_fgets_test_6)
+{
+    write_to_file("../../../tests/lib/input_output/A", "utbot");
+
+    struct _IO_FILE * fA = (UTBot::FILE *) fopen("../../../tests/lib/input_output/A", "r");
+
+    int actual = file_fgets(fA);
+    EXPECT_EQ(1, actual);
+}
+```
+</details>
+
+```cpp
+char file_fwrite(FILE *fA, int x) {
+  if (x > 0) {
+    char a[] = "Positive";
+    fwrite(a, sizeof(char), 8, fA);
+    return 'P';
+  } else if (x < 0) {
+    char a[] = "Negative";
+    fwrite(a, sizeof(char), 8, fA);
+    return 'N';
+  } else {
+    char a[] = "Zero";
+    fwrite(a, sizeof(char), 4, fA);
+    return 'Z';
+  }
+}
+```
+
+<details> 
+  <summary>Generated tests</summary>
+
+```cpp
+TEST(regression, file_fwrite_test_1)
+{
+    struct _IO_FILE * fA = (UTBot::FILE *) fopen("../../../tests/lib/input_output/A", "w");
+
+    char actual = file_fwrite(fA, -10);
+    EXPECT_EQ('N', actual);
+}
+
+TEST(regression, file_fwrite_test_2)
+{
+    struct _IO_FILE * fA = (UTBot::FILE *) fopen("../../../tests/lib/input_output/A", "w");
+
+    char actual = file_fwrite(fA, 0);
+    EXPECT_EQ('Z', actual);
+}
+
+TEST(regression, file_fwrite_test_3)
+{
+    struct _IO_FILE * fA = (UTBot::FILE *) fopen("../../../tests/lib/input_output/A", "w");
+
+    char actual = file_fwrite(fA, 1);
+    EXPECT_EQ('P', actual);
+}
+```
+</details>
+
 ### Algorithms
 
 > Simple functions like `abs`, `atoi` are supported, but complex functions like `qsort` only partially supported.
