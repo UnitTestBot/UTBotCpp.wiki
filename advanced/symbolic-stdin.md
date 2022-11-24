@@ -262,5 +262,33 @@ int klee_entry__foo(int utbot_argc, char ** utbot_argv, char ** utbot_envp) {
 Now we are supporting functions that have arguments with type `FILE *`. We take advantage of KLEE as it could already work with `FILE *`. 
 
 Firstly, we open files with names `A`, `B`, `C`, ... in wrapped function that we send to KLEE (we call files this way because it is KLEE restriction).
+Example:
+```cpp
+int klee_entry__lib_input_output_file_file_fgetc__wrapped(int utbot_argc, char ** utbot_argv, char ** utbot_envp) {
+    struct _IO_FILE * fA = fopen("A", "r");
+    struct _IO_FILE * fB = fopen("B", "r");
+    struct _IO_FILE * fC = fopen("C", "r");
+    int utbot_result;
+    klee_make_symbolic(&utbot_result, sizeof(utbot_result), "utbot_result");
+    int utbot_tmp = file_fgetc(fA, fB, fC);
+    klee_assume(utbot_tmp == utbot_result);
+    return 0;
+}
+```
 
 After KLEE finished, we generate tests and before every test we write to corresponding file its content.
+Example:
+```cpp
+TEST(regression, file_fgetc_test_1)
+{
+    write_to_file("../../../tests/lib/input_output/A", "\0""\0""");
+    write_to_file("../../../tests/lib/input_output/C", "p");
+
+    struct _IO_FILE * fA = (UTBot::FILE *) fopen("../../../tests/lib/input_output/A", "r");
+    struct _IO_FILE * fB = (UTBot::FILE *) fopen("../../../tests/lib/input_output/B", "r");
+    struct _IO_FILE * fC = (UTBot::FILE *) fopen("../../../tests/lib/input_output/C", "r");
+
+    int actual = file_fgetc(fA, fB, fC);
+    EXPECT_EQ(4, actual);
+}
+```
