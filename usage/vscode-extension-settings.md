@@ -26,7 +26,7 @@ For convenience, all the settings are divided into the following groups:
 
 ## Deployment
 
-#### UTBot Host
+### UTBot Host
 
 **Expected value format**: `string, that represents host address`;
 
@@ -34,7 +34,7 @@ For convenience, all the settings are divided into the following groups:
 
 **JSON identifier**: `unittestbot.deployment.utbotHost`.
 
-#### UTBot Port
+### UTBot Port
 
 Address of the host UTBot Server is running on. Learn more about UTBot Server installation.
 
@@ -47,7 +47,7 @@ Address of the host UTBot Server is running on. Learn more about UTBot Server in
 The port used by the client to connect to UTBot Server via a gRPC channel. This field should be filled accordingly to
 the UTBot Server Port parameter specified during the UTBot Server installation.
 
-#### Remote Path
+### Remote Path
 
 **Expected value format**: `UNIX path`;
 
@@ -63,7 +63,7 @@ correspond to the location of the project on a remote host.
 
 ## Paths
 
-#### Build Directory
+### Build Directory
 
 **Expected value format**: `UNIX path`;
 
@@ -74,7 +74,7 @@ correspond to the location of the project on a remote host.
 Relative path to the build directory. File `compile_commands.json` (as well as link_commands.json) should be located in
 the build folder.
 
-#### CMake options
+### CMake options
 
 **Expected value format**: `string, that represents valid CMake flags`;
 
@@ -84,7 +84,7 @@ the build folder.
 
 Options passed to CMake command when auto build your project first time you open it.
 
-#### Source Directories
+### Source Directories
 
 **Expected value format**: `UNIX paths, separated by commas`;
 
@@ -99,7 +99,7 @@ directories.
 >
 > Please, prefer using UTBot Explorer View instead of raw settings. UTBot Explorer View makes it possible to mark/unmark directories as "source directories".
 
-#### Tests Directory
+### Tests Directory
 
 **Expected value format**: `UNIX path`;
 
@@ -111,7 +111,7 @@ Relative path to the directory where generated tests will be placed.
 
 ## Tests Generation
 
-#### Generate for Static Functions
+### Generate for Static Functions
 
 **Expected value format**: `boolean (checkbox)`;
 
@@ -125,7 +125,7 @@ When set to `True`, UnitTestBot generates tests for C static functions, otherwis
 >
 > In C, a static function is not visible outside of its translation unit, which is the object file it is compiled into. In other words, making a function static limits its scope. Due to this, you can think of a static function as of  "private" function in other programming languages. It's commonly believed, that such functions shouldn't be tested, as they are not visible outside and can't be called elsewhere. However, as some projects (e.g. GNU Coreutils) tend to implement the main functionality inside static functions, UnitTestBot gives an opportunity to test them as well.
 
-## Verbose formatting
+### Verbose formatting
 
 **Expected value format**: `boolean (checkbox)`;
 
@@ -136,9 +136,22 @@ When set to `True`, UnitTestBot generates tests for C static functions, otherwis
 When set to `True` UnitTestBot generates tests in accordance verbose formatting,
 otherwise the tests are generated in a simpler form and take less space (lines of code).
 
+### Error Mode
+
+**Expected value format**: `string (dropdownlist)`;
+
+**Default value**:  `Failing`;
+
+**JSON identifier**: `unittestbot.testsGeneration.errorMode`.
+
+ Values are selected from the DropDownList and affect the generation of error tests:
+ * `Failing` error tests fail then run.
+ * `Passing` error tests pass checks, by wrapping function calls with `EXPECT_ANY_THROW` and `ASSERT_DEATH`
+
+
 ## Stubs
 
-#### Use Stubs
+### Use Stubs
 
 **Expected value format**: `boolean (checkbox)`;
 
@@ -150,7 +163,7 @@ When set to `True`, UTBot will use generated stubs from `<testsDir>/stubs` folde
 
 ## Visual
 
-#### Show Test Results
+### Show Test Results
 
 **Expected value format**: `boolean (checkbox)`;
 
@@ -166,7 +179,7 @@ When set to `True`, the results of the run tests are displayed on the left side 
 
 ## Advanced
 
-#### Enable Developer Mode
+### Enable Developer Mode
 
 **Expected value format**: `boolean (checkbox)`;
 
@@ -176,7 +189,7 @@ When set to `True`, the results of the run tests are displayed on the left side 
 
 Enables hidden developer commands useful for debug.
 
-#### Use Deterministic Searcher
+### Use Deterministic Searcher
 
 **Expected value format**: `boolean (checkbox)`;
 
@@ -187,7 +200,7 @@ Enables hidden developer commands useful for debug.
 Use deterministic searcher to traverse bitcode in the same way every time. It may significantly slow down tests
 generation.
 
-#### Timeout Per Function
+### Timeout Per Function
 
 **Expected value format**: `number, that represents seconds`;
 
@@ -197,7 +210,7 @@ generation.
 
 Maximum time (in seconds) is allowed for generation tests per function. Set to `0` to disable it.
 
-#### Timeout Per Test
+### Timeout Per Test
 
 **Expected value format**: `number, that represents seconds`;
 
