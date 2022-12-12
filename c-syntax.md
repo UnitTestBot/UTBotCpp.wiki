@@ -3419,7 +3419,7 @@ TEST(error, invalid_free_test_1)
 
 ## Input/Output
 
-> `printf`, `scanf` and file input/output is not supported by now.
+> `printf` and `scanf` are not supported now.
 
 ```cpp
 int simple_fgetc(int x) {
