@@ -6,13 +6,15 @@ menu: Advanced
 description: This page provides a detailed description on how UnitTestBot handles input functions such as read, scanf, etc.
 --->
 
-# Symbolic stdin
+# Symbolic `stdin`
 
-UTBot is able to generate tests for C code that reads values from **stdin**, **file descriptor** or **STDIN_FILENO**.
-UTBot marks read values as symbolic, generates tests, puts the needed data into a C-string buffer and redirects **stdin** to the buffer so tests can be executed properly.
+UnitTestBot is able to generate tests for C code that reads values from `stdin`, a _file descriptor_ or 
+`STDIN_FILENO`.
+UnitTestBot marks read values as symbolic, generates tests, puts the necessary data into a C string buffer and 
+redirects `stdin` to the buffer so the tests can be executed properly.
 
 <details>
-<summary> Here is an example of a function that reads values from stdin </summary>
+<summary> Here is an example of a function that reads values from `stdin`:</summary>
 
 ###### [Source code example](https://github.com/UnitTestBot/UTBotCpp/blob/main/integration-tests/c-example/lib/symbolic_stdin.c)
 
@@ -29,7 +31,7 @@ int check_password(int fd) {
 }
 ```
 
-###### Redirecting stdin
+###### Redirecting `stdin`
 
 ```cpp
 void utbot_redirect_stdin(const char* buf, int &res) {
@@ -45,7 +47,7 @@ void utbot_redirect_stdin(const char* buf, int &res) {
 }
 ```
 
-###### Tests code example
+###### Test code example
 
 ```cpp
 TEST(regression, check_password_test_1)
@@ -244,9 +246,15 @@ TEST(regression, check_password_test_10)
 
 ### Trouble with interactive mode
 
-In previous version UTBot doesn't preprocess functions which work with stdin before send bitcode to KLEE. But when we added interactive mode, we faced difficulties: KLEE couldn't work in one launch with multiple entrypoints that used stdin. It is because KLEE substitutes the original entrypoint to posix wrapper, which initializes environment and adds symbolic variables `stdin`, `stdin-stat`, `stdin-read` and `model-version`, and then launches on this wrapper as if the wrapper was the initial entrypoint. 
+In the previous version, UnitTestBot didn't preprocess functions that were using `stdin` before sending the bitcode to 
+KLEE. Having added the interactive mode, we faced difficulties: KLEE couldn't work with multiple entry points 
+that used `stdin` in one launch. The fact is that KLEE substitutes the original entry point to POSIX wrapper, which 
+initializes environment and adds the `stdin`, `stdin-stat`, `stdin-read`, and `model-version` symbolic variables. 
+Then KLEE launches this wrapper as if the wrapper was the initial entry point.
 
-Now UTBot generates posix wrapper for every function in `.c` files, for which it generates tests, and doesn't use the wrapper from KLEE.
+UnitTestBot doesn't use these KLEE wrappers now. Instead, UnitTestBot creates the POSIX wrapper for every 
+function in `.c` files it generates tests for.
+
 Example:
 ```cpp
 int klee_entry__foo(int utbot_argc, char ** utbot_argv, char ** utbot_envp) {
@@ -259,9 +267,12 @@ int klee_entry__foo(int utbot_argc, char ** utbot_argv, char ** utbot_envp) {
 
 ### Files
 
-Now we are supporting functions that have arguments with type `FILE *`. We take advantage of KLEE as it could already work with `FILE *`. 
+UnitTestBot now generates tests for functions that have arguments of a `FILE *` type. We take advantage of KLEE 
+as it has already been working with `FILE *`.
 
-Firstly, we open files with names `A`, `B`, `C`, ... in wrapped function that we send to KLEE (we call files this way because it is KLEE restriction).
+Firstly, we open files named `A`, `B`, `C`, etc. in a wrapped function that we send to KLEE (the files are named
+according to the KLEE restriction).
+
 Example:
 ```cpp
 int klee_entry__lib_input_output_file_file_fgetc__wrapped(int utbot_argc, char ** utbot_argv, char ** utbot_envp) {
@@ -276,7 +287,9 @@ int klee_entry__lib_input_output_file_file_fgetc__wrapped(int utbot_argc, char *
 }
 ```
 
-After KLEE finished, we generate tests and before every test we write to corresponding file its content.
+As soon as KLEE finishes its work, UnitTestBot writes the KLEE-generated content to a corresponding file and 
+generates tests.
+
 Example:
 ```cpp
 TEST(regression, file_fgetc_test_1)
