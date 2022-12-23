@@ -66,7 +66,7 @@ Legend:
     - [atexit](https://en.cppreference.com/w/c/program/atexit) ✔️ [[examples]](#exit)
     - [raise](https://en.cppreference.com/w/c/program/raise) 🟡 [[examples]](#raise)
 - [Error handling](https://en.cppreference.com/w/c/error)
-    - errno ❌ [[examples]](#errno)
+    - errno 🟡 [[examples]](#errno)
     - assert ✔️ [[examples]](#assert)
 - [Dynamic memory management](https://en.cppreference.com/w/c/memory) 🟡 [[examples]](#dynamic-memory-management)
 - [Input/Output](https://en.cppreference.com/w/c/io) 🟡 [[examples]](#inputoutput)
