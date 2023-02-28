@@ -1,5 +1,7 @@
 # Docker-free UTBot in WSL2
 
+This page provides a short instruction to install and run the **UTBot Server** on Windows Subsystem for Linux (WSL). For more information about install, see [install server](install-server).
+
 If you have a project on Windows you may like to use lightweight solution for the UTBot that is based on WSL2 virtualization approach.
 
 Please, be sure that you have an ability to install the WSL2 in you Windows 10 or 11. 
