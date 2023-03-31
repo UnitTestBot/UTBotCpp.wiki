@@ -1,47 +1,93 @@
-# Symcretes and Concretizing Solver #
+# Symcretes and Concretizing Solver
 
-## Overview ##
+## Overview
 
-Symcretes (**sym**bolic and con**crete**) are symbolic variables with concrete values. This is important functionality for concolic memory model in KLEE, which allow reduce complexity of computation for most queries to solver, and, what is more important, maintain complex features, such as lazily initialized objects or objects of symbolic sizes. This achieved by holding an appropriate model of memory for each state in every moment of execution.
+Symcretes are *sym*bolic variables associated with con*crete* values. This functionality is implemented as a patch
+for the KLEE symbolic execution engine. When used as part of a concolic memory model in KLEE, symcretes allow to
+reduce the computational complexity for most of the queries to an SMT solver.
 
-More formally, this feature can be considered as a modification of "observer" pattern for `ExecutionState`. It subscripts on `Solver` and decorate required queries. After receiving response it handles it to modify internal objects.
+They also help to maintain complex features, such as lazily initialized objects or objects of symbolic
+size. Symcretes make it possible to hold an appropriate model for each state along the execution path.
 
-## The benefit ##
+Formally, this feature is a modified _Observer_ pattern for `ExecutionState`. It subscribes
+to a solver and decorates the queries. It handles the received responses to modify internal objects.
 
-During symbolic execution we may receive multiple symbolic values, e.g. simple reads from symbolic arrays, or complex expressions like xor of some sums and multiples and other. Usually solving this constraints may take solvers a long time to finally come up with a solution. But if we try to suggest solution for part of these constrains, we may slightly optimize computations of such queries.
+## Benefit
 
-Another benefit of this feature is that it is allow to maintain concrete model for specified objects during symbolic execution and dynamically modify them.
+During symbolic execution, we may receive multiple symbolic values, e.g., reading from symbolic arrays, or complex
+expressions like _xor_ for sums and products. Solvers take time to deal with such kind of constraints. Suggesting a
+solution for a part of them may optimize computation of these queries.
 
-## Array sources ##
+The feature allows to maintain a concrete model for the objects marked as symcretes during symbolic execution, and
+dynamically modify them.
 
-Before describing symcrete functionality we will talk about a new characteristic for `Array`'s --- `ArraySource`. Array source indicates *how* this array has been created. E.g., arrays for symbolic addresses have one source, arrays with content of symbolic object have another. They can be created via calls to `SourceBuilder`. As usually they do not have any additional parameters, they can be received as a references to static fields in SourceBuilder (as `ConstantSource` or `MakeSymbolicSource`), but if they have so (like a `ConstantWithSymbolicSize` has defaultValue field), they create a new instances of sources.
+## Array sources
 
-Sources describes sources of symcretes as well as sources of arrays.
+During symbolic execution, symbolic arrays may have different sources, so they get a new characteristic —
+`SymbolicSource`, i.e., an array source. Array source indicates how an array has been created. For example, arrays
+containing symbolic addresses differ from arrays holding symbolic object content. To create an array source, one can call
+`SourceBuilder`. Usually, array sources are stateless — in this case, `SourceBuilder` just returns the
+corresponding static field values (`ConstantSource` or `MakeSymbolicSource`). Sometimes array sources do have
+parameters (like `ConstantWithSymbolicSize` having the `defaultValue` field), so the new source instances are created.
 
-## Symcrete ##
+## Symcrete
 
-Symcrete is just a pair of symbolic array and exact value for it. All of them explicitly stored in `Assignment` named `concretization` in `ConstraintsSet`, as they are characterize every such set. Public interface for them simple:
+Symcrete is an association between a symbolic array, and an exact value set for it. These associations are
+explicitly stored as `Assignment` in `ConstraintsSet`. Public interface for using `ConstraintSet` is:
 
- * `Constraints::updateConcretization`
- * `Constraints::getConcretization`
+* `Constraints::updateConcretization`
+* `Constraints::getConcretization`
 
-And that is all available methods from code, but enough to invoke inner mechanism to work with them. Symcrete itself a useless entity, until it meet `ConcretizationManager` or `ConcretizingSolver`. 
+To use symcretes effectively, one should engage `ConcretizationManager` and `ConcretizingSolver`.
 
-## Concretizing Solver ##
+## Concretizing solver
 
-Concretizing solver is the core solver for symcretes. It add to constraints in every query additional equality constraints between reads from symcretized expressions and it values. This query then pass to underlying solvers. As a result we can receive either `ValidResponse` or `InvalidResponse` (as we are working with *Theorem Prover*, not just sat solver).
+Concretizing solver is the core solver for symcretes.
 
-* `ValidResponse` is a response, which hold the `validityCore` --- the core formulas of theorem sent to SMT solver.
-* `InvalidResponse` is a response, which hold counterexample values for query, i.e. values with which theorem become invalid.
+For every query that should be sent to an SMT solver, the concretizing solver adds symcrete constraints —
+equality constraints between symbolic expressions and concrete values.
 
-Our target in this solver is to receive `InvalidResponse` if it is possible, as concretization for symcretes with current ConstraintSet may accidently prove the query (as we restricted some values with equalities). To overcome that we could simply remove all concretizations and ask solver again unconcretized query, but in most cases removing this do not to remove all such equality constraints. So, to determine which constraints really affect validity we look into `validityCore` and search for all constraints related to symcretes. Such relations expressed with symbolic sources of `Array`'s included in `validityCore`. 
+This functionality was added to all optimizing solvers inside the KLEE engine. Previously, all of them could only 
+ask if a query was true or compute initial values. From now, each solver returns either `ValidResponse` or `InvalidResponse` 
+(we are working with a theorem prover, not just a SAT solver).
 
-Described above relaxation happen in function named `ConcretizationManager::relaxSymcreteConstraints`. Also that is the space for additional actions to receive proper concretization (one of which is using in topic about <!--TODO:-->`Symbolic Sizes`).
+* `ValidResponse` is a response containing `validityCore` — formulas that make a theorem valid.
+* `InvalidResponse` is a response containing counterexample values for a query — values that make the theorem
+  invalid.
 
-## ConcretizationManager ##
+We usually expect to get `InvalidResponse` from the concretizing solver: concretizing symcretes with current
+`ConstraintSet` may accidentally prove the query (as we restricted values with symcrete constraints). To overcome
+that, we should remove all the symcrete constraints and re-send a non-concretized query to the SMT solver. Usually,
+we do not remove all of them. To identify those affecting validity, we look into `validityCore` and search for all 
+the constraints related to symcretes — we get symcrete-related arrays from
+`validityCore` by their sources. As soon as we remove these symcrete-related arrays, we send the partly-concretized 
+query to the SMT solver. We can repeat this operation as validity cores do not always hold all the constraints 
+causing “valid” or “invalid” verdicts (it depends on how an underlying SMT solver is implemented).
 
-Simply, it is mapping from set of constraints (not `ConstraintSet`, just a `std::set`). All results from `ConcretizingSolver` deliver to this container, and it maps all expressions from query to concretization (`Assignment` in our case) to probably take them later (or update concretization for ConstraintSet in Executor). 
+This constraint relaxation is performed in the `ConcretizationManager::relaxSymcreteConstraints` function.
+Here, the additional processing is performed to do concretization properly (one of the use cases for symcretes is the
+[Symbolic size](https://github.com/UnitTestBot/UTBotCpp/wiki/Symsizes) feature).
 
-## Notes ##
+## Concretization manager
 
-* It is a **strong invariant** that `constraintSet` in every `ExecutionState` should have concretizations to all symcrete values in it constraints, in other words, we should **always** maintain model for symcretes.
+`ConcretizationManager` stores concrete values related to the symcretes received from `ConcretizingSolver` (that is
+`Assignment`).
+
+_Note:_ for each `ExecutionState` there must be symcrete constraints that do not contradict to the initial set of
+constraints. In other words, we must **always** maintain the model for symcretes.
+
+## Other applications
+
+Symcretes make our symbolic size implementation different from similar approaches: in our patch, it is possible to 
+add a value that should be interpreted as symbolic but cannot receive a model from an SMT solver.
+
+Symcretes may be useful for fuzzing the external calls, which are challenging for symbolic execution. When we do not 
+know exactly what the function does, we can find the possible argument values and make a direct call to the function.
+These values should comply with the function properties. In other words, we concretize symbolic values if we meet an 
+external function call.
+
+To improve the behavior for external calls, we can use fuzzing. Each call to a function being analysed produces a 
+model for both arguments and a return value. A fuzzer can be regarded as a solver with a different algorithm inside. 
+We cannot treat arguments and return values as pure symbolic ones: they only can
+get values from the fuzzer. And this is how we can use symcretes: to store values that cannot be purely symbolic 
+but behave similarly. For the objects of symbolic sizes, we make both size and address symcrete.
