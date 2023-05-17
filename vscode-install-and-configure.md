@@ -12,7 +12,7 @@
 
 ## Install the plugin
 
-Make sure you have already [installed the UnitTestBot C/C++ server](https://github.com/olganaumenko/UTBotCPPWiki_test/wiki/install-server).
+Make sure you have already [installed the UnitTestBot C/C++ server](https://github.com/UnitTestBot/UTBotCpp/wiki/install-server).
 
 To install the plugin from the VSIX file:
 

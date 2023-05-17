@@ -30,4 +30,4 @@ Though KLEE is a mature project, it still supports not all the C language constr
 implemented several KLEE patches to support _floating point_ types, _input/output_ operations, and _inline 
 assemblies_.
 
-UnitTestBot C/C++ still has limited support for C++ features. Check supported [C](https://github.com/olganaumenko/UTBotCPPWiki_test/wiki/c-syntax) and [C++](https://github.com/olganaumenko/UTBotCPPWiki_test/wiki/cpp-syntax) syntax.
+UnitTestBot C/C++ still has limited support for C++ features. Check supported [C](https://github.com/UnitTestBot/UTBotCpp/wiki/c-syntax) and [C++](https://github.com/UnitTestBot/UTBotCpp/wiki/cpp-syntax) syntax.
