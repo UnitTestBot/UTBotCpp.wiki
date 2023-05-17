@@ -53,28 +53,28 @@
 
 ## Developer guides
 
-* To do
-* Create a release
-* Testing release in Docker
-* Label usage guideline
-* Troubleshooting
+* [To do](todo)
+* [Create a release](create-release)
+* [Testing release in Docker](testing-release-utbotcpp-in-docker)
+* [Label usage guideline](Labels-usage-guidelines)
+* [Troubleshooting](troubleshooting)
 
 ## Advanced
 
-* How UTBot works
-* How types are fetched and stored
-* Makefiles
-* Symbolic Stdin
-* Lazy initialization
-* Symcretes
-* Objects of symbolic size
-* UTBot Logging Principles
-* Targets
-* Compile database
-* Coverage
-* Generating and running tests
-* Incrementality
-* Linking bitcode
-* Preparing sources for KLEE
-* Stubs inside
-* KLEE patches
+* [How UTBot Works](utbot-inside)
+* [How types are fetched and stored](types-fetching)
+* [Makefiles](makefiles)
+* [Symbolic Stdin](symbolic-stdin)
+* [UTBot Logging Principles](utbot-logging)
+* [Targets](targets)
+* [Compile database](compile-database)
+* [Coverage](coverage)
+* [Generating and running test](generating-and-running-tests)
+* [Incrementality](incrementality)
+* [Linking bitcode](linking-bitcode)
+* [Preparing source for klee](preparing-sources-for-klee)
+* [Stubs inside](stubs-inside)
+* [KLEE patches](klee-patches)
+* [Lazy initialization](LI)
+* [Symcretes](Symcretes)
+* [Objects of symbolic size](Symsizes)
