@@ -1,58 +1,80 @@
-### General
+# User guide
 
-* [Home](Home)
-* [System Requirements](system-requirements)
+## 0 – [Intro](https://github.com/olganaumenko/UTBotCPPWiki_test/wiki/Intro)
 
-### Installation
+* [What is UnitTestBot C/C++](https://github.com/olganaumenko/UTBotCPPWiki_test/wiki/Intro#what-is-unittestbot-cc)
+* [Why to install both server and client](https://github.com/olganaumenko/UTBotCPPWiki_test/wiki/Intro#why-to-install-both-server-and-client)
+* [Make sure you can build your project](https://github.com/olganaumenko/UTBotCPPWiki_test/wiki/Intro#make-sure-you-can-build-your-project)
+* [Check the supported language features](https://github.com/olganaumenko/UTBotCPPWiki_test/wiki/Intro#check-the-supported-language-features)
 
-* [UTBot Server](install-server)
-* [VS Code Plugin](install-vscode-plugin)
-* [CLion Plugin](install-clion-plugin)
-* [Use Cases](use-cases)
+## 1 – [Check system requirements](https://github.com/olganaumenko/UTBotCPPWiki_test/wiki/system-requirements)
 
-### Usage
+## 2 – [Install the UnitTestBot server](https://github.com/olganaumenko/UTBotCPPWiki_test/wiki/install-server)
 
-* [Step by step](step-by-step)
-* [Quickstart with UTBot Wizard](wizard)
-* [Statusbar Icons](status-bar-icons)
-* [VS Code plugin](vscode-plugin)
-* [VS Code Extension Settings](vscode-extension-settings)
-* [Configuring Project](configuring)
-* [Generating Tests](generating-tests)
-* [Formatting Tests](format-tests)
-* [Run Generated Tests](run-generated-tests)
-* [Stubs](stubs)
-* [Command Line Interface](command-line-interface)
-* [Docker-free UTBot in WSL2](docker-free-wsl2)
-* [Code Analyzer](CodeAnalyzer)
-* [CLion plugin](clion-plugin)
-* [Step by step with CLion plugin](step-by-step-clion)
-* [Status bar icons in CLion](status-bar-icons-clion)
-* [Generating Tests in CLion](generating-tests-clion)
-### Advanced
+* [For **Linux** or **macOS**](https://github.com/olganaumenko/UTBotCPPWiki_test/wiki/linux-macos)
+   * [Set up Docker](https://github.com/olganaumenko/UTBotCPPWiki_test/wiki/set-up-docker-os)
+   * [Install dependencies and GCC](https://github.com/olganaumenko/UTBotCPPWiki_test/wiki/install-dependencies-gcc9)
+   * [Install server](https://github.com/olganaumenko/UTBotCPPWiki_test/wiki/install-server-on-ubuntu)
+* [For **Windows**](https://github.com/olganaumenko/UTBotCPPWiki_test/wiki/windows)
+   * Using WSL
+      * [Set up WSL](https://github.com/olganaumenko/UTBotCPPWiki_test/wiki/install-wsl)
+      * [Install dependencies and GCC](https://github.com/olganaumenko/UTBotCPPWiki_test/wiki/install-dependencies-gcc9)
+      * [Install server](https://github.com/olganaumenko/UTBotCPPWiki_test/wiki/install-server-on-ubuntu)
+   * Using Docker via WSL
+      * [Set up WSL](https://github.com/olganaumenko/UTBotCPPWiki_test/wiki/install-wsl)
+      * [Set up Docker](https://github.com/olganaumenko/UTBotCPPWiki_test/wiki/set-up-docker-os)
+      * [Install dependencies and GCC](https://github.com/olganaumenko/UTBotCPPWiki_test/wiki/install-dependencies-gcc9)
+      * [Install server](https://github.com/olganaumenko/UTBotCPPWiki_test/wiki/install-server-on-ubuntu)
 
-* [How UTBot Works](utbot-inside)
-* [How types are fetched and stored](types-fetching)
-* [Makefiles](makefiles)
-* [Symbolic Stdin](symbolic-stdin)
-* [UTBot Logging Principles](utbot-logging)
-* [Targets](targets)
-* [Compile database](compile-database)
-* [Coverage](coverage)
-* [Generating and running test](generating-and-running-tests)
-* [Incrementality](incrementality)
-* [Linking bitcode](linking-bitcode)
-* [Preparing source for klee](preparing-sources-for-klee)
-* [Stubs inside](stubs-inside)
-* [KLEE patches](klee-patches)
-* [Supported C Syntax](c-syntax)
-* [Supported C++ Syntax](cpp-syntax)
+## 3 – [Install the UnitTestBot client](https://github.com/olganaumenko/UTBotCPPWiki_test/wiki/install_client)
 
-### Develop
+### 3a – [Visual Studio Code plugin](https://github.com/olganaumenko/UTBotCPPWiki_test/wiki/vscode-overall)
 
-* [ToDo](todo)
-* [Troubleshooting](troubleshooting)
-* [Create new release](create-release)
-* [Testing release UTBotCpp in docker](testing-release-utbotcpp-in-docker)
+* [Install and configure the plugin](https://github.com/olganaumenko/UTBotCPPWiki_test/wiki/vscode-install-and-configure)
+* [Generate tests with default configuration](https://github.com/olganaumenko/UTBotCPPWiki_test/wiki/vscode-generate-tests)
+* [Fine-tune test generation](https://github.com/olganaumenko/UTBotCPPWiki_test/wiki/vscode-fine-tune)
+* [Get use of test results](https://github.com/olganaumenko/UTBotCPPWiki_test/wiki/vscode-get-use-of-results)
 
-### [FAQ](faq)
+### 3b – [CLion plugin](https://github.com/olganaumenko/UTBotCPPWiki_test/wiki/clion-overall)
+
+* [Install and configure the plugin](https://github.com/olganaumenko/UTBotCPPWiki_test/wiki/clion-install-and-configure)
+* [Generate tests with default configuration](https://github.com/olganaumenko/UTBotCPPWiki_test/wiki/clion-generate-tests)
+* [Fine-tune test generation](https://github.com/olganaumenko/UTBotCPPWiki_test/wiki/clion-fine-tune)
+* [Get use of test results](https://github.com/olganaumenko/UTBotCPPWiki_test/wiki/clion-get-use-of-results)
+
+### 3c – [GitHub Action](https://github.com/olganaumenko/UTBotCPPWiki_test/wiki/GitHub-action)
+
+## Supported syntax
+
+* [C](https://github.com/olganaumenko/UTBotCPPWiki_test/wiki/c-syntax)
+* [C++](https://github.com/olganaumenko/UTBotCPPWiki_test/wiki/cpp-syntax)
+
+# Contributor guides
+
+## Developer guides
+
+* To do
+* Create a release
+* Testing release in Docker
+* Label usage guideline
+* Troubleshooting
+
+## Advanced
+
+* How UTBot works
+* How types are fetched and stored
+* Makefiles
+* Symbolic Stdin
+* Lazy initialization
+* Symcretes
+* Objects of symbolic size
+* UTBot Logging Principles
+* Targets
+* Compile database
+* Coverage
+* Generating and running tests
+* Incrementality
+* Linking bitcode
+* Preparing sources for KLEE
+* Stubs inside
+* KLEE patches
