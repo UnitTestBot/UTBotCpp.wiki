@@ -42,7 +42,7 @@
 * [Fine-tune test generation](https://github.com/UnitTestBot/UTBotCpp/wiki/clion-fine-tune)
 * [Get use of test results](https://github.com/UnitTestBot/UTBotCpp/wiki/clion-get-use-of-results)
 
-### 3c – [GitHub Action](https://github.com/UnitTestBot/UTBotCpp/wiki/GitHub-action)
+### 4 – [Run GitHub Action](https://github.com/UnitTestBot/UTBotCpp/wiki/GitHub-action)
 
 ## Supported syntax
 

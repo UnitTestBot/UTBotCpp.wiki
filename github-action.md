@@ -1,4 +1,4 @@
-# GitHub Action
+# Run GitHub Action
 
 WIth [UnitTestBot GitHub Action](https://github.com/UnitTestBot/UTBotCpp-action) you can generate and run unit tests 
 for your project directly on GitHub — and get the SARIF report.
